@@ -6,148 +6,128 @@ import { sectionHeaderVariants, staggeredCardVariants } from '../utils/animation
 
 export const AboutSection: React.FC = () => {
   return (
-    <section id="about" className="py-10 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-[var(--theme-border-hairline)]">
+    <section id="about" className="py-12 sm:py-16 px-3 sm:px-6 lg:px-8 border-b-[3px] border-black">
       <div className="max-w-7xl mx-auto flex flex-col gap-6 sm:gap-8">
-        
-        {/* Section Header */}
+
         <motion.div
           initial="offscreen"
           whileInView="onscreen"
           viewport={{ once: true, amount: 0.2 }}
           variants={sectionHeaderVariants}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 border-b border-[var(--theme-border-hairline)] pb-4 sm:pb-5"
+          className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b-[3px] border-black pb-5"
         >
-          <div className="flex flex-col gap-1.5">
-            <div className="flex items-center gap-2 text-xs text-[var(--theme-accent)] font-medium">
-              <span>Background and Philosophy</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-medium tracking-tight text-[var(--theme-text-primary)]">
+          <div className="flex flex-col gap-2">
+            <span className="neo-badge self-start px-2.5 py-1 text-xs uppercase">
+              05 / Background
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display tracking-tight text-black uppercase">
               Latar Belakang &amp; Fokus
             </h2>
           </div>
-          <div className="flex items-center gap-2 text-xs text-[var(--theme-text-muted)] font-medium">
-            <MapPin className="w-3.5 h-3.5 text-[var(--theme-accent)]" aria-hidden="true" />
+          <div className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#4A4A4A]">
+            <MapPin className="w-3.5 h-3.5 text-black shrink-0" aria-hidden="true" />
             <span>Yogyakarta, ID (Universitas Ahmad Dahlan)</span>
           </div>
         </motion.div>
 
-        {/* Structured Bio Cards Grid (Apple Glass) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
-          
-          {/* Main Narrative Column */}
-          <div className="lg:col-span-7 flex flex-col gap-4">
-            
-            {/* Identity & Academic Context */}
+
+          <div className="lg:col-span-7 flex flex-col gap-5">
             <motion.div
               custom={0}
               initial="offscreen"
               whileInView="onscreen"
               viewport={{ once: true, amount: 0.15 }}
               variants={staggeredCardVariants}
-              whileHover={{ y: -3 }}
-              transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-              className="p-6 sm:p-8 rounded-3xl apple-glass shadow-xl flex flex-col gap-4"
+              className="neo-card p-6 sm:p-8 flex flex-col gap-4"
             >
-              <div className="flex items-center gap-3 pb-3.5 border-b border-[var(--theme-border-hairline)]">
-                <div className="p-2.5 rounded-xl apple-glass-subtle">
-                  <GraduationCap className="w-5 h-5 text-[var(--theme-accent)]" aria-hidden="true" />
+              <div className="flex items-center gap-3 pb-4 border-b-2 border-black">
+                <div className="p-2.5 bg-[#FFDB33] border-2 border-black shadow-[2px_2px_0_0_#000]">
+                  <GraduationCap className="w-5 h-5 text-black" aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="text-base font-display font-semibold text-[var(--theme-text-primary)] tracking-tight">
+                  <h3 className="text-base sm:text-lg font-display text-black uppercase">
                     Mahasiswa Teknik Informatika
                   </h3>
-                  <p className="text-xs text-[var(--theme-text-muted)]">
+                  <p className="font-mono text-xs font-bold text-[#4A4A4A]">
                     Universitas Ahmad Dahlan (UAD), Yogyakarta
                   </p>
                 </div>
               </div>
 
-              <p className="text-sm sm:text-base text-[var(--theme-text-secondary)] leading-relaxed font-normal">
-                Halo, saya <strong className="text-[var(--theme-text-primary)] font-semibold">Danial Habib Abdillah</strong>. Memiliki ketertarikan mendalam pada software architecture, web systems, mobile applications (Android &amp; iOS), automated tools, serta multimedia motion. Terbiasa menangani siklus hidup proyek digital dari perancangan awal antarmuka, pembuatan database realtime, hingga peluncuran sistem fungsional siap pakai.
+              <p className="text-sm sm:text-base text-[#1F1F1F] leading-relaxed font-medium">
+                Halo, saya <strong className="font-bold text-black">Danial Habib Abdillah</strong>. Fokus saya ada di pengembangan web, aplikasi mobile (Android &amp; iOS), otomasi alur kerja, dan video editing. Terbiasa mengerjakan proyek dari rancangan antarmuka, database realtime, sampai rilis yang siap dipakai.
               </p>
             </motion.div>
 
-            {/* Core Philosophy Callout */}
             <motion.div
               custom={1}
               initial="offscreen"
               whileInView="onscreen"
               viewport={{ once: true, amount: 0.15 }}
               variants={staggeredCardVariants}
-              whileHover={{ y: -3 }}
-              transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-              className="p-6 sm:p-8 rounded-3xl apple-glass-subtle shadow-xl flex flex-col gap-3"
+              className="neo-card-primary p-6 sm:p-8 flex flex-col gap-2.5"
             >
-              <span className="text-xs text-[var(--theme-accent)] font-semibold">
-                Prinsip Pengembangan dan Filosofi Karya
+              <span className="font-mono text-xs font-bold uppercase text-black">
+                Prinsip Kerja
               </span>
-              <blockquote className="text-sm sm:text-base text-[var(--theme-text-primary)] font-display font-medium leading-relaxed italic">
-                "{PERSONAL_INFO.aboutQuote}"
+              <blockquote className="text-base sm:text-lg text-black font-display leading-snug">
+                &ldquo;{PERSONAL_INFO.aboutQuote}&rdquo;
               </blockquote>
             </motion.div>
-
           </div>
 
-          {/* Pillars Breakdown Column */}
           <div className="lg:col-span-5 flex flex-col gap-4">
-            
-            {/* Pillar 01: What I Build */}
             <motion.div
               custom={0}
               initial="offscreen"
               whileInView="onscreen"
               viewport={{ once: true, amount: 0.15 }}
               variants={staggeredCardVariants}
-              whileHover={{ y: -2 }}
-              className="p-5 rounded-2xl apple-glass shadow-lg flex flex-col gap-2"
+              className="neo-card p-5 flex flex-col gap-2"
             >
-              <div className="flex items-center gap-2 text-sm font-semibold text-[var(--theme-text-primary)]">
-                <Code2 className="w-4 h-4 text-[var(--theme-accent)]" aria-hidden="true" />
+              <div className="flex items-center gap-2 font-display text-sm text-black uppercase">
+                <Code2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Web Platform Engineering</span>
               </div>
-              <p className="text-xs text-[var(--theme-text-secondary)] leading-relaxed">
-                Membangun arsitektur frontend teruji dengan React 19, TypeScript, dan Tailwind CSS, terhubung langsung ke Firebase Firestore dengan latensi rendah.
+              <p className="text-xs sm:text-sm text-[#2A2A2A] leading-relaxed">
+                Frontend React 19, TypeScript, dan Tailwind CSS yang terhubung ke Firebase Firestore dengan latensi rendah.
               </p>
             </motion.div>
 
-            {/* Pillar 02: Multi-Platform */}
             <motion.div
               custom={1}
               initial="offscreen"
               whileInView="onscreen"
               viewport={{ once: true, amount: 0.15 }}
               variants={staggeredCardVariants}
-              whileHover={{ y: -2 }}
-              className="p-5 rounded-2xl apple-glass shadow-lg flex flex-col gap-2"
+              className="neo-card p-5 flex flex-col gap-2"
             >
-              <div className="flex items-center gap-2 text-sm font-semibold text-[var(--theme-text-primary)]">
-                <Terminal className="w-4 h-4 text-[var(--theme-accent)]" aria-hidden="true" />
+              <div className="flex items-center gap-2 font-display text-sm text-black uppercase">
+                <Terminal className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Mobile Client Integration</span>
               </div>
-              <p className="text-xs text-[var(--theme-text-secondary)] leading-relaxed">
-                Menghubungkan aplikasi web desktop manajemen dengan klien mobile iOS dan Android dalam basis data cloud terpusat.
+              <p className="text-xs sm:text-sm text-[#2A2A2A] leading-relaxed">
+                Menghubungkan web admin dengan klien Android dan iOS dalam satu database cloud terpusat.
               </p>
             </motion.div>
 
-            {/* Pillar 03: Visual Storytelling */}
             <motion.div
               custom={2}
               initial="offscreen"
               whileInView="onscreen"
               viewport={{ once: true, amount: 0.15 }}
               variants={staggeredCardVariants}
-              whileHover={{ y: -2 }}
-              className="p-5 rounded-2xl apple-glass shadow-lg flex flex-col gap-2"
+              className="neo-card p-5 flex flex-col gap-2"
             >
-              <div className="flex items-center gap-2 text-sm font-semibold text-[var(--theme-text-primary)]">
-                <Film className="w-4 h-4 text-[var(--theme-accent)]" aria-hidden="true" />
+              <div className="flex items-center gap-2 font-display text-sm text-black uppercase">
+                <Film className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Creative Motion &amp; Video</span>
               </div>
-              <p className="text-xs text-[var(--theme-text-secondary)] leading-relaxed">
-                Memadukan motion micro-interactions presisi di web serta ritme pacing video sinematik melalui CapCut Desktop.
+              <p className="text-xs sm:text-sm text-[#2A2A2A] leading-relaxed">
+                Pacing video dan editing rapi di CapCut Desktop untuk konten sosial media dan promosi brand.
               </p>
             </motion.div>
-
           </div>
 
         </div>

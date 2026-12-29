@@ -6,123 +6,87 @@ import { sectionHeaderVariants, featuredCardVariants } from '../utils/animationV
 
 export const CreativeSection: React.FC = () => {
   return (
-    <section id="creative" className="py-10 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-[var(--theme-border-hairline)]">
+    <section id="creative" className="py-12 sm:py-16 px-3 sm:px-6 lg:px-8 border-b-[3px] border-black">
       <div className="max-w-7xl mx-auto flex flex-col gap-6 sm:gap-8">
-        
-        {/* Section Header */}
+
         <motion.div
           initial="offscreen"
           whileInView="onscreen"
           viewport={{ once: true, amount: 0.2 }}
           variants={sectionHeaderVariants}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 border-b border-[var(--theme-border-hairline)] pb-4 sm:pb-5"
+          className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b-[3px] border-black pb-5"
         >
-          <div className="flex flex-col gap-1.5">
-            <div className="flex items-center gap-2 text-xs text-[var(--theme-accent)] font-medium">
-              <span>Creative Production and Motion</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-medium tracking-tight text-[var(--theme-text-primary)]">
-              Video Production &amp; Content
+          <div className="flex flex-col gap-2">
+            <span className="neo-badge self-start px-2.5 py-1 text-xs uppercase">
+              04 / Creative Media
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display tracking-tight text-black uppercase">
+              Video &amp; Produksi Konten
             </h2>
           </div>
-          <p className="max-w-md text-xs sm:text-sm text-[var(--theme-text-secondary)] font-normal leading-relaxed">
-            Menghubungkan engineering dengan visual storytelling. 3+ tahun pengalaman video editing, sound design, dan motion dinamis menggunakan CapCut Desktop.
+          <p className="max-w-md text-sm text-[#2A2A2A] font-medium leading-relaxed">
+            3+ tahun pengalaman editing, sound design, dan motion menggunakan CapCut Desktop.
           </p>
         </motion.div>
 
-        {/* Highlight Feature Card (Apple Glass) */}
         <motion.div
           initial="offscreen"
           whileInView="onscreen"
           viewport={{ once: true, amount: 0.12 }}
           variants={featuredCardVariants}
-          className="rounded-3xl apple-glass spotlight-card p-5 sm:p-8 shadow-2xl flex flex-col gap-5 sm:gap-6"
+          className="neo-card-lg overflow-hidden"
         >
-          
-          {/* 1. TOP: CapCut Desktop Workspace Preview */}
-          <div className="w-full">
-            <div className="rounded-2xl apple-glass-subtle p-3 sm:p-5 shadow-sm flex flex-col gap-3 group">
-              
-              {/* Header Bar */}
-              <div className="flex items-center justify-between pb-2.5 border-b border-[var(--theme-border-hairline)] text-xs text-[var(--theme-text-muted)]">
-                <div className="flex items-center gap-2">
-                  <TechIcon name="capcut" size={14} className="w-3.5 h-3.5 text-[var(--theme-accent)]" aria-hidden="true" />
-                  <span className="text-[var(--theme-text-primary)] font-semibold">CapCut Desktop Production Workspace</span>
-                </div>
-                <span className="text-[var(--theme-accent)] font-medium text-xs">Real Project Draft (4K 60FPS)</span>
-              </div>
-
-              {/* Real Workspace Screenshot */}
-              <motion.div 
-                whileHover={{ scale: 1.006 }}
-                transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                className="relative rounded-xl overflow-hidden border border-white/20 shadow-lg bg-black cursor-pointer"
-              >
-                <img
-                  src="/images/capcut-project-preview.webp"
-                  alt="CapCut Desktop Real Video Editing Timeline"
-                  loading="lazy"
-                  width={1280}
-                  height={720}
-                  className="w-full h-auto max-h-[480px] object-cover object-top filter brightness-95 group-hover:brightness-100 transition-[filter] duration-300"
-                />
-              </motion.div>
-
-              <div className="pt-1 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--theme-text-muted)]">
-                <span>Footage Cutting, Audio Keyframes, Color Grading, Dynamic Typography</span>
-                <span className="text-[var(--theme-accent)] font-semibold">3Y+ Production Experience</span>
-              </div>
-
+          <div className="bg-black text-[#FFDB33] border-b-[3px] border-black px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-bold">
+            <div className="flex items-center gap-2">
+              <TechIcon name="capcut" size={14} className="w-3.5 h-3.5" />
+              <span>CapCut Desktop Production Workspace</span>
             </div>
+            <span>4K 60FPS Draft</span>
           </div>
 
-          {/* 2. BOTTOM: Story, Capabilities Grid, and Action Links */}
-          <div className="flex flex-col gap-5 pt-1">
-            
-            {/* Tagline & Badges */}
+          <div className="p-5 sm:p-8 flex flex-col gap-6">
+            <div className="border-[2.5px] border-black bg-black shadow-[4px_4px_0_0_#000] overflow-hidden">
+              <img
+                src="/images/capcut-project-preview.webp"
+                alt="CapCut Desktop Real Video Editing Timeline"
+                loading="lazy"
+                width={1280}
+                height={720}
+                className="w-full h-auto max-h-[480px] object-cover object-top"
+              />
+            </div>
+
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-[var(--theme-accent-light)] text-[var(--theme-badge-text)] border border-[var(--theme-border-subtle)] text-xs font-semibold">
-                <TechIcon name="capcut" size={16} className="w-4 h-4 text-[var(--theme-accent)]" aria-hidden="true" />
-                <span>CapCut Desktop Specialist</span>
-                <span className="text-[var(--theme-accent)]">/</span>
-                <span>3+ Tahun Pengalaman</span>
+              <div className="neo-badge inline-flex items-center gap-2 px-3 py-1.5 text-xs uppercase">
+                <TechIcon name="capcut" size={15} className="w-3.5 h-3.5" />
+                <span>CapCut Desktop Specialist · 3+ Tahun</span>
               </div>
-              <span className="text-xs text-[var(--theme-text-muted)]">
-                100+ Video Produksi Siap Tayang
+              <span className="font-mono text-xs font-bold text-[#4A4A4A]">
+                100+ Video Produksi
               </span>
             </div>
 
             <div className="flex flex-col gap-2">
-              <h3 className="text-xl sm:text-2xl font-display font-semibold text-[var(--theme-text-primary)] tracking-tight">
-                Pacing Presisi, Visual Motion &amp; Storytelling Konten
+              <h3 className="text-xl sm:text-2xl font-display text-black uppercase">
+                Pacing Presisi, Motion &amp; Storytelling
               </h3>
-              <p className="text-xs sm:text-sm text-[var(--theme-text-secondary)] leading-relaxed font-normal max-w-4xl">
+              <p className="text-sm sm:text-base text-[#2A2A2A] leading-relaxed max-w-4xl">
                 {CREATIVE_EXPERIENCE.description}
               </p>
             </div>
 
-            {/* Capabilities Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-1">
               {CREATIVE_EXPERIENCE.capabilities.map((cap, idx) => (
-                <motion.div
+                <div
                   key={idx}
-                  whileHover={{ y: -3 }}
-                  transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                  className="p-4 rounded-2xl apple-glass-subtle flex flex-col gap-1.5 shadow-md"
+                  className="p-4 bg-[#F5ECE7] border-2 border-black shadow-[3px_3px_0_0_#000] flex flex-col gap-1.5"
                 >
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[var(--theme-text-primary)]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--theme-accent)]" />
-                    <span>{cap.title}</span>
-                  </div>
-                  <p className="text-xs text-[var(--theme-text-secondary)] leading-relaxed">
-                    {cap.desc}
-                  </p>
-                </motion.div>
+                  <div className="font-display text-sm text-black uppercase">{cap.title}</div>
+                  <p className="text-xs text-[#2A2A2A] leading-relaxed">{cap.desc}</p>
+                </div>
               ))}
             </div>
-
           </div>
-
         </motion.div>
 
       </div>

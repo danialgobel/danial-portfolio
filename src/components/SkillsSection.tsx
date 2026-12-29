@@ -7,32 +7,30 @@ import { sectionHeaderVariants, staggeredCardVariants } from '../utils/animation
 
 export const SkillsSection: React.FC = () => {
   return (
-    <section id="skills" className="py-10 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-[var(--theme-border-hairline)]">
+    <section id="skills" className="py-12 sm:py-16 px-3 sm:px-6 lg:px-8 border-b-[3px] border-black">
       <div className="max-w-7xl mx-auto flex flex-col gap-6 sm:gap-8">
-        
-        {/* Section Header */}
+
         <motion.div
           initial="offscreen"
           whileInView="onscreen"
           viewport={{ once: true, amount: 0.2 }}
           variants={sectionHeaderVariants}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 border-b border-[var(--theme-border-hairline)] pb-4 sm:pb-5"
+          className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b-[3px] border-black pb-5"
         >
-          <div className="flex flex-col gap-1.5">
-            <div className="flex items-center gap-2 text-xs text-[var(--theme-accent)] font-medium">
-              <span>Stack and System Architecture</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-medium tracking-tight text-[var(--theme-text-primary)]">
-              System Architecture &amp; Stack
+          <div className="flex flex-col gap-2">
+            <span className="neo-badge self-start px-2.5 py-1 text-xs uppercase">
+              03 / Tech Stack
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display tracking-tight text-black uppercase">
+              Arsitektur &amp; Stack
             </h2>
           </div>
-          <p className="max-w-md text-xs sm:text-sm text-[var(--theme-text-secondary)] font-normal leading-relaxed">
-            Arsitektur stack terintegrasi untuk Web Apps, Mobile Systems (Android &amp; iOS), Cloud Realtime Firebase, serta Creative Multimedia Production.
+          <p className="max-w-md text-sm text-[#2A2A2A] font-medium leading-relaxed">
+            Kombinasi teknologi untuk Web Apps, Mobile Systems (Android &amp; iOS), Firebase Cloud, serta produksi video kreatif.
           </p>
         </motion.div>
 
-        {/* Blueprint Style Categories Grid (Apple Glass) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
           {SKILLS_CATEGORIES.map((category, idx) => (
             <motion.div
               key={category.categoryName}
@@ -41,50 +39,38 @@ export const SkillsSection: React.FC = () => {
               whileInView="onscreen"
               viewport={{ once: true, amount: 0.15 }}
               variants={staggeredCardVariants}
-              whileHover={{ y: -3 }}
-              className="rounded-2xl apple-glass spotlight-card p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-xl transition-transform transition-shadow duration-300"
+              className="neo-card flex flex-col justify-between overflow-hidden"
             >
-              <div className="flex flex-col gap-4">
-                {/* Header Category */}
-                <div className="flex items-center justify-between pb-3 border-b border-[var(--theme-border-hairline)]">
-                  <div className="flex items-center gap-2">
-                    {idx === 0 && <Code2 className="w-4 h-4 text-[var(--theme-accent)]" aria-hidden="true" />}
-                    {idx === 1 && <Cpu className="w-4 h-4 text-[var(--theme-accent)]" aria-hidden="true" />}
-                    {idx === 2 && <Layers className="w-4 h-4 text-[var(--theme-accent)]" aria-hidden="true" />}
-                    <h3 className="font-display font-semibold text-base text-[var(--theme-text-primary)] tracking-tight">
+              <div>
+                <div className={`px-5 py-3.5 border-b-[2.5px] border-black flex items-center justify-between gap-2 ${idx === 2 ? 'bg-[#FFDB33]' : 'bg-[#F5ECE7]'}`}>
+                  <div className="flex items-center gap-2 min-w-0">
+                    {idx === 0 && <Code2 className="w-4 h-4 shrink-0" aria-hidden="true" />}
+                    {idx === 1 && <Cpu className="w-4 h-4 shrink-0" aria-hidden="true" />}
+                    {idx === 2 && <Layers className="w-4 h-4 shrink-0" aria-hidden="true" />}
+                    <h3 className="font-display text-base text-black uppercase truncate">
                       {category.categoryName}
                     </h3>
                   </div>
-                  <span className="text-xs px-2 py-0.5 rounded-lg apple-glass-subtle text-[var(--theme-text-muted)] font-semibold">
+                  <span className="bg-black text-white font-mono text-xs font-bold px-2 py-0.5 shrink-0">
                     0{idx + 1}
                   </span>
                 </div>
 
-                {/* Badge Matrix */}
-                <div className="flex flex-wrap gap-2">
+                <div className="p-5 flex flex-wrap gap-2">
                   {category.skills.map((skill) => (
-                    <motion.div
+                    <span
                       key={skill.name}
-                      whileHover={{ scale: 1.04, y: -2 }}
-                      whileTap={{ scale: 0.96 }}
-                      transition={{ type: 'spring', stiffness: 450, damping: 20 }}
-                      className="apple-glass-pill inline-flex items-center gap-2 px-3 py-1.5 rounded-xl cursor-default shadow-xs"
+                      className="neo-badge-white inline-flex items-center gap-2 px-3 py-1.5 text-xs shadow-[2px_2px_0_0_#000]"
                     >
-                      <TechIcon name={skill.iconKey} size={14} className="w-3.5 h-3.5 text-[var(--theme-accent)] shrink-0" aria-hidden="true" />
-                      <span className="text-xs font-medium text-[var(--theme-text-primary)]">
-                        {skill.name}
-                      </span>
-                    </motion.div>
+                      <TechIcon name={skill.iconKey} size={14} className="w-3.5 h-3.5 shrink-0" />
+                      <span>{skill.name}</span>
+                    </span>
                   ))}
                 </div>
               </div>
 
-              {/* Footnote description */}
-              <div className="pt-3 border-t border-[var(--theme-border-hairline)] flex flex-col gap-1">
-                <span className="text-[11px] text-[var(--theme-text-muted)] font-medium">
-                  Specification Brief
-                </span>
-                <p className="text-xs text-[var(--theme-text-secondary)] font-normal leading-relaxed">
+              <div className="px-5 py-4 border-t-2 border-black bg-[#FAF6F3]">
+                <p className="text-xs text-[#2A2A2A] font-medium leading-relaxed">
                   {category.description}
                 </p>
               </div>

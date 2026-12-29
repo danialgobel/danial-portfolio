@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Download, Search } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
 import { ResumeModal } from './ResumeModal';
 import { CommandPalette } from './CommandPalette';
 
@@ -8,21 +7,20 @@ interface NavbarProps {
   activeSection: string;
 }
 
+const NAV_LINKS = [
+  { label: 'Overview', code: '01', href: '#hero', id: 'hero' },
+  { label: 'Projects', code: '02', href: '#projects', id: 'projects' },
+  { label: 'Stack', code: '03', href: '#skills', id: 'skills' },
+  { label: 'Video', code: '04', href: '#creative', id: 'creative' },
+  { label: 'About', code: '05', href: '#about', id: 'about' },
+  { label: 'Contact', code: '06', href: '#contact', id: 'contact' },
+];
+
 export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Global Ctrl+K / Cmd+K listener
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -33,15 +31,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
-
-  const navLinks = [
-    { label: 'Overview', code: '01', href: '#hero', id: 'hero' },
-    { label: 'Projects', code: '02', href: '#projects', id: 'projects' },
-    { label: 'Architecture', code: '03', href: '#skills', id: 'skills' },
-    { label: 'Creative Media', code: '04', href: '#creative', id: 'creative' },
-    { label: 'About', code: '05', href: '#about', id: 'about' },
-    { label: 'Contact', code: '06', href: '#contact', id: 'contact' },
-  ];
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
@@ -54,186 +43,158 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 flex flex-col pointer-events-none transition-transform duration-300">
-        {/* Floating Apple Glass Navigation Bar */}
-        <div className="w-full pointer-events-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-4">
-          <div
-            className={`max-w-7xl mx-auto rounded-2xl glass-nav transition-colors duration-300 ${isScrolled
-                ? 'py-2.5 sm:py-3 px-4 sm:px-6 shadow-md'
-                : 'py-3 sm:py-3.5 px-4 sm:px-6'
-              }`}
-          >
-            <div className="flex items-center justify-between">
-              {/* Logo / Monogram Lockup with Profile Pic Thumbnail */}
-              <a
-                href="#hero"
-                onClick={(e) => handleNavClick(e, '#hero')}
-                className="flex items-center gap-2.5 group rounded-xl"
-                aria-label="Danial Habib Abdillah - Home"
+      <header
+        className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 lg:px-8 pt-3"
+        style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top))' }}
+      >
+        <div className="max-w-7xl mx-auto neo-card px-3.5 sm:px-5 py-2.5">
+          <div className="flex items-center justify-between gap-2">
+            {/* Brand Lockup */}
+            <a
+              href="#hero"
+              onClick={(e) => handleNavClick(e, '#hero')}
+              className="flex items-center gap-2.5 min-w-0 shrink-0"
+              aria-label="Danial Habib Abdillah - Home"
+            >
+              <div className="w-9 h-9 border-2 border-black bg-[#FFDB33] overflow-hidden shrink-0">
+                <img
+                  src="/images/profile.webp"
+                  alt="Danial Habib"
+                  width={36}
+                  height={36}
+                  className="w-full h-full object-cover object-top"
+                  onError={(e) => {
+                    (e.target as HTMLElement).style.display = 'none';
+                  }}
+                />
+              </div>
+
+              <div className="flex flex-col leading-tight min-w-0">
+                <span className="font-display text-sm sm:text-base tracking-tight text-black truncate">
+                  Danial Habib
+                </span>
+                <span className="font-mono text-[10px] font-bold text-[#4A4A4A] uppercase truncate">
+                  Dev &amp; Creator
+                </span>
+              </div>
+            </a>
+
+            {/* Desktop Navigation Links */}
+            <nav className="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
+              {NAV_LINKS.map((link) => {
+                const isActive = activeSection === link.id;
+                return (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    onClick={(e) => handleNavClick(e, link.href)}
+                    className={`px-3 py-1.5 text-xs font-mono font-bold border-2 transition-colors ${
+                      isActive
+                        ? 'bg-[#FFDB33] text-black border-black shadow-[2px_2px_0_0_#000]'
+                        : 'bg-transparent text-black border-transparent hover:border-black hover:bg-[#FAE583]'
+                    }`}
+                  >
+                    <span className="mr-1 opacity-70">{link.code}</span>
+                    <span>{link.label}</span>
+                  </a>
+                );
+              })}
+            </nav>
+
+            {/* Right Action Buttons */}
+            <div className="hidden sm:flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setIsCommandPaletteOpen(true)}
+                className="neo-btn-secondary inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-2"
+                aria-label="Buka Command Palette (Ctrl+K)"
+                title="Buka Command Palette (Ctrl+K)"
               >
-                <div className="relative w-8 h-8 rounded-xl overflow-hidden border border-[var(--theme-border-subtle)] bg-slate-900 text-white flex items-center justify-center font-display font-bold text-xs tracking-tight">
-                  <img
-                    src="/images/profile.webp"
-                    alt="Danial Habib"
-                    width={32}
-                    height={32}
-                    className="w-full h-full object-cover object-top"
-                    onError={(e) => {
-                      (e.target as HTMLElement).style.display = 'none';
-                    }}
-                  />
-                </div>
+                <Search className="w-3.5 h-3.5" aria-hidden="true" />
+                <kbd className="text-[10px] font-bold">Ctrl K</kbd>
+              </button>
 
-                <div className="flex flex-col">
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-display text-sm font-semibold tracking-tight text-[var(--theme-text-primary)] group-hover:text-[var(--theme-accent)] transition-colors">
-                      Danial Habib
-                    </span>
-                  </div>
-                  <span className="text-[10px] text-[var(--theme-text-muted)]">
-                    Informatics and Creator
-                  </span>
-                </div>
+              <button
+                type="button"
+                onClick={() => setIsResumeOpen(true)}
+                className="neo-btn-secondary inline-flex items-center gap-1.5 text-xs px-3 py-2"
+              >
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>CV</span>
+              </button>
+
+              <a
+                href="#contact"
+                onClick={(e) => handleNavClick(e, '#contact')}
+                className="neo-btn-primary inline-flex items-center gap-1.5 text-xs px-3.5 py-2"
+              >
+                <span>Hubungi</span>
               </a>
+            </div>
 
-              {/* Desktop Navigation Links */}
-              <nav className="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
-                {navLinks.map((link) => {
-                  const isActive = activeSection === link.id;
-                  return (
-                    <a
-                      key={link.id}
-                      href={link.href}
-                      onClick={(e) => handleNavClick(e, link.href)}
-                      className={`px-3 py-1.5 rounded-xl text-xs transition-colors flex items-center gap-1.5 ${isActive
-                          ? 'apple-glass-button-primary font-semibold'
-                          : 'text-[var(--theme-text-secondary)] hover:text-[var(--theme-text-primary)] hover:bg-[var(--theme-surface-subtle)]'
-                        }`}
-                    >
-                      <span className={isActive ? 'text-white/80 text-[11px]' : 'text-[var(--theme-text-muted)] text-[11px]'}>
-                        {link.code}
-                      </span>
-                      <span>{link.label}</span>
-                    </a>
-                  );
-                })}
-              </nav>
+            {/* Mobile Menu Toggle */}
+            <button
+              id="mobile-menu-toggle"
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center border-2 border-black bg-[#FFDB33] text-black shadow-[2px_2px_0_0_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+              aria-label={mobileMenuOpen ? 'Tutup navigasi' : 'Buka navigasi'}
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5 stroke-[2.5]" aria-hidden="true" /> : <Menu className="w-5 h-5 stroke-[2.5]" aria-hidden="true" />}
+            </button>
+          </div>
 
-              {/* Right Action Buttons */}
-              <div className="hidden sm:flex items-center gap-2.5">
+          {/* Mobile Drawer (transform + opacity only, zero height layout reflow) */}
+          {mobileMenuOpen && (
+            <div className="lg:hidden mt-3 pt-3 border-t-2 border-black flex flex-col gap-1.5 pb-1">
+              {NAV_LINKS.map((link) => {
+                const isActive = activeSection === link.id;
+                return (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    onClick={(e) => handleNavClick(e, link.href)}
+                    className={`px-3 py-2.5 min-h-[44px] text-sm font-bold border-2 flex items-center justify-between ${
+                      isActive
+                        ? 'bg-[#FFDB33] text-black border-black shadow-[2px_2px_0_0_#000]'
+                        : 'bg-white text-black border-transparent hover:border-black'
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                    <span className="font-mono text-xs">{link.code}</span>
+                  </a>
+                );
+              })}
+
+              <div className="pt-2 mt-1 border-t-2 border-black grid grid-cols-2 gap-2">
                 <button
                   type="button"
-                  onClick={() => setIsCommandPaletteOpen(true)}
-                  className="apple-glass-subtle inline-flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-xl text-[var(--theme-text-muted)] hover:text-[var(--theme-text-primary)] transition-colors cursor-pointer"
-                  aria-label="Buka Command Palette (Ctrl+K)"
-                  title="Buka Command Palette (Ctrl+K)"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setIsResumeOpen(true);
+                  }}
+                  className="neo-btn-secondary min-h-[44px] text-xs px-3 py-2 flex items-center justify-center gap-1.5"
                 >
-                  <Search className="w-3.5 h-3.5 text-[var(--theme-accent)]" aria-hidden="true" />
-                  <kbd className="px-1.5 py-0.5 rounded bg-black/10 text-[10px] font-mono border border-black/10">
-                    Ctrl K
-                  </kbd>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setIsResumeOpen(true)}
-                  className="apple-glass-subtle inline-flex items-center gap-1.5 text-xs px-3.5 py-1.5 rounded-xl text-[var(--theme-text-primary)] transition-colors font-medium cursor-pointer"
-                >
-                  <Download className="w-3.5 h-3.5 text-[var(--theme-accent)]" aria-hidden="true" />
-                  <span>Resume [CV]</span>
+                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Resume CV</span>
                 </button>
 
                 <a
                   href="#contact"
                   onClick={(e) => handleNavClick(e, '#contact')}
-                  className="apple-glass-button-primary inline-flex items-center gap-1.5 text-xs px-3.5 py-1.5 rounded-xl transition-colors font-medium"
+                  className="neo-btn-primary min-h-[44px] text-xs px-3 py-2 flex items-center justify-center"
                 >
-                  <span>Hubungi</span>
+                  Hubungi Saya
                 </a>
               </div>
-
-              {/* Mobile Menu Toggle Button */}
-              <button
-                id="mobile-menu-toggle"
-                type="button"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center p-2 text-[var(--theme-text-primary)] hover:bg-[var(--theme-surface-subtle)] rounded-xl border border-[var(--theme-border-hairline)] transition-colors"
-                aria-label={mobileMenuOpen ? 'Tutup navigasi' : 'Buka navigasi'}
-                aria-expanded={mobileMenuOpen}
-              >
-                {mobileMenuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
-              </button>
             </div>
-
-            {/* Mobile Dropdown Menu Drawer */}
-            <AnimatePresence>
-              {mobileMenuOpen && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.25, ease: 'easeInOut' }}
-                  className="lg:hidden mt-3 pt-3 border-t border-[var(--theme-border-hairline)] flex flex-col gap-1 pb-2"
-                >
-                  {navLinks.map((link) => (
-                    <a
-                      key={link.id}
-                      href={link.href}
-                      onClick={(e) => handleNavClick(e, link.href)}
-                      className="px-3 py-2 text-[var(--theme-text-secondary)] hover:text-[var(--theme-text-primary)] hover:bg-white/10 rounded-xl text-xs transition-colors flex items-center justify-between"
-                    >
-                      <span>{link.label}</span>
-                      <span className="text-[11px] text-[var(--theme-text-muted)]">{link.code}</span>
-                    </a>
-                  ))}
-
-                  <div className="pt-2 mt-1 border-t border-[var(--theme-border-hairline)] flex flex-col gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMobileMenuOpen(false);
-                        setIsCommandPaletteOpen(true);
-                      }}
-                      className="apple-glass-subtle flex items-center justify-between text-xs py-2 px-4 rounded-xl text-[var(--theme-text-primary)] font-medium text-left cursor-pointer whitespace-nowrap"
-                    >
-                      <div className="flex items-center gap-2">
-                        <Search className="w-3.5 h-3.5 text-[var(--theme-accent)]" aria-hidden="true" />
-                        <span>Command Palette</span>
-                      </div>
-                      <kbd className="px-1.5 py-0.5 rounded bg-black/10 text-[10px] font-mono">Ctrl K</kbd>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMobileMenuOpen(false);
-                        setIsResumeOpen(true);
-                      }}
-                      className="apple-glass-subtle text-center text-xs py-2 px-4 rounded-xl font-medium cursor-pointer flex items-center justify-center gap-1.5"
-                    >
-                      <Download className="w-3.5 h-3.5 text-[var(--theme-accent)]" aria-hidden="true" />
-                      <span>Lihat Resume [CV]</span>
-                    </button>
-
-                    <a
-                      href="#contact"
-                      onClick={(e) => handleNavClick(e, '#contact')}
-                      className="apple-glass-button-primary text-center text-xs py-2.5 px-4 rounded-xl font-semibold shadow-md"
-                    >
-                      Hubungi Saya
-                    </a>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+          )}
         </div>
       </header>
 
-      {/* Resume Modal */}
       <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
 
-      {/* Command Palette (Ctrl+K) */}
       <CommandPalette
         isOpen={isCommandPaletteOpen}
         onClose={() => setIsCommandPaletteOpen(false)}

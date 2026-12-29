@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { X, Mail, GraduationCap, CheckCircle2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { EASE_OUT } from '../utils/animationVariants';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -9,15 +10,15 @@ interface ResumeModalProps {
 
 export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
   useEffect(() => {
+    if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    }
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = 'auto';
+      document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen, onClose]);
@@ -25,110 +26,109 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true">
-          {/* Backdrop */}
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="resume-modal-title"
+        >
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
             onClick={onClose}
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/70"
           />
 
-          {/* Modal Card */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 16 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 16 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="relative w-full max-w-xl rounded-3xl apple-glass p-6 sm:p-8 shadow-2xl border border-white/20 z-10 overflow-hidden flex flex-col gap-5"
+            initial={{ opacity: 0, transform: 'scale(0.96) translateY(8px)' }}
+            animate={{ opacity: 1, transform: 'scale(1) translateY(0px)' }}
+            exit={{ opacity: 0, transform: 'scale(0.97) translateY(4px)' }}
+            transition={{ duration: 0.2, ease: EASE_OUT }}
+            className="relative w-full max-w-xl max-h-[85dvh] overflow-y-auto scroll-contain neo-card-lg z-10"
           >
-            {/* Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-[var(--theme-border-hairline)]">
-              <div className="flex items-center gap-2 text-xs text-[var(--theme-accent)] font-semibold">
-                <span>Curriculum Vitae and Credentials</span>
-              </div>
+            <div className="bg-[#FFDB33] border-b-[3px] border-black px-5 py-3.5 flex items-center justify-between gap-2">
+              <span className="font-mono text-xs font-bold uppercase text-black">
+                Curriculum Vitae &amp; Credentials
+              </span>
               <button
                 type="button"
                 onClick={onClose}
-                className="p-1.5 rounded-xl apple-glass-subtle text-[var(--theme-text-muted)] hover:text-[var(--theme-text-primary)] transition-colors cursor-pointer"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center bg-white border-2 border-black shadow-[2px_2px_0_0_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
                 aria-label="Tutup jendela resume"
               >
-                <X className="w-4 h-4" aria-hidden="true" />
+                <X className="w-5 h-5 stroke-[2.5]" aria-hidden="true" />
               </button>
             </div>
 
-            {/* Candidate Identity */}
-            <div className="flex items-start gap-4">
-              <div className="w-14 h-14 rounded-2xl overflow-hidden border border-white/20 shadow-md shrink-0">
-                <img
-                  src="/images/profile.webp"
-                  alt="Danial Habib Abdillah"
-                  width={56}
-                  height={56}
-                  className="w-full h-full object-cover object-top"
-                />
-              </div>
-              <div className="flex flex-col gap-0.5">
-                <h3 className="text-xl font-display font-bold text-[var(--theme-text-primary)]">
-                  Danial Habib Abdillah
-                </h3>
-                <p className="text-xs text-[var(--theme-accent)] font-medium">
-                  Informatics Student, Digital Creator, Video Specialist
-                </p>
-                <div className="flex items-center gap-1.5 text-xs text-[var(--theme-text-muted)] pt-0.5">
-                  <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Teknik Informatika, Universitas Ahmad Dahlan (UAD)</span>
+            <div className="p-5 sm:p-7 flex flex-col gap-5">
+              <div className="flex items-start gap-4">
+                <div className="w-16 h-16 border-2 border-black shadow-[3px_3px_0_0_#000] overflow-hidden shrink-0">
+                  <img
+                    src="/images/profile.webp"
+                    alt="Danial Habib Abdillah"
+                    width={64}
+                    height={64}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div className="flex flex-col gap-0.5">
+                  <h3 id="resume-modal-title" className="text-xl font-display text-black uppercase">
+                    Danial Habib Abdillah
+                  </h3>
+                  <p className="font-mono text-xs font-bold text-[#4A4A4A]">
+                    Informatics Student, Digital Creator, Video Specialist
+                  </p>
+                  <div className="flex items-center gap-1.5 text-xs font-medium text-black pt-0.5">
+                    <GraduationCap className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Teknik Informatika, UAD Yogyakarta</span>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Quick Skills Summary */}
-            <div className="rounded-2xl apple-glass-subtle p-4 flex flex-col gap-2.5">
-              <span className="text-xs font-semibold text-[var(--theme-text-muted)]">
-                Ringkasan Kompetensi Teknis:
-              </span>
-              <ul className="text-xs text-[var(--theme-text-secondary)] space-y-1.5 font-normal leading-relaxed">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[var(--theme-accent)] shrink-0" aria-hidden="true" />
-                  <span><strong>Web Platform:</strong> React 19, TypeScript, Tailwind CSS, Vite</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[var(--theme-accent)] shrink-0" aria-hidden="true" />
-                  <span><strong>Mobile & Backend:</strong> Android & iOS Client, Firebase Firestore & Auth</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[var(--theme-accent)] shrink-0" aria-hidden="true" />
-                  <span><strong>Creative Media:</strong> 3+ Tahun CapCut Desktop, Pacing Video, Motion</span>
-                </li>
-              </ul>
-            </div>
+              <div className="p-4 bg-[#F5ECE7] border-2 border-black flex flex-col gap-2.5">
+                <span className="font-mono text-xs font-bold uppercase text-black">
+                  Ringkasan Kompetensi
+                </span>
+                <ul className="text-xs sm:text-sm text-[#1F1F1F] space-y-2 leading-relaxed">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                    <span><strong>Web Platform:</strong> React 19, TypeScript, Tailwind CSS, Vite</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                    <span><strong>Mobile &amp; Backend:</strong> Android &amp; iOS Client, Firebase Firestore &amp; Auth</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                    <span><strong>Creative Media:</strong> 3+ Tahun CapCut Desktop, Pacing Video, Motion</span>
+                  </li>
+                </ul>
+              </div>
 
-            {/* Note & Action */}
-            <div className="flex flex-col gap-3 pt-1">
-              <p className="text-xs text-[var(--theme-text-muted)] leading-relaxed">
-                Untuk menjaga privasi nomor kontak pribadi, berkas dokumen resume (PDF) lengkap dapat diminta langsung melalui email resmi atau pesan diskusi proyek.
+              <p className="text-xs text-[#4A4A4A] leading-relaxed">
+                Untuk menjaga privasi kontak pribadi, dokumen PDF resume lengkap dapat diminta langsung melalui email resmi.
               </p>
 
               <div className="flex flex-wrap items-center gap-3">
                 <a
                   href="mailto:danialgobel26@gmail.com?subject=Permintaan%20Dokumen%20Resume%20CV%20-%20Danial%20Habib"
-                  className="apple-glass-button-primary px-5 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold flex items-center gap-2 whitespace-nowrap"
+                  className="neo-btn-primary px-5 py-2.5 min-h-[44px] font-mono uppercase text-xs inline-flex items-center gap-2 whitespace-nowrap"
                 >
-                  <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Mail className="w-4 h-4" aria-hidden="true" />
                   <span>Minta CV via Email</span>
                 </a>
 
                 <button
                   type="button"
                   onClick={onClose}
-                  className="apple-glass-button-secondary px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold"
+                  className="neo-btn-secondary px-4 py-2.5 min-h-[44px] font-mono uppercase text-xs"
                 >
                   Tutup
                 </button>
               </div>
             </div>
-
           </motion.div>
         </div>
       )}

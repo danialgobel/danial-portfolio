@@ -7,7 +7,6 @@ import { CreativeSection } from './components/CreativeSection';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { AnimatedBackground } from './components/AnimatedBackground';
 import { initDiscordTracker } from './services/discordTracker';
 import { MotionConfig, motion, useScroll, useSpring } from 'motion/react';
 import { ToastProvider } from './components/Toast';
@@ -18,12 +17,10 @@ export const App: React.FC = () => {
   const [activeSection, setActiveSection] = useState<string>('hero');
 
   useEffect(() => {
-    // Defer analytics tracker initialization so initial render stays unblocked
-    const timer = window.setTimeout(() => initDiscordTracker(), 800);
-    return () => window.clearTimeout(timer);
+    const timer = globalThis.setTimeout(() => initDiscordTracker(), 800);
+    return () => globalThis.clearTimeout(timer);
   }, []);
 
-  // Track active nav section with IntersectionObserver (no layout thrashing on scroll)
   useEffect(() => {
     const elements = SECTION_IDS
       .map((id) => document.getElementById(id))
@@ -52,23 +49,19 @@ export const App: React.FC = () => {
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 30,
+    stiffness: 160,
+    damping: 32,
     restDelta: 0.001,
   });
 
   return (
     <MotionConfig reducedMotion="user">
       <ToastProvider>
-        <div
-          id="app-theme-root"
-          className="relative min-h-screen flex flex-col font-sans overflow-x-clip"
-        >
-          <AnimatedBackground />
-
+        <div id="app-root" className="relative min-h-screen flex flex-col font-sans overflow-x-clip bg-[var(--background)] text-[var(--foreground)]">
+          {/* Hard-edged scroll progress bar */}
           <motion.div
             style={{ scaleX }}
-            className="fixed top-0 left-0 right-0 h-[2.5px] bg-[var(--theme-accent)] origin-left z-[100] pointer-events-none"
+            className="fixed top-0 left-0 right-0 h-[4px] bg-[var(--primary)] border-b border-black origin-left z-[100] pointer-events-none"
           />
 
           <Navbar activeSection={activeSection} />
@@ -82,9 +75,7 @@ export const App: React.FC = () => {
             <ContactSection />
           </main>
 
-          <div className="relative z-10">
-            <Footer />
-          </div>
+          <Footer />
         </div>
       </ToastProvider>
     </MotionConfig>

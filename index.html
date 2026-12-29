@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+
     <!-- Primary SEO Meta Tags -->
     <title>Danial Habib Abdillah | Informatics Student &amp; Digital Creator</title>
     <meta name="title" content="Danial Habib Abdillah | Informatics Student &amp; Digital Creator" />
     <meta name="description" content="Portfolio resmi Danial Habib Abdillah. Mahasiswa Teknik Informatika UAD Yogyakarta. Membangun Web Apps, Mobile Apps, Digital Products, Automation, serta Video Editing &amp; Content Creation dengan 3 tahun pengalaman CapCut Desktop." />
     <meta name="author" content="Danial Habib Abdillah" />
     <meta name="keywords" content="Danial Habib Abdillah, Informatics Student, Digital Creator, Video Editor, Web Development, React, TypeScript, Tailwind CSS, Firebase, Android, iOS, Tanabrew, Lensa Shafa, CapCut Desktop, Yogyakarta, UAD" />
-    <meta name="theme-color" content="#F9FAF7" />
+    <meta name="theme-color" content="#F5ECE7" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -28,10 +28,10 @@
     <!-- Preload Hero Profile Image (WebP) -->
     <link rel="preload" as="image" href="/images/profile.webp" fetchpriority="high" />
 
-    <!-- Google Fonts: Space Grotesk, Hanken Grotesk, JetBrains Mono -->
+    <!-- Google Fonts: Archivo Black, Space Grotesk, Space Mono (RetroUI / Neobrutalism) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 
     <!-- Microsoft Clarity (deferred until idle after load) -->
     <script type="text/javascript">
@@ -43,15 +43,15 @@
             y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           })(window, document, "clarity", "script", "yzn3t7oord");
         };
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(run, { timeout: 4000 });
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(run, { timeout: 4000 });
         } else {
-          setTimeout(run, 2000);
+          window.setTimeout(run, 2000);
         }
       });
     </script>
   </head>
-  <body class="bg-[#F9FAF7] text-[#191C1B] antialiased selection:bg-[#191C1B] selection:text-white">
+  <body class="bg-[#F5ECE7] text-[#000000] antialiased selection:bg-[#FFDB33] selection:text-[#000000]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

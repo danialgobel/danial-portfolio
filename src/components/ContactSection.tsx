@@ -19,7 +19,7 @@ export const ContactSection: React.FC = () => {
     navigator.clipboard.writeText(email);
     setCopied(true);
     showToast('Alamat email berhasil disalin!');
-    setTimeout(() => setCopied(false), 2000);
+    globalThis.setTimeout(() => setCopied(false), 2000);
   };
 
   const handleCopyPortfolioLink = () => {
@@ -30,7 +30,7 @@ export const ContactSection: React.FC = () => {
 
   const handleShareWhatsApp = () => {
     const url = window.location.origin || 'https://danial-portfolio-inky.vercel.app';
-    const text = encodeURIComponent(`Halo! Cek web portofolio interaktif Danial Habib Abdillah (Informatics Student, Digital Creator & Video Editor): ${url}`);
+    const text = encodeURIComponent(`Halo! Cek web portofolio Danial Habib Abdillah (Informatics Student, Digital Creator & Video Editor): ${url}`);
     window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
   };
 
@@ -58,7 +58,7 @@ export const ContactSection: React.FC = () => {
       setFormSubmitted(true);
       setFormData({ name: '', contact: '', message: '' });
       showToast('Pesan berhasil terkirim langsung ke Danial!');
-      setTimeout(() => setFormSubmitted(false), 4000);
+      globalThis.setTimeout(() => setFormSubmitted(false), 4000);
     } catch {
       showToast('Gagal mengirim pesan. Silakan hubungi via email langsung.');
     } finally {
@@ -67,325 +67,288 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-10 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-[var(--theme-border-hairline)]">
+    <section id="contact" className="py-12 sm:py-16 px-3 sm:px-6 lg:px-8 border-b-[3px] border-black">
       <div className="max-w-7xl mx-auto flex flex-col gap-6 sm:gap-8">
-        
-        {/* Section Header */}
+
         <motion.div
           initial="offscreen"
           whileInView="onscreen"
           viewport={{ once: true, amount: 0.2 }}
           variants={sectionHeaderVariants}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 border-b border-[var(--theme-border-hairline)] pb-4 sm:pb-5"
+          className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b-[3px] border-black pb-5"
         >
-          <div className="flex flex-col gap-1.5">
-            <div className="flex items-center gap-2 text-xs text-[var(--theme-accent)] font-medium">
-              <span>Contact and Inquiries</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-medium tracking-tight text-[var(--theme-text-primary)]">
+          <div className="flex flex-col gap-2">
+            <span className="neo-badge self-start px-2.5 py-1 text-xs uppercase">
+              06 / Contact
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display tracking-tight text-black uppercase">
               Mulai Diskusi Proyek
             </h2>
           </div>
-          <p className="max-w-md text-xs sm:text-sm text-[var(--theme-text-secondary)] font-normal leading-relaxed">
-            Terbuka untuk kolaborasi proyek digital, perancangan web/mobile app, otomatisasi sistem, maupun kebutuhan video editing kreatif.
+          <p className="max-w-md text-sm text-[#2A2A2A] font-medium leading-relaxed">
+            Terbuka untuk kolaborasi web/mobile app, otomasi sistem, maupun kebutuhan video editing.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-start">
-          
-          {/* Left Column: Direct Message Form (Direct to Discord) */}
-          <div className="lg:col-span-7 flex flex-col gap-4 sm:gap-5">
-            
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+
+          {/* Left Column: Direct Message Form */}
+          <div className="lg:col-span-7 flex flex-col gap-5">
             <motion.div
               custom={0}
               initial="offscreen"
               whileInView="onscreen"
               viewport={{ once: true, amount: 0.15 }}
               variants={staggeredCardVariants}
-              className="rounded-3xl apple-glass spotlight-card p-6 sm:p-8 flex flex-col gap-5 shadow-2xl relative overflow-hidden"
+              className="neo-card-lg overflow-hidden"
             >
-              {/* Header */}
-              <div className="flex items-center justify-between text-xs text-[var(--theme-text-muted)] border-b border-[var(--theme-border-hairline)] pb-3.5">
-                <div className="flex items-center gap-2">
-                  <MessageSquare className="w-4 h-4 text-[var(--theme-accent)]" aria-hidden="true" />
-                  <span className="font-semibold text-[var(--theme-text-primary)]">
-                    Kirim Pesan Langsung
-                  </span>
+              <div className="bg-[#FFDB33] border-b-[3px] border-black px-5 py-3 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase text-black">
+                  <MessageSquare className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Kirim Pesan Langsung</span>
                 </div>
-                <span className="text-[var(--theme-accent)] flex items-center gap-1.5 text-xs font-medium">
-                  Notifikasi Instan
+                <span className="bg-black text-[#FFDB33] px-2 py-0.5 font-mono text-[10px] font-bold uppercase">
+                  Direct Inbox
                 </span>
               </div>
 
-              <div className="flex flex-col gap-1">
-                <h3 className="text-lg sm:text-xl font-display font-semibold text-[var(--theme-text-primary)] tracking-tight">
-                  Ada Rencana Proyek atau Pertanyaan?
-                </h3>
-                <p className="text-xs text-[var(--theme-text-secondary)] leading-relaxed">
-                  Tulis pesanmu di bawah. Pesan ini akan langsung masuk ke ponsel saya secara real-time.
-                </p>
+              <div className="p-5 sm:p-8 flex flex-col gap-4">
+                <div className="flex flex-col gap-1">
+                  <h3 className="text-lg sm:text-xl font-display text-black uppercase">
+                    Ada Rencana Proyek atau Pertanyaan?
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#2A2A2A] leading-relaxed">
+                    Tulis pesanmu di bawah. Notifikasi masuk langsung ke ponsel saya.
+                  </p>
+                </div>
+
+                <form onSubmit={handleSubmitMessage} className="flex flex-col gap-4 pt-1">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div className="flex flex-col gap-1.5">
+                      <label htmlFor="contact-name" className="font-mono text-xs font-bold uppercase text-black">
+                        Nama
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        required
+                        maxLength={120}
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        placeholder="Nama kamu"
+                        className="neo-input px-3.5 py-2.5 min-h-[44px] text-base sm:text-sm placeholder-[#666]"
+                      />
+                    </div>
+
+                    <div className="flex flex-col gap-1.5">
+                      <label htmlFor="contact-info" className="font-mono text-xs font-bold uppercase text-black">
+                        WhatsApp / Email
+                      </label>
+                      <input
+                        id="contact-info"
+                        type="text"
+                        required
+                        maxLength={160}
+                        value={formData.contact}
+                        onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
+                        placeholder="0812xxxx atau email@domain.com"
+                        className="neo-input px-3.5 py-2.5 min-h-[44px] text-base sm:text-sm placeholder-[#666]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="contact-message" className="font-mono text-xs font-bold uppercase text-black">
+                      Pesan / Ringkasan Proyek
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      required
+                      rows={4}
+                      maxLength={950}
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      placeholder="Ceritakan gambaran kebutuhan proyek, video editing, atau sistem yang ingin dibuat..."
+                      className="neo-input px-3.5 py-2.5 text-base sm:text-sm placeholder-[#666] resize-none"
+                    />
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="neo-btn-primary px-5 py-3 min-h-[44px] font-mono uppercase text-xs flex items-center gap-2 disabled:opacity-60"
+                    >
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                          <span>Mengirim…</span>
+                        </>
+                      ) : formSubmitted ? (
+                        <>
+                          <Check className="w-4 h-4" aria-hidden="true" />
+                          <span>Terkirim</span>
+                        </>
+                      ) : (
+                        <>
+                          <Send className="w-4 h-4" aria-hidden="true" />
+                          <span>Kirim Pesan</span>
+                        </>
+                      )}
+                    </button>
+
+                    <span className="font-mono text-[11px] font-bold text-[#4A4A4A]">
+                      Dikirim aman via endpoint server
+                    </span>
+                  </div>
+                </form>
               </div>
-
-              <form onSubmit={handleSubmitMessage} className="flex flex-col gap-3.5 pt-1">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="flex flex-col gap-1.5">
-                    <label htmlFor="contact-name" className="text-xs text-[var(--theme-text-muted)] font-medium">
-                      Nama Lengkap / Panggilan
-                    </label>
-                    <input
-                      id="contact-name"
-                      type="text"
-                      required
-                      maxLength={120}
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="Nama kamu"
-                      className="px-3.5 py-2.5 min-h-[44px] rounded-xl apple-glass-subtle border border-[var(--theme-border-hairline)] text-xs text-[var(--theme-text-primary)] placeholder-[var(--theme-text-muted)] focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
-                    />
-                  </div>
-
-                  <div className="flex flex-col gap-1.5">
-                    <label htmlFor="contact-info" className="text-xs text-[var(--theme-text-muted)] font-medium">
-                      No. WhatsApp atau Email
-                    </label>
-                    <input
-                      id="contact-info"
-                      type="text"
-                      required
-                      maxLength={160}
-                      value={formData.contact}
-                      onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
-                      placeholder="0812xxxx atau email@domain.com"
-                      className="px-3.5 py-2.5 min-h-[44px] rounded-xl apple-glass-subtle border border-[var(--theme-border-hairline)] text-xs text-[var(--theme-text-primary)] placeholder-[var(--theme-text-muted)] focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
-                    />
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <label htmlFor="contact-message" className="text-xs text-[var(--theme-text-muted)] font-medium">
-                    Pesan / Ringkasan Kolaborasi
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    required
-                    rows={3}
-                    maxLength={950}
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Ceritakan gambaran kebutuhan proyek, video editing, atau sistem yang ingin dibuat..."
-                    className="px-3.5 py-2.5 rounded-xl apple-glass-subtle border border-[var(--theme-border-hairline)] text-xs text-[var(--theme-text-primary)] placeholder-[var(--theme-text-muted)] focus:outline-none focus:border-[var(--theme-accent)] transition-colors resize-none"
-                  />
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-                  <motion.button
-                    whileHover={{ scale: 1.01, y: -1 }}
-                    whileTap={{ scale: 0.98 }}
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="apple-glass-button-primary px-5 py-2.5 min-h-[44px] rounded-xl font-semibold text-xs flex items-center gap-2 shadow-sm disabled:opacity-60 cursor-pointer"
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
-                        <span>Mengirim Pesan…</span>
-                      </>
-                    ) : formSubmitted ? (
-                      <>
-                        <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>Pesan Berhasil Terkirim</span>
-                      </>
-                    ) : (
-                      <>
-                        <Send className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>Kirim Pesan Langsung</span>
-                      </>
-                    )}
-                  </motion.button>
-
-                  <span className="text-[11px] text-[var(--theme-text-muted)]">
-                    Dikirim aman melalui endpoint server
-                  </span>
-                </div>
-              </form>
             </motion.div>
 
-            {/* Academic & Geographic Anchor */}
             <motion.div
               custom={1}
               initial="offscreen"
               whileInView="onscreen"
               viewport={{ once: true, amount: 0.15 }}
               variants={staggeredCardVariants}
-              className="p-5 rounded-2xl apple-glass spotlight-card shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs"
+              className="neo-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
             >
               <div className="flex items-center gap-2.5">
-                <MapPin className="w-4 h-4 text-[var(--theme-accent)]" aria-hidden="true" />
+                <MapPin className="w-5 h-5 text-black shrink-0" aria-hidden="true" />
                 <div className="flex flex-col">
-                  <span className="font-semibold text-[var(--theme-text-primary)]">Yogyakarta, Indonesia</span>
-                  <span className="text-[11px] text-[var(--theme-text-muted)]">Universitas Ahmad Dahlan (UAD)</span>
+                  <span className="font-display text-sm text-black uppercase">Yogyakarta, Indonesia</span>
+                  <span className="font-mono text-xs text-[#4A4A4A]">Universitas Ahmad Dahlan (UAD)</span>
                 </div>
               </div>
-              <span className="px-2.5 py-0.5 rounded-lg bg-[var(--theme-accent-light)] text-[var(--theme-badge-text)] text-[11px] font-bold self-start sm:self-auto border border-[var(--theme-border-subtle)]">
-                Base Operational
+              <span className="neo-badge px-2.5 py-1 text-[11px] uppercase self-start sm:self-auto">
+                Base
               </span>
             </motion.div>
-
           </div>
 
-          {/* Right Column: Email, Quick Share & Social Channels */}
+          {/* Right Column: Email, Share & Social */}
           <div className="lg:col-span-5 flex flex-col gap-4">
-            
-            {/* Primary Email Card */}
             <motion.div
               custom={2}
               initial="offscreen"
               whileInView="onscreen"
               viewport={{ once: true, amount: 0.15 }}
               variants={staggeredCardVariants}
-              className="rounded-3xl apple-glass spotlight-card p-5 sm:p-6 flex flex-col gap-4 shadow-xl"
+              className="neo-card p-5 sm:p-6 flex flex-col gap-4"
             >
-              <div className="flex items-center justify-between text-xs text-[var(--theme-text-muted)] border-b border-[var(--theme-border-hairline)] pb-2.5">
-                <div className="flex items-center gap-2">
-                  <TechIcon name="gmail" size={18} className="w-4.5 h-4.5 shrink-0" aria-hidden="true" />
-                  <span className="font-semibold text-[var(--theme-text-primary)]">Google Gmail</span>
+              <div className="flex items-center justify-between pb-3 border-b-2 border-black">
+                <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase text-black">
+                  <TechIcon name="gmail" size={18} className="w-4.5 h-4.5 shrink-0" />
+                  <span>Google Gmail</span>
                 </div>
-                <span className="text-[var(--theme-accent)] text-xs font-medium">
-                  Respon Cepat
-                </span>
+                <span className="neo-badge px-2 py-0.5 text-[10px] uppercase">Respon Cepat</span>
               </div>
 
               <div className="flex flex-col gap-1">
-                <span className="text-xs text-[var(--theme-text-muted)]">
-                  Official Email Address
+                <span className="font-mono text-[11px] font-bold uppercase text-[#4A4A4A]">
+                  Email Resmi
                 </span>
-                <span className="text-base sm:text-xl font-semibold text-[var(--theme-text-primary)] break-all">
+                <span className="text-base sm:text-lg font-display text-black break-all">
                   {email}
                 </span>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                <motion.a
-                  whileHover={{ scale: 1.02, y: -1 }}
-                  whileTap={{ scale: 0.98 }}
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <a
                   href={`mailto:${email}?subject=Kolaborasi%20Proyek%20Digital%20-%20Danial%20Habib`}
-                  className="apple-glass-button-primary px-3.5 py-2 min-h-[44px] rounded-xl font-semibold text-xs flex items-center gap-1.5 shadow-sm"
+                  className="neo-btn-primary px-4 py-2.5 min-h-[44px] font-mono uppercase text-xs inline-flex items-center gap-1.5"
                 >
-                  <Send className="w-3 h-3" aria-hidden="true" />
+                  <Send className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Kirim Email</span>
-                </motion.a>
+                </a>
 
-                <motion.button
-                  whileHover={{ scale: 1.02, y: -1 }}
-                  whileTap={{ scale: 0.98 }}
+                <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="apple-glass-button-secondary px-3.5 py-2 min-h-[44px] rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                  className="neo-btn-secondary px-4 py-2.5 min-h-[44px] font-mono uppercase text-xs inline-flex items-center gap-1.5"
                 >
                   {copied ? (
                     <>
-                      <Check className="w-3 h-3 text-[var(--theme-accent)]" aria-hidden="true" />
-                      <span className="text-[var(--theme-accent)]">Tersalin!</span>
+                      <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Tersalin</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3 h-3 text-[var(--theme-text-muted)]" aria-hidden="true" />
+                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Salin Email</span>
                     </>
                   )}
-                </motion.button>
+                </button>
               </div>
             </motion.div>
 
-            {/* Quick Share Card (Bagikan ke WA / Salin Tautan) */}
             <motion.div
               custom={3}
               initial="offscreen"
               whileInView="onscreen"
               viewport={{ once: true, amount: 0.15 }}
               variants={staggeredCardVariants}
-              className="rounded-3xl apple-glass spotlight-card p-5 flex flex-col gap-3 shadow-xl"
+              className="neo-card p-5 flex flex-col gap-3"
             >
-              <div className="flex items-center justify-between text-xs text-[var(--theme-text-muted)] border-b border-[var(--theme-border-hairline)] pb-2">
-                <div className="flex items-center gap-2">
-                  <Share2 className="w-4 h-4 text-[var(--theme-accent)]" aria-hidden="true" />
-                  <span className="font-semibold text-[var(--theme-text-primary)]">
-                    Bagikan Portofolio
-                  </span>
-                </div>
-                <span className="text-xs text-[var(--theme-text-muted)]">Bagikan Cepat</span>
+              <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase text-black pb-2.5 border-b-2 border-black">
+                <Share2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Bagikan Portofolio</span>
               </div>
 
-              <p className="text-xs text-[var(--theme-text-secondary)] leading-relaxed font-normal">
-                Suka dengan karya atau profil ini? Kamu bisa membagikannya langsung ke rekan kerja atau grup WhatsApp.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                <motion.button
-                  whileHover={{ scale: 1.02, y: -1 }}
-                  whileTap={{ scale: 0.98 }}
+              <div className="flex flex-wrap items-center gap-2">
+                <button
                   type="button"
                   onClick={handleShareWhatsApp}
-                  className="apple-glass-pill inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl text-xs font-semibold text-[var(--theme-accent)] hover:bg-[var(--theme-accent-light)] transition-colors cursor-pointer"
+                  className="neo-btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] text-xs font-mono uppercase"
                 >
-                  <TechIcon name="whatsapp" size={14} className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Kirim ke WhatsApp</span>
-                </motion.button>
+                  <TechIcon name="whatsapp" size={14} className="w-3.5 h-3.5 shrink-0" />
+                  <span>WhatsApp</span>
+                </button>
 
-                <motion.button
-                  whileHover={{ scale: 1.02, y: -1 }}
-                  whileTap={{ scale: 0.98 }}
+                <button
                   type="button"
                   onClick={handleCopyPortfolioLink}
-                  className="apple-glass-pill inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl text-xs font-medium text-[var(--theme-text-primary)] hover:bg-[var(--theme-accent-light)] transition-colors cursor-pointer"
+                  className="neo-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] text-xs font-mono uppercase"
                 >
-                  <Copy className="w-3.5 h-3.5 text-[var(--theme-accent)]" aria-hidden="true" />
-                  <span>Salin Tautan Web</span>
-                </motion.button>
+                  <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Salin Tautan</span>
+                </button>
               </div>
             </motion.div>
 
-            {/* Social Channels List */}
             <div className="flex flex-col gap-2">
-              <span className="text-xs text-[var(--theme-text-muted)] font-medium">
-                Network and Repositories:
+              <span className="font-mono text-xs font-bold uppercase text-[#4A4A4A]">
+                Social &amp; Repos
               </span>
 
-              <div className="flex flex-col gap-2">
-                {SOCIAL_LINKS.map((link, idx) => (
-                  <motion.a
+              <div className="flex flex-col gap-2.5">
+                {SOCIAL_LINKS.map((link) => (
+                  <a
                     key={link.platform}
-                    custom={idx}
-                    initial="offscreen"
-                    whileInView="onscreen"
-                    viewport={{ once: true, amount: 0.15 }}
-                    variants={staggeredCardVariants}
-                    whileHover={{ x: 4, y: -1 }}
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 rounded-2xl apple-glass spotlight-card hover:border-[var(--theme-accent)] transition-colors shadow-md flex items-center justify-between group"
+                    className="neo-card neo-interactive p-3.5 flex items-center justify-between gap-3"
                   >
-                    <div className="flex items-center gap-3">
-                      <div className="p-1.5 rounded-xl apple-glass-subtle group-hover:scale-105 transition-transform">
-                        <TechIcon name={link.iconName} size={16} className="w-4 h-4 text-[var(--theme-text-primary)]" aria-hidden="true" />
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="p-2 bg-[#F5ECE7] border-2 border-black shrink-0">
+                        <TechIcon name={link.iconName} size={16} className="w-4 h-4 text-black" />
                       </div>
-                      <div className="flex flex-col">
-                        <span className="text-xs font-display font-semibold text-[var(--theme-text-primary)] group-hover:text-[var(--theme-accent)] transition-colors">
+                      <div className="flex flex-col min-w-0">
+                        <span className="font-display text-sm text-black uppercase truncate">
                           {link.platform}
                         </span>
-                        <span className="text-[11px] text-[var(--theme-text-muted)]">
+                        <span className="font-mono text-xs text-[#4A4A4A] truncate">
                           {link.label}
                         </span>
                       </div>
                     </div>
 
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[var(--theme-text-muted)] group-hover:text-[var(--theme-accent)] transition-colors" aria-hidden="true" />
-                  </motion.a>
+                    <ArrowUpRight className="w-4 h-4 text-black shrink-0" aria-hidden="true" />
+                  </a>
                 ))}
               </div>
             </div>
-
           </div>
 
         </div>

@@ -1,13 +1,14 @@
 import React, { createContext, useContext, useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Check, Info } from 'lucide-react';
+import { EASE_OUT } from '../utils/animationVariants';
 
 interface ToastContextType {
   showToast: (message: string, type?: 'success' | 'info') => void;
 }
 
 const ToastContext = createContext<ToastContextType>({
-  showToast: () => {}
+  showToast: () => {},
 });
 
 export const useToast = () => useContext(ToastContext);
@@ -18,7 +19,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const showToast = useCallback((message: string, type: 'success' | 'info' = 'success') => {
     const id = Date.now();
     setToast({ message, type, id });
-    setTimeout(() => {
+    globalThis.setTimeout(() => {
       setToast((current) => (current?.id === id ? null : current));
     }, 2800);
   }, []);
@@ -26,23 +27,25 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   return (
     <ToastContext.Provider value={{ showToast }}>
       {children}
-      <div className="fixed bottom-6 right-6 z-[110] pointer-events-none flex flex-col items-end">
+      <div
+        className="fixed right-4 sm:right-6 z-[110] pointer-events-none flex flex-col items-end"
+        style={{ bottom: 'max(1.25rem, env(safe-area-inset-bottom))' }}
+        aria-live="polite"
+      >
         <AnimatePresence>
           {toast && (
             <motion.div
               key={toast.id}
-              initial={{ opacity: 0, y: 16, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 10, scale: 0.95 }}
-              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="pointer-events-auto px-4 py-2.5 rounded-2xl apple-glass shadow-lg flex items-center gap-2.5 text-xs"
+              initial={{ opacity: 0, transform: 'translateY(100%)' }}
+              animate={{ opacity: 1, transform: 'translateY(0%)' }}
+              exit={{ opacity: 0, transform: 'translateY(100%)' }}
+              transition={{ duration: 0.24, ease: EASE_OUT }}
+              className="pointer-events-auto px-4 py-2.5 bg-[#FFDB33] text-black border-[2.5px] border-black shadow-[4px_4px_0_0_#000] flex items-center gap-2.5 text-xs font-mono font-bold"
             >
-              <div className="w-5 h-5 rounded-full bg-[var(--theme-accent-light)] text-[var(--theme-accent)] flex items-center justify-center shrink-0">
-                {toast.type === 'success' ? <Check className="w-3 h-3 stroke-[3]" /> : <Info className="w-3 h-3" />}
+              <div className="w-5 h-5 bg-black text-[#FFDB33] flex items-center justify-center shrink-0">
+                {toast.type === 'success' ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : <Info className="w-3.5 h-3.5" />}
               </div>
-              <span className="text-[var(--theme-text-primary)] font-medium">
-                {toast.message}
-              </span>
+              <span>{toast.message}</span>
             </motion.div>
           )}
         </AnimatePresence>
