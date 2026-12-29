@@ -6,32 +6,32 @@
   --font-display: 'Archivo Black', 'Space Grotesk', system-ui, sans-serif;
   --font-mono: 'Space Mono', 'Liberation Mono', Menlo, Monaco, Consolas, monospace;
 
-  --shadow-neo-xs: 2px 2px 0 0 #000000;
-  --shadow-neo-sm: 3px 3px 0 0 #000000;
-  --shadow-neo-md: 4px 4px 0 0 #000000;
-  --shadow-neo-lg: 6px 6px 0 0 #000000;
+  --shadow-neo-xs: 2px 2px 0 0 #141414;
+  --shadow-neo-sm: 3px 3px 0 0 #141414;
+  --shadow-neo-md: 4px 4px 0 0 #141414;
+  --shadow-neo-lg: 6px 6px 0 0 #141414;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* RetroUI / Neobrutalism Design System Tokens */
+/* Playful Neobrutalism Design Tokens */
 :root {
-  --radius: 0px;
-  --background: #F5ECE7;
-  --foreground: #000000;
-  --card: #FFFFFF;
-  --card-foreground: #000000;
-  --primary: #FFDB33;
-  --primary-hover: #FFCC00;
-  --primary-foreground: #000000;
-  --secondary: #000000;
-  --secondary-foreground: #FFFFFF;
-  --muted: #E5DCD6;
-  --muted-foreground: #4A4A4A;
-  --accent: #FAE583;
-  --accent-foreground: #000000;
-  --border: #000000;
-  --input: #FFFFFF;
+  --background: #F7F3EB;
+  --surface: #FFFFFF;
+  --foreground: #141414;
+  --muted-foreground: #454545;
+  --border: #141414;
+
+  --yellow: #FFD646;
+  --yellow-hover: #FFCA1A;
+  --mint: #7EE0A3;
+  --mint-soft: #E8F9EE;
+  --sky: #9EC5FE;
+  --sky-soft: #ECF4FF;
+  --peach: #FFA883;
+  --peach-soft: #FFF0E9;
+  --lilac: #D4B5FF;
+  --lilac-soft: #F3ECFF;
 }
 
 @layer base {
@@ -53,7 +53,7 @@
 
   h1, h2, h3, .font-display {
     font-family: var(--font-head);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
 
@@ -69,7 +69,7 @@
 
   button,
   [role="button"],
-  .neo-badge {
+  .neo-pill {
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;
@@ -80,7 +80,6 @@
     cursor: not-allowed;
   }
 
-  /* Prevent iOS Safari auto-zoom on input focus */
   @media (pointer: coarse) {
     input,
     textarea,
@@ -90,147 +89,151 @@
   }
 
   :focus-visible {
-    outline: 3px solid #000000;
+    outline: 3px solid var(--foreground);
     outline-offset: 2px;
-    box-shadow: 0 0 0 5px var(--primary);
+    box-shadow: 0 0 0 5px var(--yellow);
   }
 
   ::selection {
-    background-color: var(--primary);
-    color: #000000;
+    background-color: var(--yellow);
+    color: var(--foreground);
   }
 }
 
-/* Neobrutalism Surface & Control Utilities */
+/* Rounded Playful Neobrutalism Surfaces */
 .neo-card {
-  background-color: var(--card);
-  color: var(--card-foreground);
+  background-color: var(--surface);
+  color: var(--foreground);
   border: 2.5px solid var(--border);
+  border-radius: 1.25rem;
   box-shadow: var(--shadow-neo-md);
 }
 
-.neo-card-lg {
-  background-color: var(--card);
-  color: var(--card-foreground);
-  border: 3px solid var(--border);
-  box-shadow: var(--shadow-neo-lg);
-}
-
-.neo-card-muted {
-  background-color: var(--background);
+.neo-card-soft {
+  background-color: var(--surface);
   color: var(--foreground);
   border: 2px solid var(--border);
-  box-shadow: var(--shadow-neo-xs);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-neo-sm);
 }
 
-.neo-card-primary {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
-  border: 2.5px solid var(--border);
-  box-shadow: var(--shadow-neo-md);
-}
-
-.neo-badge {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
+.neo-pill {
+  background-color: var(--surface);
+  color: var(--foreground);
   border: 2px solid var(--border);
-  box-shadow: var(--shadow-neo-xs);
+  border-radius: 9999px;
   font-family: var(--font-mono);
   font-weight: 700;
 }
 
-.neo-badge-white {
-  background-color: var(--card);
-  color: var(--foreground);
-  border: 2px solid var(--border);
-  font-family: var(--font-mono);
-  font-weight: 700;
-}
-
-.neo-btn-primary {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
-  border: 2.5px solid var(--border);
-  box-shadow: var(--shadow-neo-md);
-  font-weight: 700;
-  transition: transform 120ms var(--ease-out), background-color 120ms ease;
-}
-
-.neo-btn-secondary {
-  background-color: var(--card);
+.neo-btn-yellow {
+  background-color: var(--yellow);
   color: var(--foreground);
   border: 2.5px solid var(--border);
+  border-radius: 0.875rem;
   box-shadow: var(--shadow-neo-md);
   font-weight: 700;
-  transition: transform 120ms var(--ease-out), background-color 120ms ease;
+  transition: transform 130ms var(--ease-out), background-color 130ms ease;
+}
+
+.neo-btn-white {
+  background-color: var(--surface);
+  color: var(--foreground);
+  border: 2.5px solid var(--border);
+  border-radius: 0.875rem;
+  box-shadow: var(--shadow-neo-md);
+  font-weight: 700;
+  transition: transform 130ms var(--ease-out), background-color 130ms ease;
 }
 
 .neo-btn-dark {
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
+  background-color: var(--foreground);
+  color: #FFFFFF;
   border: 2.5px solid var(--border);
+  border-radius: 0.875rem;
   box-shadow: var(--shadow-neo-md);
   font-weight: 700;
-  transition: transform 120ms var(--ease-out), background-color 120ms ease;
+  transition: transform 130ms var(--ease-out), background-color 130ms ease;
 }
 
-/* Tactile press feedback gated for hover-capable devices to avoid sticky hover on touch */
+.neo-btn-mint {
+  background-color: var(--mint);
+  color: var(--foreground);
+  border: 2.5px solid var(--border);
+  border-radius: 0.875rem;
+  box-shadow: var(--shadow-neo-md);
+  font-weight: 700;
+  transition: transform 130ms var(--ease-out), background-color 130ms ease;
+}
+
+.neo-lift {
+  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .neo-btn-primary:hover {
-    background-color: var(--primary-hover);
+  .neo-btn-yellow:hover {
+    background-color: var(--yellow-hover);
     transform: translate(2px, 2px);
     box-shadow: var(--shadow-neo-xs);
   }
 
-  .neo-btn-secondary:hover {
-    background-color: var(--accent);
+  .neo-btn-white:hover {
+    background-color: var(--sky-soft);
     transform: translate(2px, 2px);
     box-shadow: var(--shadow-neo-xs);
   }
 
   .neo-btn-dark:hover {
-    background-color: #1F1F1F;
+    background-color: #292929;
     transform: translate(2px, 2px);
     box-shadow: var(--shadow-neo-xs);
   }
 
-  .neo-interactive:hover {
+  .neo-btn-mint:hover {
+    background-color: #66D690;
     transform: translate(2px, 2px);
     box-shadow: var(--shadow-neo-xs);
+  }
+
+  .neo-lift:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-neo-lg);
   }
 }
 
-.neo-btn-primary:active,
-.neo-btn-secondary:active,
+.neo-btn-yellow:active,
+.neo-btn-white:active,
 .neo-btn-dark:active,
-.neo-interactive:active {
+.neo-btn-mint:active {
   transform: translate(4px, 4px);
-  box-shadow: 0 0 0 0 #000000;
+  box-shadow: 0 0 0 0 var(--border);
 }
 
-.neo-interactive {
-  transition: transform 120ms var(--ease-out), background-color 120ms ease;
+.neo-lift:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-neo-xs);
 }
 
 .neo-input {
-  background-color: var(--input);
+  background-color: var(--surface);
   color: var(--foreground);
   border: 2.5px solid var(--border);
+  border-radius: 0.75rem;
   box-shadow: var(--shadow-neo-xs);
-  transition: background-color 120ms ease;
+  transition: background-color 130ms ease;
 }
 
 .neo-input:focus {
   background-color: #FFFDF5;
   outline: none;
-  box-shadow: 3px 3px 0 0 #000000;
+  box-shadow: 3px 3px 0 0 var(--border);
 }
 
-/* One-shot CSS hero entrance (runs off main thread via compositor) */
+/* One-shot CSS hero entrance (runs on compositor) */
 @keyframes neo-enter {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -239,28 +242,35 @@
 }
 
 @keyframes neo-fade {
-  from {
-    opacity: 0;
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.hero-lead { animation: neo-enter 480ms var(--ease-out) both; }
+.hero-support-1 { animation: neo-enter 400ms var(--ease-out) 60ms both; }
+.hero-support-2 { animation: neo-enter 400ms var(--ease-out) 110ms both; }
+.hero-visual { animation: neo-enter 520ms var(--ease-out) 40ms both; }
+
+/* Expressive single marquee divider */
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee-paused {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marquee-wrap:hover .marquee-track {
+    animation-play-state: paused;
   }
-  to {
-    opacity: 1;
-  }
-}
-
-.hero-lead {
-  animation: neo-enter 450ms var(--ease-out) both;
-}
-
-.hero-support-1 {
-  animation: neo-enter 380ms var(--ease-out) 60ms both;
-}
-
-.hero-support-2 {
-  animation: neo-enter 380ms var(--ease-out) 110ms both;
-}
-
-.hero-decor {
-  animation: neo-fade 350ms var(--ease-out) 160ms both;
 }
 
 /* Scrollbar */
@@ -270,49 +280,52 @@
 }
 ::-webkit-scrollbar-track {
   background: var(--background);
-  border-left: 2px solid #000000;
 }
 ::-webkit-scrollbar-thumb {
-  background: #000000;
+  background: var(--foreground);
+  border-radius: 9999px;
   border: 2px solid var(--background);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--primary);
-  border: 2px solid #000000;
+  background: #333333;
 }
 
-/* Scrollable modal containment */
 .scroll-contain {
   overscroll-behavior: contain;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  html { scroll-behavior: auto; }
 
   .hero-lead,
   .hero-support-1,
   .hero-support-2,
-  .hero-decor {
+  .hero-visual {
     animation: neo-fade 180ms ease both;
   }
 
-  .neo-btn-primary,
-  .neo-btn-secondary,
-  .neo-btn-dark,
-  .neo-interactive {
-    transition: background-color 120ms ease;
+  .marquee-track {
+    animation: none;
   }
 
-  .neo-btn-primary:hover,
-  .neo-btn-secondary:hover,
+  .neo-btn-yellow,
+  .neo-btn-white,
+  .neo-btn-dark,
+  .neo-btn-mint,
+  .neo-lift {
+    transition: background-color 130ms ease;
+  }
+
+  .neo-btn-yellow:hover,
+  .neo-btn-white:hover,
   .neo-btn-dark:hover,
-  .neo-interactive:hover,
-  .neo-btn-primary:active,
-  .neo-btn-secondary:active,
+  .neo-btn-mint:hover,
+  .neo-lift:hover,
+  .neo-btn-yellow:active,
+  .neo-btn-white:active,
   .neo-btn-dark:active,
-  .neo-interactive:active {
+  .neo-btn-mint:active,
+  .neo-lift:active {
     transform: none;
   }
 }

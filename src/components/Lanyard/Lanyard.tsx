@@ -112,22 +112,16 @@ function createCardCanvases(img: HTMLImageElement | null): {
   const W = 1024;
   const H = 1400;
 
-  // -----------------------------------------------------------------------
   // 1. FRONT CARD CANVAS
-  // -----------------------------------------------------------------------
   const frontCanvas = document.createElement('canvas');
   frontCanvas.width = W;
   frontCanvas.height = H;
   const fCtx = frontCanvas.getContext('2d');
   if (fCtx) {
     fCtx.save();
-    // Rotate 180 degrees to align with Three.js RoundedBoxGeometry UV mapping
-    fCtx.translate(W / 2, H / 2);
-    fCtx.rotate(Math.PI);
-    fCtx.translate(-W / 2, -H / 2);
 
     // Light neutral card base
-    fCtx.fillStyle = '#F8FAFC';
+    fCtx.fillStyle = '#FFFFFF';
     fCtx.beginPath();
     fCtx.roundRect(0, 0, W, H, 54);
     fCtx.fill();
@@ -141,7 +135,7 @@ function createCardCanvases(img: HTMLImageElement | null): {
     const photoY = 0;
     const photoH = 860;
 
-    fCtx.fillStyle = '#E2E8F0';
+    fCtx.fillStyle = '#F7F3EB';
     fCtx.fillRect(0, photoY, W, photoH);
 
     if (img && img.naturalWidth > 0) {
@@ -154,11 +148,11 @@ function createCardCanvases(img: HTMLImageElement | null): {
     }
 
     // Top punch hole cutout at center: [x: 512, y: 80, radius: 26]
-    fCtx.fillStyle = '#0F172A';
+    fCtx.fillStyle = '#141414';
     fCtx.beginPath();
     fCtx.arc(512, 80, 26, 0, Math.PI * 2);
     fCtx.fill();
-    fCtx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
+    fCtx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
     fCtx.lineWidth = 4;
     fCtx.stroke();
 
@@ -167,68 +161,68 @@ function createCardCanvases(img: HTMLImageElement | null): {
     fCtx.fillStyle = '#FFFFFF';
     fCtx.fillRect(0, plateY, W, H - plateY);
 
-    // Subtle plate hairline
-    fCtx.strokeStyle = 'rgba(0, 0, 0, 0.08)';
-    fCtx.lineWidth = 2;
+    fCtx.strokeStyle = '#141414';
+    fCtx.lineWidth = 6;
     fCtx.beginPath();
     fCtx.moveTo(0, plateY);
     fCtx.lineTo(W, plateY);
     fCtx.stroke();
 
     // Name (Bold Modern Sans-Serif)
-    fCtx.fillStyle = '#0F172A';
+    fCtx.fillStyle = '#141414';
     fCtx.font = 'bold 70px system-ui, -apple-system, sans-serif';
     fCtx.textAlign = 'left';
     fCtx.textBaseline = 'alphabetic';
     fCtx.fillText('Danial Habib', 80, plateY + 105);
     fCtx.fillText('Abdillah', 80, plateY + 185);
 
-    // Right code: "UAD 2026"
-    fCtx.fillStyle = '#475569';
-    fCtx.font = 'bold 34px monospace';
-    fCtx.textAlign = 'right';
-    fCtx.fillText('UAD 2026', W - 80, plateY + 140);
+    // Right badge: "UAD 2026"
+    fCtx.fillStyle = '#FFD646';
+    fCtx.beginPath();
+    fCtx.roundRect(W - 270, plateY + 95, 190, 58, 12);
+    fCtx.fill();
+    fCtx.strokeStyle = '#141414';
+    fCtx.lineWidth = 4;
+    fCtx.stroke();
+    fCtx.fillStyle = '#141414';
+    fCtx.font = 'bold 30px monospace';
+    fCtx.textAlign = 'center';
+    fCtx.fillText('UAD 2026', W - 175, plateY + 135);
 
     // Specialization Label
-    fCtx.fillStyle = '#94A3B8';
-    fCtx.font = '700 20px system-ui, -apple-system, sans-serif';
+    fCtx.fillStyle = '#454545';
+    fCtx.font = '700 22px system-ui, -apple-system, sans-serif';
     fCtx.textAlign = 'left';
-    fCtx.fillText('SPECIALIZATION & FOCUS', 80, plateY + 250);
+    fCtx.fillText('FOCUS & ROLES', 80, plateY + 255);
 
     // Roles (3 Lines)
-    fCtx.fillStyle = '#334155';
-    fCtx.font = '600 28px system-ui, -apple-system, sans-serif';
-    fCtx.fillText('Informatics Student', 80, plateY + 295);
-    fCtx.fillText('Digital Creator', 80, plateY + 340);
-    fCtx.fillText('CapCut Video Specialist', 80, plateY + 385);
+    fCtx.fillStyle = '#141414';
+    fCtx.font = '600 30px system-ui, -apple-system, sans-serif';
+    fCtx.fillText('Informatics Student', 80, plateY + 305);
+    fCtx.fillText('Digital Creator', 80, plateY + 350);
+    fCtx.fillText('CapCut Video Specialist', 80, plateY + 395);
 
-    // Subtle edge rim border
-    fCtx.strokeStyle = 'rgba(0, 0, 0, 0.1)';
-    fCtx.lineWidth = 6;
+    // Crisp outer border
+    fCtx.strokeStyle = '#141414';
+    fCtx.lineWidth = 10;
     fCtx.beginPath();
-    fCtx.roundRect(3, 3, W - 6, H - 6, 52);
+    fCtx.roundRect(5, 5, W - 10, H - 10, 52);
     fCtx.stroke();
 
     fCtx.restore();
     fCtx.restore();
   }
 
-  // -----------------------------------------------------------------------
-  // 2. BACK CARD CANVAS: LOGO BESAR DANIALGOBEL + BARCODE
-  // -----------------------------------------------------------------------
+  // 2. BACK CARD CANVAS: LOGO DANIALGOBEL + BARCODE
   const backCanvas = document.createElement('canvas');
   backCanvas.width = W;
   backCanvas.height = H;
   const bCtx = backCanvas.getContext('2d');
   if (bCtx) {
     bCtx.save();
-    // Rotate 180 degrees so back face texture is right side up in Three.js RoundedBoxGeometry
-    bCtx.translate(W / 2, H / 2);
-    bCtx.rotate(Math.PI);
-    bCtx.translate(-W / 2, -H / 2);
 
-    // Crisp white luxury background
-    bCtx.fillStyle = '#FFFFFF';
+    // Soft cream card background
+    bCtx.fillStyle = '#F7F3EB';
     bCtx.beginPath();
     bCtx.roundRect(0, 0, W, H, 54);
     bCtx.fill();
@@ -238,25 +232,17 @@ function createCardCanvases(img: HTMLImageElement | null): {
     bCtx.roundRect(0, 0, W, H, 54);
     bCtx.clip();
 
-    // Subtle luxury background gradient
-    const bgGrad = bCtx.createLinearGradient(0, 0, W, H);
-    bgGrad.addColorStop(0, '#FFFFFF');
-    bgGrad.addColorStop(0.6, '#F8FAFC');
-    bgGrad.addColorStop(1, '#F1F5F9');
-    bCtx.fillStyle = bgGrad;
-    bCtx.fillRect(0, 0, W, H);
-
     // Punch hole cutout at top center: [x: 512, y: 80, radius: 26]
-    bCtx.fillStyle = '#0F172A';
+    bCtx.fillStyle = '#141414';
     bCtx.beginPath();
     bCtx.arc(512, 80, 26, 0, Math.PI * 2);
     bCtx.fill();
-    bCtx.strokeStyle = 'rgba(0, 0, 0, 0.08)';
+    bCtx.strokeStyle = '#FFFFFF';
     bCtx.lineWidth = 4;
     bCtx.stroke();
 
-    // Top Header Badge
-    bCtx.fillStyle = '#64748B';
+    // Top Header Label
+    bCtx.fillStyle = '#454545';
     bCtx.font = 'bold 24px monospace';
     bCtx.textAlign = 'center';
     bCtx.letterSpacing = '4px';
@@ -265,23 +251,23 @@ function createCardCanvases(img: HTMLImageElement | null): {
     // Large DanialGobel Monogram Logo
     const logoCenterY = 470;
     const logoSize = 230;
-    drawDGLogo(bCtx, W / 2, logoCenterY, logoSize, '#0F172A');
+    drawDGLogo(bCtx, W / 2, logoCenterY, logoSize, '#141414');
 
     // Big Bold "DanialGobel"
-    bCtx.fillStyle = '#0F172A';
+    bCtx.fillStyle = '#141414';
     bCtx.font = 'bold 72px system-ui, -apple-system, sans-serif';
     bCtx.textAlign = 'center';
     bCtx.fillText('DanialGobel', W / 2, logoCenterY + 195);
 
     // Tagline & Institution
-    bCtx.fillStyle = '#64748B';
+    bCtx.fillStyle = '#454545';
     bCtx.font = '600 26px system-ui, -apple-system, sans-serif';
-    bCtx.fillText('INFORMATICS STUDENT • DIGITAL CREATOR', W / 2, logoCenterY + 250);
+    bCtx.fillText('INFORMATICS STUDENT · DIGITAL CREATOR', W / 2, logoCenterY + 250);
     bCtx.fillText('UNIVERSITAS AHMAD DAHLAN (UAD)', W / 2, logoCenterY + 290);
 
     // Divider Line
-    bCtx.strokeStyle = 'rgba(0, 0, 0, 0.08)';
-    bCtx.lineWidth = 2;
+    bCtx.strokeStyle = '#141414';
+    bCtx.lineWidth = 4;
     bCtx.beginPath();
     bCtx.moveTo(120, logoCenterY + 345);
     bCtx.lineTo(W - 120, logoCenterY + 345);
@@ -292,7 +278,7 @@ function createCardCanvases(img: HTMLImageElement | null): {
     const barH = 115;
     const barStart = 130;
     const barTotalW = W - 260;
-    bCtx.fillStyle = '#0F172A';
+    bCtx.fillStyle = '#141414';
     for (let i = 0; i < 54; i++) {
       const barW = (i % 5 === 0 || i % 7 === 0) ? 9 : (i % 2 === 0 ? 3 : 5);
       const curX = barStart + (i / 54) * barTotalW;
@@ -300,16 +286,16 @@ function createCardCanvases(img: HTMLImageElement | null): {
     }
 
     // Barcode ID text below
-    bCtx.fillStyle = '#334155';
+    bCtx.fillStyle = '#141414';
     bCtx.font = 'bold 30px monospace';
     bCtx.textAlign = 'center';
     bCtx.fillText('* DANIAL HABIB ABDILLAH *', W / 2, barY + barH + 50);
 
-    // Outer subtle card border
-    bCtx.strokeStyle = 'rgba(0, 0, 0, 0.1)';
-    bCtx.lineWidth = 6;
+    // Crisp outer border
+    bCtx.strokeStyle = '#141414';
+    bCtx.lineWidth = 10;
     bCtx.beginPath();
-    bCtx.roundRect(3, 3, W - 6, H - 6, 52);
+    bCtx.roundRect(5, 5, W - 10, H - 10, 52);
     bCtx.stroke();
 
     bCtx.restore();
@@ -351,11 +337,13 @@ export function preloadLanyardAssets(src: string = '/images/profile.webp'): Prom
     img.onload = () => {
       const { frontCanvas, backCanvas } = createCardCanvases(img);
       const frontTex = new THREE.CanvasTexture(frontCanvas);
+      frontTex.flipY = true;
       frontTex.colorSpace = THREE.SRGBColorSpace;
       frontTex.minFilter = THREE.LinearFilter;
       frontTex.generateMipmaps = false;
 
       const backTex = new THREE.CanvasTexture(backCanvas);
+      backTex.flipY = true;
       backTex.colorSpace = THREE.SRGBColorSpace;
       backTex.minFilter = THREE.LinearFilter;
       backTex.generateMipmaps = false;
@@ -513,15 +501,15 @@ function Band({ isMobile, textures }: BandProps) {
     return [edgeMaterial, edgeMaterial, edgeMaterial, edgeMaterial, frontMat, backMat];
   }, [textures]);
 
-  // Initial curve spline: Starts high up matching the off-screen ceiling drop!
+  // Initial curve spline hangs naturally below the fixed anchor so the card never flips upside down
   const [curve] = useState(
     () =>
       new THREE.CatmullRomCurve3(
         [
-          new THREE.Vector3(0.675, 3.954, 0),
-          new THREE.Vector3(0.450, 3.686, 0),
-          new THREE.Vector3(0.225, 3.418, 0),
-          new THREE.Vector3(0, 3.150, 0)
+          new THREE.Vector3(0, 2.1, 0),
+          new THREE.Vector3(0, 2.45, 0),
+          new THREE.Vector3(0, 2.8, 0),
+          new THREE.Vector3(0, 3.15, 0)
         ],
         false,
         'chordal'
@@ -665,29 +653,21 @@ function Band({ isMobile, textures }: BandProps) {
       {/* 1. Fixed Top Anchor at top edge of container */}
       <RigidBody ref={fixed} type="fixed" position={[0, 3.15, 0]} />
 
-      {/*
-        2. Flexible Joints & Card:
-        SPAWNS HIGH UP IN THE CEILING (OUTSIDE SCREEN) FOR A REALISTIC HIGH GRAVITY DROP!
-        fixed: [0, 3.15, 0]
-        j1: [0.225, 3.418, 0] (dist = 0.35 == segLen)
-        j2: [0.450, 3.686, 0] (dist = 0.35 == segLen)
-        j3: [0.675, 3.954, 0] (dist = 0.35 == segLen)
-        card: [0.675, 2.454, 0] (card top is at 2.454 + 1.5 = 3.954, way above screen top 2.74!)
-      */}
-      <RigidBody position={[0.225, 3.418, 0]} ref={j1} {...segmentProps}>
+      {/* Spawn joints below fixed anchor so the card settles upright with a gentle swing */}
+      <RigidBody position={[0.08, 2.8, 0]} ref={j1} {...segmentProps}>
         <BallCollider args={[0.07]} />
       </RigidBody>
 
-      <RigidBody position={[0.450, 3.686, 0]} ref={j2} {...segmentProps}>
+      <RigidBody position={[0.16, 2.45, 0]} ref={j2} {...segmentProps}>
         <BallCollider args={[0.07]} />
       </RigidBody>
 
-      <RigidBody position={[0.675, 3.954, 0]} ref={j3} {...segmentProps}>
+      <RigidBody position={[0.24, 2.1, 0]} ref={j3} {...segmentProps}>
         <BallCollider args={[0.07]} />
       </RigidBody>
 
       <RigidBody
-        position={[0.675, 2.454, 0]}
+        position={[0.24, 0.6, 0]}
         ref={card}
         {...segmentProps}
         type={dragged ? 'kinematicPosition' : 'dynamic'}

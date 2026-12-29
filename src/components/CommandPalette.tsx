@@ -25,7 +25,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
   const commands: CommandItem[] = [
     {
       id: 'nav-projects',
-      title: 'Projek & Studi Kasus (Tanabrew, Nostra, dll)',
+      title: 'Projek Pilihan (Tanabrew, Nostra, dll)',
       category: 'Navigasi',
       icon: <FolderGit2 className="w-4 h-4" aria-hidden="true" />,
       action: () => {
@@ -35,7 +35,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
     },
     {
       id: 'nav-skills',
-      title: 'Arsitektur & Tech Stack',
+      title: 'Tech Stack & Tools',
       category: 'Navigasi',
       icon: <Code2 className="w-4 h-4" aria-hidden="true" />,
       action: () => {
@@ -55,7 +55,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
     },
     {
       id: 'nav-about',
-      title: 'Latar Belakang & Fokus (UAD)',
+      title: 'Tentang Saya',
       category: 'Navigasi',
       icon: <User className="w-4 h-4" aria-hidden="true" />,
       action: () => {
@@ -75,7 +75,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
     },
     {
       id: 'act-resume',
-      title: 'Buka Resume [CV]',
+      title: 'Buka Resume CV',
       category: 'Aksi',
       icon: <FileText className="w-4 h-4" aria-hidden="true" />,
       action: () => {
@@ -102,20 +102,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
       action: () => {
         navigator.clipboard.writeText(window.location.origin || 'https://danial-portfolio-inky.vercel.app');
         showToast('Tautan portofolio berhasil disalin!');
-        onClose();
-      },
-    },
-    {
-      id: 'act-share-wa',
-      title: 'Bagikan ke WhatsApp',
-      category: 'Aksi',
-      icon: <ExternalLink className="w-4 h-4" aria-hidden="true" />,
-      action: () => {
-        const text = encodeURIComponent(
-          'Halo, silakan cek portofolio Danial Habib Abdillah (Informatics Student & Digital Creator): ' +
-            (window.location.origin || 'https://danial-portfolio-inky.vercel.app')
-        );
-        window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
         onClose();
       },
     },
@@ -198,7 +184,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
 
   if (!isOpen) return null;
 
-  // Keyboard-initiated command palette renders instantly with zero open/close animation
   return (
     <div
       className="fixed inset-0 z-[120] flex items-start justify-center pt-16 sm:pt-24 p-4"
@@ -206,11 +191,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
       aria-modal="true"
       aria-label="Command Palette"
     >
-      <div onClick={onClose} className="absolute inset-0 bg-black/70" />
+      <div onClick={onClose} className="absolute inset-0 bg-black/65" />
 
-      <div className="relative w-full max-w-xl neo-card-lg z-10 overflow-hidden flex flex-col">
-        <div className="flex items-center gap-3 px-4 py-3 border-b-[3px] border-black bg-[#FFDB33]">
-          <Search className="w-4 h-4 text-black shrink-0" aria-hidden="true" />
+      <div className="relative w-full max-w-xl neo-card z-10 overflow-hidden flex flex-col">
+        <div className="flex items-center gap-3 px-4 py-3 border-b-[2.5px] border-[#141414] bg-[#FFD646]">
+          <Search className="w-4 h-4 text-[#141414] shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
@@ -218,12 +203,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari navigasi atau perintah..."
             enterKeyHint="search"
-            className="w-full bg-transparent text-base sm:text-sm font-bold text-black placeholder-black/60 focus:outline-none"
+            className="w-full bg-transparent text-base sm:text-sm font-bold text-[#141414] placeholder-[#141414]/60 focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
-            className="min-w-[36px] min-h-[36px] flex items-center justify-center bg-white border-2 border-black shrink-0"
+            className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl bg-white border-2 border-[#141414] shrink-0"
             aria-label="Tutup Command Palette"
           >
             <X className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
@@ -232,8 +217,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
 
         <div className="max-h-72 overflow-y-auto scroll-contain p-2 flex flex-col gap-1 bg-white">
           {filteredCommands.length === 0 ? (
-            <div className="py-8 text-center font-mono text-xs font-bold text-[#4A4A4A]">
-              Tidak ada perintah yang cocok dengan &ldquo;{query}&rdquo;
+            <div className="py-8 text-center font-mono text-xs font-bold text-[#454545]">
+              Tidak ada hasil untuk &ldquo;{query}&rdquo;
             </div>
           ) : (
             filteredCommands.map((cmd, idx) => {
@@ -244,19 +229,19 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
                   type="button"
                   onClick={cmd.action}
                   onMouseEnter={() => setSelectedIndex(idx)}
-                  className={`w-full px-3 py-2.5 min-h-[44px] flex items-center justify-between text-left border-2 ${
+                  className={`w-full px-3 py-2.5 min-h-[44px] rounded-xl flex items-center justify-between text-left border-2 ${
                     isSelected
-                      ? 'bg-[#FFDB33] text-black border-black shadow-[2px_2px_0_0_#000]'
-                      : 'bg-white text-black border-transparent'
+                      ? 'bg-[#9EC5FE] text-[#141414] border-[#141414] shadow-[2px_2px_0_0_#141414]'
+                      : 'bg-white text-[#141414] border-transparent'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="p-1.5 bg-white border-2 border-black shrink-0">
+                    <div className="p-1.5 rounded-lg bg-white border-2 border-[#141414] shrink-0">
                       {cmd.icon}
                     </div>
                     <div className="flex flex-col min-w-0">
                       <span className="text-xs sm:text-sm font-bold truncate">{cmd.title}</span>
-                      <span className="font-mono text-[10px] font-bold uppercase text-[#4A4A4A]">
+                      <span className="font-mono text-[10px] font-bold text-[#454545]">
                         {cmd.category}
                       </span>
                     </div>
@@ -268,11 +253,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
           )}
         </div>
 
-        <div className="hidden sm:flex px-4 py-2 border-t-2 border-black bg-[#F5ECE7] items-center justify-between font-mono text-[11px] font-bold text-black">
+        <div className="hidden sm:flex px-4 py-2 border-t-2 border-[#141414] bg-[#F7F3EB] items-center justify-between font-mono text-[11px] font-bold text-[#141414]">
           <div className="flex items-center gap-3">
-            <span>[↑↓] Navigasi</span>
-            <span>[Enter] Pilih</span>
-            <span>[Esc] Tutup</span>
+            <span>↑↓ Navigasi</span>
+            <span>Enter Pilih</span>
+            <span>Esc Tutup</span>
           </div>
           <span>DanialGobel</span>
         </div>

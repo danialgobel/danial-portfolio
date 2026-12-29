@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Download, Search } from 'lucide-react';
+import { Menu, X, Search } from 'lucide-react';
 import { ResumeModal } from './ResumeModal';
 import { CommandPalette } from './CommandPalette';
 
@@ -8,12 +8,10 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Overview', code: '01', href: '#hero', id: 'hero' },
-  { label: 'Projects', code: '02', href: '#projects', id: 'projects' },
-  { label: 'Stack', code: '03', href: '#skills', id: 'skills' },
-  { label: 'Video', code: '04', href: '#creative', id: 'creative' },
-  { label: 'About', code: '05', href: '#about', id: 'about' },
-  { label: 'Contact', code: '06', href: '#contact', id: 'contact' },
+  { label: 'Projek', href: '#projects', id: 'projects' },
+  { label: 'Stack', href: '#skills', id: 'skills' },
+  { label: 'Video', href: '#creative', id: 'creative' },
+  { label: 'Tentang', href: '#about', id: 'about' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
@@ -47,16 +45,16 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
         className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 lg:px-8 pt-3"
         style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top))' }}
       >
-        <div className="max-w-7xl mx-auto neo-card px-3.5 sm:px-5 py-2.5">
-          <div className="flex items-center justify-between gap-2">
-            {/* Brand Lockup */}
+        <div className="max-w-6xl mx-auto neo-card px-4 py-2.5">
+          <div className="flex items-center justify-between gap-3">
+            {/* Brand */}
             <a
               href="#hero"
               onClick={(e) => handleNavClick(e, '#hero')}
-              className="flex items-center gap-2.5 min-w-0 shrink-0"
-              aria-label="Danial Habib Abdillah - Home"
+              className="flex items-center gap-2.5 shrink-0"
+              aria-label="Danial Habib Abdillah - Beranda"
             >
-              <div className="w-9 h-9 border-2 border-black bg-[#FFDB33] overflow-hidden shrink-0">
+              <div className="w-9 h-9 rounded-xl border-2 border-[#141414] bg-[#FFD646] overflow-hidden shrink-0">
                 <img
                   src="/images/profile.webp"
                   alt="Danial Habib"
@@ -68,19 +66,13 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                   }}
                 />
               </div>
-
-              <div className="flex flex-col leading-tight min-w-0">
-                <span className="font-display text-sm sm:text-base tracking-tight text-black truncate">
-                  Danial Habib
-                </span>
-                <span className="font-mono text-[10px] font-bold text-[#4A4A4A] uppercase truncate">
-                  Dev &amp; Creator
-                </span>
-              </div>
+              <span className="font-display text-sm sm:text-base text-[#141414]">
+                Danial Habib
+              </span>
             </a>
 
-            {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
+            {/* Desktop Nav */}
+            <nav className="hidden md:flex items-center gap-1" aria-label="Navigasi utama">
               {NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.id;
                 return (
@@ -88,56 +80,45 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                     key={link.id}
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
-                    className={`px-3 py-1.5 text-xs font-mono font-bold border-2 transition-colors ${
+                    className={`px-3.5 py-2 rounded-xl text-sm font-bold border-2 transition-colors ${
                       isActive
-                        ? 'bg-[#FFDB33] text-black border-black shadow-[2px_2px_0_0_#000]'
-                        : 'bg-transparent text-black border-transparent hover:border-black hover:bg-[#FAE583]'
+                        ? 'bg-[#9EC5FE] text-[#141414] border-[#141414] shadow-[2px_2px_0_0_#141414]'
+                        : 'bg-transparent text-[#141414] border-transparent hover:bg-[#F7F3EB]'
                     }`}
                   >
-                    <span className="mr-1 opacity-70">{link.code}</span>
-                    <span>{link.label}</span>
+                    {link.label}
                   </a>
                 );
               })}
             </nav>
 
-            {/* Right Action Buttons */}
-            <div className="hidden sm:flex items-center gap-2 shrink-0">
+            {/* Right Actions */}
+            <div className="hidden md:flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setIsCommandPaletteOpen(true)}
-                className="neo-btn-secondary inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-2"
-                aria-label="Buka Command Palette (Ctrl+K)"
-                title="Buka Command Palette (Ctrl+K)"
+                className="neo-btn-white w-10 h-10 inline-flex items-center justify-center"
+                aria-label="Buka pencarian cepat (Ctrl+K)"
+                title="Cari cepat (Ctrl+K)"
               >
-                <Search className="w-3.5 h-3.5" aria-hidden="true" />
-                <kbd className="text-[10px] font-bold">Ctrl K</kbd>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setIsResumeOpen(true)}
-                className="neo-btn-secondary inline-flex items-center gap-1.5 text-xs px-3 py-2"
-              >
-                <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>CV</span>
+                <Search className="w-4 h-4" aria-hidden="true" />
               </button>
 
               <a
                 href="#contact"
                 onClick={(e) => handleNavClick(e, '#contact')}
-                className="neo-btn-primary inline-flex items-center gap-1.5 text-xs px-3.5 py-2"
+                className="neo-btn-yellow inline-flex items-center justify-center text-sm px-4 py-2 min-h-[40px]"
               >
-                <span>Hubungi</span>
+                Hubungi
               </a>
             </div>
 
-            {/* Mobile Menu Toggle */}
+            {/* Mobile Toggle */}
             <button
               id="mobile-menu-toggle"
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center border-2 border-black bg-[#FFDB33] text-black shadow-[2px_2px_0_0_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+              className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border-2 border-[#141414] bg-[#FFD646] text-[#141414] shadow-[2px_2px_0_0_#141414] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
               aria-label={mobileMenuOpen ? 'Tutup navigasi' : 'Buka navigasi'}
               aria-expanded={mobileMenuOpen}
             >
@@ -145,9 +126,8 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
             </button>
           </div>
 
-          {/* Mobile Drawer (transform + opacity only, zero height layout reflow) */}
           {mobileMenuOpen && (
-            <div className="lg:hidden mt-3 pt-3 border-t-2 border-black flex flex-col gap-1.5 pb-1">
+            <div className="md:hidden mt-3 pt-3 border-t-2 border-[#141414] flex flex-col gap-1.5">
               {NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.id;
                 return (
@@ -155,37 +135,34 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                     key={link.id}
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
-                    className={`px-3 py-2.5 min-h-[44px] text-sm font-bold border-2 flex items-center justify-between ${
+                    className={`px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-bold border-2 flex items-center ${
                       isActive
-                        ? 'bg-[#FFDB33] text-black border-black shadow-[2px_2px_0_0_#000]'
-                        : 'bg-white text-black border-transparent hover:border-black'
+                        ? 'bg-[#9EC5FE] text-[#141414] border-[#141414]'
+                        : 'bg-white text-[#141414] border-transparent'
                     }`}
                   >
-                    <span>{link.label}</span>
-                    <span className="font-mono text-xs">{link.code}</span>
+                    {link.label}
                   </a>
                 );
               })}
 
-              <div className="pt-2 mt-1 border-t-2 border-black grid grid-cols-2 gap-2">
+              <div className="pt-2 mt-1 border-t-2 border-[#141414] grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => {
                     setMobileMenuOpen(false);
                     setIsResumeOpen(true);
                   }}
-                  className="neo-btn-secondary min-h-[44px] text-xs px-3 py-2 flex items-center justify-center gap-1.5"
+                  className="neo-btn-white min-h-[44px] text-sm px-3 py-2 flex items-center justify-center"
                 >
-                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Resume CV</span>
+                  Resume CV
                 </button>
-
                 <a
                   href="#contact"
                   onClick={(e) => handleNavClick(e, '#contact')}
-                  className="neo-btn-primary min-h-[44px] text-xs px-3 py-2 flex items-center justify-center"
+                  className="neo-btn-yellow min-h-[44px] text-sm px-3 py-2 flex items-center justify-center"
                 >
-                  Hubungi Saya
+                  Hubungi
                 </a>
               </div>
             </div>

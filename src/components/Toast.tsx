@@ -40,9 +40,9 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               animate={{ opacity: 1, transform: 'translateY(0%)' }}
               exit={{ opacity: 0, transform: 'translateY(100%)' }}
               transition={{ duration: 0.24, ease: EASE_OUT }}
-              className="pointer-events-auto px-4 py-2.5 bg-[#FFDB33] text-black border-[2.5px] border-black shadow-[4px_4px_0_0_#000] flex items-center gap-2.5 text-xs font-mono font-bold"
+              className="pointer-events-auto px-4 py-2.5 rounded-xl bg-[#7EE0A3] text-[#141414] border-[2.5px] border-[#141414] shadow-[4px_4px_0_0_#141414] flex items-center gap-2.5 text-xs font-mono font-bold"
             >
-              <div className="w-5 h-5 bg-black text-[#FFDB33] flex items-center justify-center shrink-0">
+              <div className="w-5 h-5 rounded-md bg-[#141414] text-[#7EE0A3] flex items-center justify-center shrink-0">
                 {toast.type === 'success' ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : <Info className="w-3.5 h-3.5" />}
               </div>
               <span>{toast.message}</span>

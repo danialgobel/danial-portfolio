@@ -57,11 +57,10 @@ export const App: React.FC = () => {
   return (
     <MotionConfig reducedMotion="user">
       <ToastProvider>
-        <div id="app-root" className="relative min-h-screen flex flex-col font-sans overflow-x-clip bg-[var(--background)] text-[var(--foreground)]">
-          {/* Hard-edged scroll progress bar */}
+        <div id="app-root" className="relative min-h-screen flex flex-col font-sans overflow-x-clip bg-[#F7F3EB] text-[#141414]">
           <motion.div
             style={{ scaleX }}
-            className="fixed top-0 left-0 right-0 h-[4px] bg-[var(--primary)] border-b border-black origin-left z-[100] pointer-events-none"
+            className="fixed top-0 left-0 right-0 h-[4px] bg-[#FFD646] border-b border-[#141414] origin-left z-[100] pointer-events-none"
           />
 
           <Navbar activeSection={activeSection} />
