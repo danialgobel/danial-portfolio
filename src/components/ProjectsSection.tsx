@@ -1,8 +1,7 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ExternalLink,
   CheckCircle2,
-  ChevronLeft,
   ChevronRight,
   X,
   ArrowUpRight,
@@ -16,23 +15,11 @@ import { TechIcon } from './TechIcons';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   sectionHeaderVariants,
-  featuredCardVariants,
   staggeredCardVariants,
   EASE_OUT,
 } from '../utils/animationVariants';
 
 type CategoryFilter = 'all' | 'tanabrew' | 'apps' | 'creative' | 'lab';
-
-// Top 5 most technically complex builds, ordered for the auto-slide showcase.
-const SHOWCASE_IDS = [
-  'tanabrew',
-  'bitchord',
-  'glucoplan',
-  'tanabrew-finance',
-  'khazna',
-] as const;
-
-const SHOWCASE_INTERVAL_MS = 4800;
 
 const matchCategory = (p: ProjectItem, cat: CategoryFilter) => {
   if (cat === 'all') return true;
@@ -68,28 +55,10 @@ const getProjectAccent = (p: ProjectItem): string => {
 export const ProjectsSection: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>('all');
-
-  const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const [isDocHidden, setIsDocHidden] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-
-  const pointerStartX = useRef<number | null>(null);
-  const swipedRef = useRef(false);
-
-  const showcaseProjects = SHOWCASE_IDS
-    .map((id) => PROJECTS_DATA.find((p) => p.id === id))
-    .filter((p): p is ProjectItem => Boolean(p));
-
-  const nextSlide = useCallback(() => {
-    setActiveIndex((prev) => (prev + 1) % showcaseProjects.length);
-  }, [showcaseProjects.length]);
-
-  const prevSlide = useCallback(() => {
-    setActiveIndex((prev) => (prev - 1 + showcaseProjects.length) % showcaseProjects.length);
-  }, [showcaseProjects.length]);
 
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
@@ -110,32 +79,6 @@ export const ProjectsSection: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    const shouldAutoAdvance =
-      !isPaused &&
-      !isHovered &&
-      !isFocused &&
-      !isDocHidden &&
-      !reducedMotion &&
-      !selectedProject &&
-      showcaseProjects.length > 1;
-    if (!shouldAutoAdvance) return undefined;
-
-    const timer = globalThis.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % showcaseProjects.length);
-    }, SHOWCASE_INTERVAL_MS);
-    return () => globalThis.clearInterval(timer);
-  }, [
-    activeIndex,
-    isPaused,
-    isHovered,
-    isFocused,
-    isDocHidden,
-    reducedMotion,
-    selectedProject,
-    showcaseProjects.length,
-  ]);
-
-  useEffect(() => {
     if (!selectedProject) return undefined;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setSelectedProject(null);
@@ -149,36 +92,6 @@ export const ProjectsSection: React.FC = () => {
     };
   }, [selectedProject]);
 
-  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    pointerStartX.current = e.clientX;
-    swipedRef.current = false;
-  };
-
-  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (pointerStartX.current === null) return;
-    const dx = e.clientX - pointerStartX.current;
-    pointerStartX.current = null;
-    if (Math.abs(dx) >= 50) {
-      swipedRef.current = true;
-      if (dx < 0) nextSlide();
-      else prevSlide();
-    }
-  };
-
-  const handleCarouselKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      nextSlide();
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      prevSlide();
-    }
-  };
-
-  const activeProject = showcaseProjects[activeIndex];
-  const activeAccent = activeProject ? getProjectAccent(activeProject) : '#FFD646';
-
   const categories: { id: CategoryFilter; label: string; count: number }[] = [
     { id: 'all', label: 'Semua', count: PROJECTS_DATA.length },
     { id: 'tanabrew', label: 'Tanabrew', count: PROJECTS_DATA.filter((p) => matchCategory(p, 'tanabrew')).length },
@@ -188,283 +101,155 @@ export const ProjectsSection: React.FC = () => {
   ];
 
   const filteredProjects = PROJECTS_DATA.filter((p) => matchCategory(p, selectedCategory));
+  const shouldPauseMarquee = isPaused || isFocused || isDocHidden || Boolean(selectedProject);
 
   return (
-    <section id="projects" className="bg-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto flex flex-col gap-8">
-
-        {/* Header */}
+    <section id="projects" className="bg-white py-16 sm:py-20 overflow-x-clip">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
+        {/* Header & Marquee Control */}
         <motion.div
           initial="offscreen"
           whileInView="onscreen"
           viewport={{ once: true, amount: 0.2 }}
           variants={sectionHeaderVariants}
-          className="flex flex-col gap-2"
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4"
         >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display text-[#141414]">
-            Projek Pilihan
-          </h2>
-          <p className="max-w-xl text-sm sm:text-base text-[#454545] font-medium leading-relaxed">
-            Ekosistem aplikasi bisnis, Android native, tools otomasi, custom Rust client, sampai web kreatif.
-          </p>
-        </motion.div>
+          <div className="flex flex-col gap-2">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display text-[#141414]">
+              Projek Pilihan
+            </h2>
+            <p className="max-w-xl text-sm sm:text-base text-[#454545] font-medium leading-relaxed">
+              Ekosistem aplikasi bisnis, Android native, tools otomasi, custom Rust client, sampai web kreatif.
+            </p>
+          </div>
 
-        {/* SHOWCASE AUTO-SLIDE CAROUSEL (Top 5 Hardest Builds) */}
-        {activeProject && (
-          <motion.div
-            initial="offscreen"
-            whileInView="onscreen"
-            viewport={{ once: true, amount: 0.1 }}
-            variants={featuredCardVariants}
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Sorotan 5 Karya Paling Kompleks"
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-            onFocus={() => setIsFocused(true)}
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-                setIsFocused(false);
-              }
-            }}
-            onKeyDown={handleCarouselKeyDown}
-            className="neo-card overflow-hidden"
+          <button
+            type="button"
+            aria-pressed={isPaused || reducedMotion}
+            disabled={reducedMotion}
+            onClick={() => setIsPaused((prev) => !prev)}
+            aria-label={
+              reducedMotion
+                ? 'Animasi geser dimatikan karena preferensi kurangi animasi'
+                : isPaused
+                  ? 'Lanjutkan geser otomatis'
+                  : 'Jeda geser otomatis'
+            }
+            className="self-start sm:self-end min-h-[44px] px-4 rounded-xl bg-[#F7F3EB] border-2 border-[#141414] shadow-[2px_2px_0_0_#141414] font-mono text-xs font-bold text-[#141414] inline-flex items-center gap-2 shrink-0 transition-transform duration-100 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-65"
           >
-            {/* Top Status & Pause Bar */}
+            {isPaused || reducedMotion ? (
+              <>
+                <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                <span>{reducedMotion ? 'Statis' : 'Lanjut'}</span>
+              </>
+            ) : (
+              <>
+                <Pause className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                <span>Jeda</span>
+              </>
+            )}
+          </button>
+        </motion.div>
+      </div>
+
+      {/* FULL-BLEED INFINITE SMOOTH 12-PROJECT CONVEYOR */}
+      <div
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Galeri berjalan 12 projek"
+        onFocus={() => setIsFocused(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+            setIsFocused(false);
+          }
+        }}
+        className={`projects-marquee-wrap relative w-full mt-7 mb-10 py-3 ${
+          reducedMotion ? 'overflow-x-auto px-4 sm:px-6' : 'overflow-hidden'
+        }`}
+      >
+        {/* Subtle edge fade matching white section bg */}
+        {!reducedMotion && (
+          <>
             <div
-              className="border-b-[2.5px] border-[#141414] px-4 sm:px-7 py-2.5 flex flex-wrap items-center justify-between gap-2 transition-colors duration-200"
-              style={{ backgroundColor: activeAccent }}
-            >
-              <div className="flex items-center gap-2.5 min-w-0">
-                <span className="px-2.5 py-1 rounded-full bg-white border-[1.5px] border-[#141414] font-mono text-[11px] font-bold text-[#141414] shrink-0">
-                  {String(activeIndex + 1).padStart(2, '0')} / {String(showcaseProjects.length).padStart(2, '0')}
-                </span>
-                <span className="font-mono text-xs font-bold text-[#141414] truncate">
-                  Sorotan Kompleks · {activeProject.category}
-                </span>
-              </div>
-
-              <button
-                type="button"
-                aria-pressed={isPaused || reducedMotion}
-                disabled={reducedMotion}
-                onClick={() => setIsPaused((prev) => !prev)}
-                aria-label={
-                  reducedMotion
-                    ? 'Auto-slide dimatikan karena preferensi kurangi animasi'
-                    : isPaused
-                      ? 'Lanjutkan slide otomatis'
-                      : 'Jeda slide otomatis'
-                }
-                className="min-h-[44px] px-3 rounded-xl bg-white border-2 border-[#141414] shadow-[2px_2px_0_0_#141414] font-mono text-xs font-bold text-[#141414] inline-flex items-center gap-1.5 shrink-0 transition-transform duration-100 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-65"
-              >
-                {isPaused || reducedMotion ? (
-                  <>
-                    <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
-                    <span>{reducedMotion ? 'Statis' : 'Lanjut'}</span>
-                  </>
-                ) : (
-                  <>
-                    <Pause className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
-                    <span>Jeda</span>
-                  </>
-                )}
-              </button>
-            </div>
-
-            {/* Sliding Track */}
-            <div className="overflow-hidden bg-white">
-              <div
-                className="flex"
-                style={{
-                  transform: `translateX(-${activeIndex * 100}%)`,
-                  transition: reducedMotion
-                    ? 'none'
-                    : 'transform 480ms cubic-bezier(0.23, 1, 0.32, 1)',
-                  touchAction: 'pan-y',
-                }}
-                onPointerDown={handlePointerDown}
-                onPointerUp={handlePointerUp}
-                onPointerCancel={() => {
-                  pointerStartX.current = null;
-                }}
-              >
-                {showcaseProjects.map((project, idx) => {
-                  const isSlideActive = idx === activeIndex;
-                  return (
-                    <div
-                      key={project.id}
-                      aria-hidden={!isSlideActive}
-                      className="w-full shrink-0 p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center"
-                    >
-                      <div className="lg:col-span-7">
-                        <button
-                          type="button"
-                          tabIndex={isSlideActive ? undefined : -1}
-                          onClick={() => {
-                            if (swipedRef.current) {
-                              swipedRef.current = false;
-                              return;
-                            }
-                            setSelectedProject(project);
-                          }}
-                          className="preview-zoom block w-full aspect-[16/9] rounded-2xl border-[2.5px] border-[#141414] shadow-[4px_4px_0_0_#141414] overflow-hidden bg-[#141414]"
-                          aria-label={`Baca studi kasus ${project.title}`}
-                        >
-                          <img
-                            src={project.imageSrc}
-                            alt={`${project.title} Preview`}
-                            loading={idx === 0 ? 'eager' : 'lazy'}
-                            width={1280}
-                            height={720}
-                            className="w-full h-full object-cover object-center"
-                          />
-                        </button>
-                      </div>
-
-                      <div className="lg:col-span-5 flex flex-col gap-3.5">
-                        <div className="flex flex-col gap-1.5">
-                          <span className="font-mono text-[11px] font-bold text-[#454545]">
-                            {project.statusText}
-                          </span>
-                          <h3 className="text-2xl sm:text-3xl font-display text-[#141414]">
-                            {project.title}
-                          </h3>
-                          <p className="text-sm font-bold text-[#454545]">{project.tagline}</p>
-                          <p className="text-sm text-[#2B2B2B] leading-relaxed pt-1">
-                            {project.description}
-                          </p>
-                        </div>
-
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          {project.technologies.slice(0, 5).map((tech) => (
-                            <span
-                              key={tech}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F7F3EB] border border-[#141414] font-mono text-[11px] font-bold text-[#141414]"
-                            >
-                              <TechIcon name={tech} size={12} className="w-3 h-3 shrink-0" />
-                              <span>{tech}</span>
-                            </span>
-                          ))}
-                        </div>
-
-                        <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                          <button
-                            type="button"
-                            tabIndex={isSlideActive ? undefined : -1}
-                            onClick={() => setSelectedProject(project)}
-                            className="neo-btn-yellow px-4 py-2.5 min-h-[44px] text-xs inline-flex items-center gap-1.5"
-                          >
-                            <span>Baca Detail</span>
-                            <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                          </button>
-
-                          {project.downloadUrl && (
-                            <a
-                              href={project.downloadUrl}
-                              download
-                              tabIndex={isSlideActive ? undefined : -1}
-                              className="neo-btn-white px-4 py-2.5 min-h-[44px] text-xs inline-flex items-center gap-1.5"
-                            >
-                              <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                              <span>{project.downloadLabel || 'Download'}</span>
-                            </a>
-                          )}
-
-                          {project.liveUrl && (
-                            <a
-                              href={project.liveUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              tabIndex={isSlideActive ? undefined : -1}
-                              className="neo-btn-white px-4 py-2.5 min-h-[44px] text-xs inline-flex items-center gap-1.5"
-                            >
-                              <span>Buka Web</span>
-                              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                            </a>
-                          )}
-
-                          {!project.downloadUrl && !project.liveUrl && project.githubUrl && (
-                            <a
-                              href={project.githubUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              tabIndex={isSlideActive ? undefined : -1}
-                              className="neo-btn-white px-4 py-2.5 min-h-[44px] text-xs inline-flex items-center gap-1.5"
-                            >
-                              <TechIcon name="github" size={13} className="w-3.5 h-3.5" />
-                              <span>GitHub</span>
-                            </a>
-                          )}
-
-                          {!project.downloadUrl && !project.liveUrl && !project.githubUrl && project.instagramUrl && (
-                            <a
-                              href={project.instagramUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              tabIndex={isSlideActive ? undefined : -1}
-                              className="neo-btn-white px-4 py-2.5 min-h-[44px] text-xs inline-flex items-center gap-1.5"
-                            >
-                              <span>Instagram</span>
-                              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Bottom Navigation Controls */}
-            <div className="border-t-[2.5px] border-[#141414] bg-[#F7F3EB] px-4 sm:px-7 py-2 flex items-center justify-between gap-3">
-              <button
-                type="button"
-                onClick={prevSlide}
-                aria-label="Slide sebelumnya"
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white border-2 border-[#141414] shadow-[2px_2px_0_0_#141414] text-[#141414] transition-transform duration-100 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none shrink-0"
-              >
-                <ChevronLeft className="w-5 h-5 stroke-[2.5]" aria-hidden="true" />
-              </button>
-
-              <div className="flex items-center gap-1" aria-label="Pilih sorotan proyek">
-                {showcaseProjects.map((project, idx) => {
-                  const isCurrent = idx === activeIndex;
-                  return (
-                    <button
-                      key={project.id}
-                      type="button"
-                      aria-current={isCurrent ? 'true' : undefined}
-                      aria-label={`Tampilkan ${project.title}`}
-                      onClick={() => setActiveIndex(idx)}
-                      className="min-w-[32px] min-h-[44px] flex items-center justify-center px-1"
-                    >
-                      <span
-                        className={`block h-2.5 rounded-full border-[1.5px] border-[#141414] transition-colors duration-150 ${
-                          isCurrent ? 'w-8 sm:w-10' : 'w-2.5 bg-white'
-                        }`}
-                        style={isCurrent ? { backgroundColor: activeAccent } : undefined}
-                      />
-                    </button>
-                  );
-                })}
-              </div>
-
-              <button
-                type="button"
-                onClick={nextSlide}
-                aria-label="Slide berikutnya"
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white border-2 border-[#141414] shadow-[2px_2px_0_0_#141414] text-[#141414] transition-transform duration-100 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none shrink-0"
-              >
-                <ChevronRight className="w-5 h-5 stroke-[2.5]" aria-hidden="true" />
-              </button>
-            </div>
-          </motion.div>
+              aria-hidden="true"
+              className="pointer-events-none hidden sm:block absolute inset-y-0 left-0 w-10 z-10"
+              style={{ background: 'linear-gradient(to right, #FFFFFF, rgba(255,255,255,0))' }}
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none hidden sm:block absolute inset-y-0 right-0 w-10 z-10"
+              style={{ background: 'linear-gradient(to left, #FFFFFF, rgba(255,255,255,0))' }}
+            />
+          </>
         )}
 
-        {/* Category Filter Pills */}
-        <div className="flex flex-wrap items-center gap-2 pt-2">
+        <div
+          className={`${reducedMotion ? 'flex gap-5 w-max' : 'projects-marquee-track gap-5 pr-5'} ${
+            shouldPauseMarquee ? 'marquee-paused' : ''
+          }`}
+        >
+          {(reducedMotion ? PROJECTS_DATA : [...PROJECTS_DATA, ...PROJECTS_DATA]).map((project, idx) => {
+            const isClone = !reducedMotion && idx >= PROJECTS_DATA.length;
+            const accent = getProjectAccent(project);
+            return (
+              <article
+                key={`${project.id}-${idx}`}
+                aria-hidden={isClone ? true : undefined}
+                className="w-[290px] sm:w-[340px] lg:w-[380px] shrink-0 neo-card neo-lift overflow-hidden flex flex-col"
+              >
+                <div
+                  className="border-b-2 border-[#141414] px-4 py-2 flex items-center justify-between gap-2"
+                  style={{ backgroundColor: accent }}
+                >
+                  <span className="font-mono text-[11px] font-bold text-[#141414] truncate">
+                    {project.category}
+                  </span>
+                  <span className="font-mono text-[10.5px] font-bold text-[#141414]/85 shrink-0">
+                    {project.liveUrl ? 'Live' : project.downloadUrl ? 'Download' : 'Internal'}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  tabIndex={isClone ? -1 : undefined}
+                  onClick={() => setSelectedProject(project)}
+                  aria-label={`Lihat detail ${project.title}`}
+                  className="preview-zoom block w-full text-left flex-1 flex flex-col"
+                >
+                  {project.imageSrc && (
+                    <div className="w-full aspect-[16/9] overflow-hidden border-b-2 border-[#141414] bg-[#141414]">
+                      <img
+                        src={project.imageSrc}
+                        alt={isClone ? '' : project.title}
+                        loading={idx < 4 ? 'eager' : 'lazy'}
+                        width={1280}
+                        height={720}
+                        className="w-full h-full object-cover object-center"
+                      />
+                    </div>
+                  )}
+
+                  <div className="px-4 py-3.5 flex items-center justify-between gap-2 bg-white">
+                    <div className="min-w-0">
+                      <h3 className="text-base font-display text-[#141414] truncate">
+                        {project.title}
+                      </h3>
+                      <p className="text-xs text-[#454545] font-medium truncate">
+                        {project.statusText}
+                      </p>
+                    </div>
+                    <ChevronRight className="w-4 h-4 shrink-0 text-[#141414]" aria-hidden="true" />
+                  </div>
+                </button>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Category Filter Pills & Uniform 2-Column Grid */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-7">
+        <div className="flex flex-wrap items-center gap-2">
           {categories.map((cat) => {
             const isActive = selectedCategory === cat.id;
             return (
@@ -486,7 +271,6 @@ export const ProjectsSection: React.FC = () => {
           })}
         </div>
 
-        {/* UNIFORM 2-COLUMN PROJECT GRID */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filteredProjects.map((project, idx) => {
             const accent = getProjectAccent(project);
@@ -635,7 +419,6 @@ export const ProjectsSection: React.FC = () => {
             );
           })}
         </div>
-
       </div>
 
       {/* Case Study Modal */}
@@ -689,6 +472,18 @@ export const ProjectsSection: React.FC = () => {
               </div>
 
               <div className="p-5 sm:p-7 flex flex-col gap-5 text-sm text-[#2B2B2B] leading-relaxed">
+                {selectedProject.imageSrc && (
+                  <div className="rounded-xl border-2 border-[#141414] overflow-hidden bg-[#141414] aspect-[16/9]">
+                    <img
+                      src={selectedProject.imageSrc}
+                      alt={selectedProject.title}
+                      width={1280}
+                      height={720}
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                )}
+
                 <p>{selectedProject.description}</p>
 
                 {selectedProject.detailedCaseStudy?.keyFeatures && (

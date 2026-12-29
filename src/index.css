@@ -270,12 +270,20 @@
   animation: marquee-scroll 28s linear infinite;
 }
 
+.projects-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 46s linear infinite;
+  will-change: transform;
+}
+
 .marquee-paused {
   animation-play-state: paused;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .marquee-wrap:hover .marquee-track {
+  .marquee-wrap:hover .marquee-track,
+  .projects-marquee-wrap:hover .projects-marquee-track {
     animation-play-state: paused;
   }
 }
@@ -311,7 +319,8 @@
     animation: neo-fade 180ms ease both;
   }
 
-  .marquee-track {
+  .marquee-track,
+  .projects-marquee-track {
     animation: none;
   }
 
