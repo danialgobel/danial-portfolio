@@ -130,7 +130,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
       ]
     },
     technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-    statusText: 'Production Web Storefront',
+    statusText: 'Live Website',
+    liveUrl: 'https://tanabrew-website.vercel.app/',
     githubUrl: 'https://github.com/danialgobel/tanabrew-web',
     instagramUrl: 'https://www.instagram.com/tanabrew.tm/',
     imagePlaceholderText: 'Tanabrew Roastery Official Website',
