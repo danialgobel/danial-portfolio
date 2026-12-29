@@ -70,12 +70,16 @@ export const HeroSection: React.FC = () => {
 
     // Defer 3D chunk loading until after first paint so Hero text and photo appear instantly
     const load = () => setEnable3D(true);
-    if ('requestIdleCallback' in window) {
-      const id = window.requestIdleCallback(load, { timeout: 1200 });
-      return () => window.cancelIdleCallback(id);
+    const win = window as Window & {
+      requestIdleCallback?: (cb: IdleRequestCallback, opts?: IdleRequestOptions) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof win.requestIdleCallback === 'function' && typeof win.cancelIdleCallback === 'function') {
+      const id = win.requestIdleCallback(load, { timeout: 1200 });
+      return () => win.cancelIdleCallback?.(id);
     }
-    const timer = window.setTimeout(load, 250);
-    return () => window.clearTimeout(timer);
+    const timer = globalThis.setTimeout(load, 250);
+    return () => globalThis.clearTimeout(timer);
   }, []);
 
   return (
