@@ -265,7 +265,7 @@ export const ProjectsSection: React.FC = () => {
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`px-3.5 py-2 min-h-[44px] rounded-full text-xs font-mono font-bold border-2 border-[#141414] flex items-center gap-1.5 transition-transform duration-100 active:translate-y-[2px] ${
                   isActive
-                    ? 'bg-[#9EC5FE] text-[#141414] shadow-[2px_2px_0_0_#141414]'
+                    ? 'theme-accent-bg text-[#141414] shadow-[2px_2px_0_0_#141414]'
                     : 'bg-white text-[#141414] hover:bg-[#ECF4FF]'
                 }`}
               >

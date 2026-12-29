@@ -13,13 +13,13 @@ import { ToastProvider } from './components/Toast';
 
 const SECTION_IDS = ['hero', 'projects', 'skills', 'creative', 'about', 'contact'];
 
-const SECTION_THEMES: Record<string, { bg: string; bar: string }> = {
-  hero: { bg: '#F7F3EB', bar: '#FFD646' },
-  projects: { bg: '#FFF5D1', bar: '#7EE0A3' },
-  skills: { bg: '#E0EEFF', bar: '#9EC5FE' },
-  creative: { bg: '#FFE8DE', bar: '#FFA883' },
-  about: { bg: '#EDE2FF', bar: '#D4B5FF' },
-  contact: { bg: '#DCF6E6', bar: '#FFD646' },
+const SECTION_THEMES: Record<string, { bg: string; accent: string }> = {
+  hero: { bg: '#F7F3EB', accent: '#FFD646' },
+  projects: { bg: '#FFE999', accent: '#7EE0A3' },
+  skills: { bg: '#CFE4FF', accent: '#FFD646' },
+  creative: { bg: '#FFD4BF', accent: '#9EC5FE' },
+  about: { bg: '#E0CFFF', accent: '#FFA883' },
+  contact: { bg: '#C3F0D5', accent: '#D4B5FF' },
 };
 
 export const App: React.FC = () => {
@@ -70,12 +70,18 @@ export const App: React.FC = () => {
       <ToastProvider>
         <div
           id="app-root"
-          style={{ backgroundColor: activeTheme.bg }}
+          style={
+            {
+              backgroundColor: activeTheme.bg,
+              '--theme-bg': activeTheme.bg,
+              '--theme-accent': activeTheme.accent,
+            } as React.CSSProperties
+          }
           className="scroll-canvas relative min-h-screen flex flex-col font-sans overflow-x-clip text-[#141414]"
         >
           <motion.div
-            style={{ scaleX, backgroundColor: activeTheme.bar }}
-            className="fixed top-0 left-0 right-0 h-[4px] border-b border-[#141414] origin-left z-[100] pointer-events-none transition-colors duration-500"
+            style={{ scaleX, backgroundColor: activeTheme.accent }}
+            className="fixed top-0 left-0 right-0 h-[5px] border-b border-[#141414] origin-left z-[100] pointer-events-none transition-colors duration-500"
           />
 
           <Navbar activeSection={activeSection} />

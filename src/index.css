@@ -22,6 +22,9 @@
   --muted-foreground: #454545;
   --border: #141414;
 
+  --theme-bg: #F7F3EB;
+  --theme-accent: #FFD646;
+
   --yellow: #FFD646;
   --yellow-hover: #FFCA1A;
   --mint: #7EE0A3;
@@ -95,7 +98,7 @@
   }
 
   ::selection {
-    background-color: var(--yellow);
+    background-color: var(--theme-accent);
     color: var(--foreground);
   }
 }
@@ -124,6 +127,22 @@
   border-radius: 9999px;
   font-family: var(--font-mono);
   font-weight: 700;
+}
+
+.theme-accent-bg {
+  background-color: var(--theme-accent);
+  color: var(--foreground);
+  transition: background-color 500ms var(--ease-out);
+}
+
+.neo-btn-theme {
+  background-color: var(--theme-accent);
+  color: var(--foreground);
+  border: 2.5px solid var(--border);
+  border-radius: 0.875rem;
+  box-shadow: var(--shadow-neo-md);
+  font-weight: 700;
+  transition: transform 130ms var(--ease-out), background-color 500ms var(--ease-out);
 }
 
 .neo-btn-yellow {
@@ -178,8 +197,9 @@
   .preview-zoom:hover img {
     transform: scale(1.035);
   }
+  .neo-btn-theme:hover,
   .neo-btn-yellow:hover {
-    background-color: var(--yellow-hover);
+    filter: brightness(0.96);
     transform: translate(2px, 2px);
     box-shadow: var(--shadow-neo-xs);
   }
@@ -208,6 +228,7 @@
   }
 }
 
+.neo-btn-theme:active,
 .neo-btn-yellow:active,
 .neo-btn-white:active,
 .neo-btn-dark:active,
@@ -341,7 +362,8 @@
     animation: neo-fade 180ms ease both;
   }
 
-  .scroll-canvas {
+  .scroll-canvas,
+  .theme-accent-bg {
     transition: none;
   }
 
@@ -364,6 +386,7 @@
     transform: none;
   }
 
+  .neo-btn-theme,
   .neo-btn-yellow,
   .neo-btn-white,
   .neo-btn-dark,
@@ -372,11 +395,13 @@
     transition: background-color 130ms ease;
   }
 
+  .neo-btn-theme:hover,
   .neo-btn-yellow:hover,
   .neo-btn-white:hover,
   .neo-btn-dark:hover,
   .neo-btn-mint:hover,
   .neo-lift:hover,
+  .neo-btn-theme:active,
   .neo-btn-yellow:active,
   .neo-btn-white:active,
   .neo-btn-dark:active,

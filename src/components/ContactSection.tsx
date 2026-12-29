@@ -84,7 +84,7 @@ export const ContactSection: React.FC = () => {
             variants={staggeredCardVariants}
             className="lg:col-span-7 neo-card overflow-hidden"
           >
-            <div className="bg-[#FFD646] border-b-[2.5px] border-[#141414] px-6 py-3">
+            <div className="theme-accent-bg border-b-[2.5px] border-[#141414] px-6 py-3">
               <span className="font-display text-sm text-[#141414]">
                 Kirim Pesan Langsung
               </span>

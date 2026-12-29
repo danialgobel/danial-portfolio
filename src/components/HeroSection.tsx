@@ -109,7 +109,7 @@ export const HeroSection: React.FC = () => {
             <h1 className="hero-lead text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-display text-[#141414] leading-[1.02]">
               Halo, saya{' '}
               <span className="inline-block bg-[#FFD646] border-[2.5px] border-[#141414] rounded-2xl px-3 py-0.5 mt-1 shadow-[4px_4px_0_0_#141414] -rotate-1">
-                Danial Habib
+                Danial
               </span>
             </h1>
 
@@ -121,7 +121,7 @@ export const HeroSection: React.FC = () => {
             <div className="hero-support-2 flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="#projects"
-                className="neo-btn-yellow inline-flex items-center justify-center px-6 py-3 min-h-[46px] text-sm"
+                className="neo-btn-theme inline-flex items-center justify-center px-6 py-3 min-h-[46px] text-sm"
               >
                 Lihat Projek
               </a>

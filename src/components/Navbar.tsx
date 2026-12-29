@@ -54,7 +54,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
               className="flex items-center gap-2.5 shrink-0"
               aria-label="Danial Habib Abdillah - Beranda"
             >
-              <div className="w-9 h-9 rounded-xl border-2 border-[#141414] bg-[#FFD646] overflow-hidden shrink-0">
+              <div className="w-9 h-9 rounded-xl border-2 border-[#141414] theme-accent-bg overflow-hidden shrink-0">
                 <img
                   src="/images/profile.webp"
                   alt="Danial Habib"
@@ -80,9 +80,9 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                     key={link.id}
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
-                    className={`px-3.5 py-2 rounded-xl text-sm font-bold border-2 transition-colors ${
+                    className={`px-3.5 py-2 rounded-xl text-sm font-bold border-2 transition-colors duration-300 ${
                       isActive
-                        ? 'bg-[#9EC5FE] text-[#141414] border-[#141414] shadow-[2px_2px_0_0_#141414]'
+                        ? 'theme-accent-bg text-[#141414] border-[#141414] shadow-[2px_2px_0_0_#141414]'
                         : 'bg-transparent text-[#141414] border-transparent hover:bg-[#F7F3EB]'
                     }`}
                   >
@@ -107,7 +107,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
               <a
                 href="#contact"
                 onClick={(e) => handleNavClick(e, '#contact')}
-                className="neo-btn-yellow inline-flex items-center justify-center text-sm px-4 py-2 min-h-[40px]"
+                className="neo-btn-theme inline-flex items-center justify-center text-sm px-4 py-2 min-h-[40px]"
               >
                 Hubungi
               </a>
@@ -118,7 +118,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
               id="mobile-menu-toggle"
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border-2 border-[#141414] bg-[#FFD646] text-[#141414] shadow-[2px_2px_0_0_#141414] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+              className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border-2 border-[#141414] theme-accent-bg text-[#141414] shadow-[2px_2px_0_0_#141414] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
               aria-label={mobileMenuOpen ? 'Tutup navigasi' : 'Buka navigasi'}
               aria-expanded={mobileMenuOpen}
             >
@@ -137,7 +137,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                     onClick={(e) => handleNavClick(e, link.href)}
                     className={`px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-bold border-2 flex items-center ${
                       isActive
-                        ? 'bg-[#9EC5FE] text-[#141414] border-[#141414]'
+                        ? 'theme-accent-bg text-[#141414] border-[#141414]'
                         : 'bg-white text-[#141414] border-transparent'
                     }`}
                   >
@@ -160,7 +160,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                 <a
                   href="#contact"
                   onClick={(e) => handleNavClick(e, '#contact')}
-                  className="neo-btn-yellow min-h-[44px] text-sm px-3 py-2 flex items-center justify-center"
+                  className="neo-btn-theme min-h-[44px] text-sm px-3 py-2 flex items-center justify-center"
                 >
                   Hubungi
                 </a>
