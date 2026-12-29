@@ -1,12 +1,38 @@
-import React, { useState, useEffect } from 'react';
-import { ExternalLink, CheckCircle2, ChevronRight, X, ArrowUpRight, Download } from 'lucide-react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import {
+  ExternalLink,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  X,
+  ArrowUpRight,
+  Download,
+  Pause,
+  Play,
+} from 'lucide-react';
 import { PROJECTS_DATA } from '../data/portfolioData';
 import { ProjectItem } from '../types';
 import { TechIcon } from './TechIcons';
 import { motion, AnimatePresence } from 'motion/react';
-import { sectionHeaderVariants, featuredCardVariants, staggeredCardVariants, EASE_OUT } from '../utils/animationVariants';
+import {
+  sectionHeaderVariants,
+  featuredCardVariants,
+  staggeredCardVariants,
+  EASE_OUT,
+} from '../utils/animationVariants';
 
 type CategoryFilter = 'all' | 'tanabrew' | 'apps' | 'creative' | 'lab';
+
+// Top 5 most technically complex builds, ordered for the auto-slide showcase.
+const SHOWCASE_IDS = [
+  'tanabrew',
+  'bitchord',
+  'glucoplan',
+  'tanabrew-finance',
+  'khazna',
+] as const;
+
+const SHOWCASE_INTERVAL_MS = 4800;
 
 const matchCategory = (p: ProjectItem, cat: CategoryFilter) => {
   if (cat === 'all') return true;
@@ -20,6 +46,8 @@ const matchCategory = (p: ProjectItem, cat: CategoryFilter) => {
 const getProjectAccent = (p: ProjectItem): string => {
   if (p.id === 'glucoplan') return '#FFD646';
   if (p.id === 'bitchord') return '#D4B5FF';
+  if (p.id === 'tanabrew-finance') return '#9EC5FE';
+  if (p.id === 'khazna') return '#FFA883';
   if (p.id === 'tiktok-scraping') return '#FFA883';
   if (p.id === 'anisatu-shine') return '#FFA883';
   switch (p.category) {
@@ -41,8 +69,74 @@ export const ProjectsSection: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>('all');
 
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+  const [isDocHidden, setIsDocHidden] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  const pointerStartX = useRef<number | null>(null);
+  const swipedRef = useRef(false);
+
+  const showcaseProjects = SHOWCASE_IDS
+    .map((id) => PROJECTS_DATA.find((p) => p.id === id))
+    .filter((p): p is ProjectItem => Boolean(p));
+
+  const nextSlide = useCallback(() => {
+    setActiveIndex((prev) => (prev + 1) % showcaseProjects.length);
+  }, [showcaseProjects.length]);
+
+  const prevSlide = useCallback(() => {
+    setActiveIndex((prev) => (prev - 1 + showcaseProjects.length) % showcaseProjects.length);
+  }, [showcaseProjects.length]);
+
   useEffect(() => {
-    if (!selectedProject) return;
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReducedMotion(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', onChange);
+      return () => mq.removeEventListener('change', onChange);
+    }
+    return undefined;
+  }, []);
+
+  useEffect(() => {
+    const onVisibilityChange = () => setIsDocHidden(document.hidden);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+  }, []);
+
+  useEffect(() => {
+    const shouldAutoAdvance =
+      !isPaused &&
+      !isHovered &&
+      !isFocused &&
+      !isDocHidden &&
+      !reducedMotion &&
+      !selectedProject &&
+      showcaseProjects.length > 1;
+    if (!shouldAutoAdvance) return undefined;
+
+    const timer = globalThis.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % showcaseProjects.length);
+    }, SHOWCASE_INTERVAL_MS);
+    return () => globalThis.clearInterval(timer);
+  }, [
+    activeIndex,
+    isPaused,
+    isHovered,
+    isFocused,
+    isDocHidden,
+    reducedMotion,
+    selectedProject,
+    showcaseProjects.length,
+  ]);
+
+  useEffect(() => {
+    if (!selectedProject) return undefined;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setSelectedProject(null);
     };
@@ -55,6 +149,36 @@ export const ProjectsSection: React.FC = () => {
     };
   }, [selectedProject]);
 
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    pointerStartX.current = e.clientX;
+    swipedRef.current = false;
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (pointerStartX.current === null) return;
+    const dx = e.clientX - pointerStartX.current;
+    pointerStartX.current = null;
+    if (Math.abs(dx) >= 50) {
+      swipedRef.current = true;
+      if (dx < 0) nextSlide();
+      else prevSlide();
+    }
+  };
+
+  const handleCarouselKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      nextSlide();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      prevSlide();
+    }
+  };
+
+  const activeProject = showcaseProjects[activeIndex];
+  const activeAccent = activeProject ? getProjectAccent(activeProject) : '#FFD646';
+
   const categories: { id: CategoryFilter; label: string; count: number }[] = [
     { id: 'all', label: 'Semua', count: PROJECTS_DATA.length },
     { id: 'tanabrew', label: 'Tanabrew', count: PROJECTS_DATA.filter((p) => matchCategory(p, 'tanabrew')).length },
@@ -63,248 +187,309 @@ export const ProjectsSection: React.FC = () => {
     { id: 'lab', label: 'Otomasi & Rust', count: PROJECTS_DATA.filter((p) => matchCategory(p, 'lab')).length },
   ];
 
-  const tanabrew = PROJECTS_DATA.find((p) => p.id === 'tanabrew');
   const filteredProjects = PROJECTS_DATA.filter((p) => matchCategory(p, selectedCategory));
-  const showFeatured = Boolean(
-    tanabrew &&
-      (selectedCategory === 'all' || selectedCategory === 'tanabrew' || selectedCategory === 'apps') &&
-      filteredProjects.some((p) => p.id === 'tanabrew')
-  );
-  const gridProjects = filteredProjects.filter((p) => (showFeatured ? p.id !== 'tanabrew' : true));
 
   return (
     <section id="projects" className="bg-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto flex flex-col gap-8">
 
-        {/* Header & Filters */}
+        {/* Header */}
         <motion.div
           initial="offscreen"
           whileInView="onscreen"
           viewport={{ once: true, amount: 0.2 }}
           variants={sectionHeaderVariants}
-          className="flex flex-col gap-5"
+          className="flex flex-col gap-2"
         >
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="flex flex-col gap-2">
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display text-[#141414]">
-                Projek Pilihan
-              </h2>
-              <p className="max-w-xl text-sm sm:text-base text-[#454545] font-medium leading-relaxed">
-                Ekosistem aplikasi bisnis, Android native, tools otomasi, custom Rust client, sampai web kreatif.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {categories.map((cat) => {
-              const isActive = selectedCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  aria-pressed={isActive}
-                  onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-3.5 py-2 min-h-[40px] rounded-full text-xs font-mono font-bold border-2 border-[#141414] flex items-center gap-1.5 transition-transform duration-100 active:translate-y-[2px] ${
-                    isActive
-                      ? 'bg-[#9EC5FE] text-[#141414] shadow-[2px_2px_0_0_#141414]'
-                      : 'bg-[#F7F3EB] text-[#141414] hover:bg-[#ECF4FF]'
-                  }`}
-                >
-                  <span>{cat.label}</span>
-                  <span className="opacity-70">{cat.count}</span>
-                </button>
-              );
-            })}
-          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display text-[#141414]">
+            Projek Pilihan
+          </h2>
+          <p className="max-w-xl text-sm sm:text-base text-[#454545] font-medium leading-relaxed">
+            Ekosistem aplikasi bisnis, Android native, tools otomasi, custom Rust client, sampai web kreatif.
+          </p>
         </motion.div>
 
-        {/* FEATURED: TANABREW STOCK & INVOICE v3.31.2 */}
-        {showFeatured && tanabrew && (
-          <motion.article
+        {/* SHOWCASE AUTO-SLIDE CAROUSEL (Top 5 Hardest Builds) */}
+        {activeProject && (
+          <motion.div
             initial="offscreen"
             whileInView="onscreen"
             viewport={{ once: true, amount: 0.1 }}
             variants={featuredCardVariants}
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Sorotan 5 Karya Paling Kompleks"
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+            onFocus={() => setIsFocused(true)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                setIsFocused(false);
+              }
+            }}
+            onKeyDown={handleCarouselKeyDown}
             className="neo-card overflow-hidden"
           >
-            <div className="bg-[#7EE0A3] border-b-[2.5px] border-[#141414] px-5 sm:px-7 py-3 flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-xs font-bold text-[#141414]">
-                Studi Kasus Utama · Web, Android APK &amp; iOS IPA
-              </span>
-              <span className="font-mono text-xs font-bold text-[#141414]">
-                {tanabrew.statusText}
-              </span>
-            </div>
-
-            <div className="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-              <div className="lg:col-span-7">
-                <button
-                  type="button"
-                  onClick={() => setSelectedProject(tanabrew)}
-                  className="block w-full rounded-2xl border-[2.5px] border-[#141414] shadow-[4px_4px_0_0_#141414] overflow-hidden bg-[#141414]"
-                  aria-label="Baca studi kasus Tanabrew Stock & Invoice"
-                >
-                  <img
-                    src="/images/tanabrew-preview.webp"
-                    alt="Tanabrew Stock & Invoice Dashboard Preview"
-                    loading="lazy"
-                    width={1280}
-                    height={720}
-                    className="w-full h-auto max-h-[380px] object-cover object-top"
-                  />
-                </button>
+            {/* Top Status & Pause Bar */}
+            <div
+              className="border-b-[2.5px] border-[#141414] px-4 sm:px-7 py-2.5 flex flex-wrap items-center justify-between gap-2 transition-colors duration-200"
+              style={{ backgroundColor: activeAccent }}
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="px-2.5 py-1 rounded-full bg-white border-[1.5px] border-[#141414] font-mono text-[11px] font-bold text-[#141414] shrink-0">
+                  {String(activeIndex + 1).padStart(2, '0')} / {String(showcaseProjects.length).padStart(2, '0')}
+                </span>
+                <span className="font-mono text-xs font-bold text-[#141414] truncate">
+                  Sorotan Kompleks · {activeProject.category}
+                </span>
               </div>
 
-              <div className="lg:col-span-5 flex flex-col gap-4">
-                <div className="flex flex-col gap-1.5">
-                  <h3 className="text-2xl sm:text-3xl font-display text-[#141414]">
-                    {tanabrew.title}
-                  </h3>
-                  <p className="text-sm font-bold text-[#454545]">{tanabrew.tagline}</p>
-                  <p className="text-sm text-[#2B2B2B] leading-relaxed pt-1">
-                    {tanabrew.description}
-                  </p>
-                </div>
+              <button
+                type="button"
+                aria-pressed={isPaused || reducedMotion}
+                disabled={reducedMotion}
+                onClick={() => setIsPaused((prev) => !prev)}
+                aria-label={
+                  reducedMotion
+                    ? 'Auto-slide dimatikan karena preferensi kurangi animasi'
+                    : isPaused
+                      ? 'Lanjutkan slide otomatis'
+                      : 'Jeda slide otomatis'
+                }
+                className="min-h-[44px] px-3 rounded-xl bg-white border-2 border-[#141414] shadow-[2px_2px_0_0_#141414] font-mono text-xs font-bold text-[#141414] inline-flex items-center gap-1.5 shrink-0 transition-transform duration-100 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-65"
+              >
+                {isPaused || reducedMotion ? (
+                  <>
+                    <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                    <span>{reducedMotion ? 'Statis' : 'Lanjut'}</span>
+                  </>
+                ) : (
+                  <>
+                    <Pause className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                    <span>Jeda</span>
+                  </>
+                )}
+              </button>
+            </div>
 
-                <ul className="grid grid-cols-2 gap-2 text-xs font-bold text-[#141414]">
-                  <li className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>Real-time Ledger</span>
-                  </li>
-                  <li className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>Auto Invoice</span>
-                  </li>
-                  <li className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>APK &amp; IPA Build</span>
-                  </li>
-                  <li className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>Cloud Firestore</span>
-                  </li>
-                </ul>
-
-                <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProject(tanabrew)}
-                    className="neo-btn-mint px-4 py-2.5 min-h-[44px] text-xs inline-flex items-center gap-1.5"
-                  >
-                    <span>Baca Studi Kasus</span>
-                    <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
-
-                  {tanabrew.instagramUrl && (
-                    <a
-                      href={tanabrew.instagramUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="neo-btn-white px-4 py-2.5 min-h-[44px] text-xs inline-flex items-center gap-1.5"
+            {/* Sliding Track */}
+            <div className="overflow-hidden bg-white">
+              <div
+                className="flex"
+                style={{
+                  transform: `translateX(-${activeIndex * 100}%)`,
+                  transition: reducedMotion
+                    ? 'none'
+                    : 'transform 480ms cubic-bezier(0.23, 1, 0.32, 1)',
+                  touchAction: 'pan-y',
+                }}
+                onPointerDown={handlePointerDown}
+                onPointerUp={handlePointerUp}
+                onPointerCancel={() => {
+                  pointerStartX.current = null;
+                }}
+              >
+                {showcaseProjects.map((project, idx) => {
+                  const isSlideActive = idx === activeIndex;
+                  return (
+                    <div
+                      key={project.id}
+                      aria-hidden={!isSlideActive}
+                      className="w-full shrink-0 p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center"
                     >
-                      <span>Instagram</span>
-                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
-          </motion.article>
-        )}
-
-        {/* ASYMMETRIC COLOR-CODED PROJECT GRID */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {gridProjects.map((project, idx) => {
-            const accent = getProjectAccent(project);
-            const isWideHighlight = project.id === 'glucoplan' && selectedCategory === 'all';
-
-            if (isWideHighlight) {
-              return (
-                <motion.article
-                  key={project.id}
-                  custom={idx}
-                  initial="offscreen"
-                  whileInView="onscreen"
-                  viewport={{ once: true, amount: 0.12 }}
-                  variants={staggeredCardVariants}
-                  className="md:col-span-2 neo-card overflow-hidden"
-                >
-                  <div
-                    className="border-b-[2.5px] border-[#141414] px-5 sm:px-7 py-3 flex flex-wrap items-center justify-between gap-2"
-                    style={{ backgroundColor: accent }}
-                  >
-                    <span className="font-mono text-xs font-bold text-[#141414]">
-                      Native Android · Kotlin &amp; Jetpack Compose
-                    </span>
-                    <span className="font-mono text-xs font-bold text-[#141414]">
-                      Offline-First
-                    </span>
-                  </div>
-
-                  <div className="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-                    <div className="lg:col-span-5 flex flex-col gap-3.5 order-2 lg:order-1">
-                      <h3 className="text-2xl sm:text-3xl font-display text-[#141414]">
-                        {project.title}
-                      </h3>
-                      <p className="text-sm font-bold text-[#454545]">{project.tagline}</p>
-                      <p className="text-sm text-[#2B2B2B] leading-relaxed">
-                        {project.description}
-                      </p>
-                      <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                        {project.technologies.map((tech) => (
-                          <span
-                            key={tech}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F7F3EB] border border-[#141414] font-mono text-[11px] font-bold text-[#141414]"
-                          >
-                            <TechIcon name={tech} size={12} className="w-3 h-3 shrink-0" />
-                            <span>{tech}</span>
-                          </span>
-                        ))}
-                      </div>
-                      <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                      <div className="lg:col-span-7">
                         <button
                           type="button"
-                          onClick={() => setSelectedProject(project)}
-                          className="neo-btn-yellow px-4 py-2.5 min-h-[44px] text-xs inline-flex items-center gap-1.5"
+                          tabIndex={isSlideActive ? undefined : -1}
+                          onClick={() => {
+                            if (swipedRef.current) {
+                              swipedRef.current = false;
+                              return;
+                            }
+                            setSelectedProject(project);
+                          }}
+                          className="preview-zoom block w-full aspect-[16/9] rounded-2xl border-[2.5px] border-[#141414] shadow-[4px_4px_0_0_#141414] overflow-hidden bg-[#141414]"
+                          aria-label={`Baca studi kasus ${project.title}`}
                         >
-                          <span>Lihat Detail</span>
-                          <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                          <img
+                            src={project.imageSrc}
+                            alt={`${project.title} Preview`}
+                            loading={idx === 0 ? 'eager' : 'lazy'}
+                            width={1280}
+                            height={720}
+                            className="w-full h-full object-cover object-center"
+                          />
                         </button>
-                        {project.downloadUrl && (
-                          <a
-                            href={project.downloadUrl}
-                            download
-                            className="neo-btn-white px-4 py-2.5 min-h-[44px] text-xs inline-flex items-center gap-1.5"
+                      </div>
+
+                      <div className="lg:col-span-5 flex flex-col gap-3.5">
+                        <div className="flex flex-col gap-1.5">
+                          <span className="font-mono text-[11px] font-bold text-[#454545]">
+                            {project.statusText}
+                          </span>
+                          <h3 className="text-2xl sm:text-3xl font-display text-[#141414]">
+                            {project.title}
+                          </h3>
+                          <p className="text-sm font-bold text-[#454545]">{project.tagline}</p>
+                          <p className="text-sm text-[#2B2B2B] leading-relaxed pt-1">
+                            {project.description}
+                          </p>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {project.technologies.slice(0, 5).map((tech) => (
+                            <span
+                              key={tech}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F7F3EB] border border-[#141414] font-mono text-[11px] font-bold text-[#141414]"
+                            >
+                              <TechIcon name={tech} size={12} className="w-3 h-3 shrink-0" />
+                              <span>{tech}</span>
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                          <button
+                            type="button"
+                            tabIndex={isSlideActive ? undefined : -1}
+                            onClick={() => setSelectedProject(project)}
+                            className="neo-btn-yellow px-4 py-2.5 min-h-[44px] text-xs inline-flex items-center gap-1.5"
                           >
-                            <Download className="w-4 h-4" aria-hidden="true" />
-                            <span>{project.downloadLabel || 'Download'}</span>
-                          </a>
-                        )}
+                            <span>Baca Detail</span>
+                            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                          </button>
+
+                          {project.downloadUrl && (
+                            <a
+                              href={project.downloadUrl}
+                              download
+                              tabIndex={isSlideActive ? undefined : -1}
+                              className="neo-btn-white px-4 py-2.5 min-h-[44px] text-xs inline-flex items-center gap-1.5"
+                            >
+                              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                              <span>{project.downloadLabel || 'Download'}</span>
+                            </a>
+                          )}
+
+                          {project.liveUrl && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              tabIndex={isSlideActive ? undefined : -1}
+                              className="neo-btn-white px-4 py-2.5 min-h-[44px] text-xs inline-flex items-center gap-1.5"
+                            >
+                              <span>Buka Web</span>
+                              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                            </a>
+                          )}
+
+                          {!project.downloadUrl && !project.liveUrl && project.githubUrl && (
+                            <a
+                              href={project.githubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              tabIndex={isSlideActive ? undefined : -1}
+                              className="neo-btn-white px-4 py-2.5 min-h-[44px] text-xs inline-flex items-center gap-1.5"
+                            >
+                              <TechIcon name="github" size={13} className="w-3.5 h-3.5" />
+                              <span>GitHub</span>
+                            </a>
+                          )}
+
+                          {!project.downloadUrl && !project.liveUrl && !project.githubUrl && project.instagramUrl && (
+                            <a
+                              href={project.instagramUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              tabIndex={isSlideActive ? undefined : -1}
+                              className="neo-btn-white px-4 py-2.5 min-h-[44px] text-xs inline-flex items-center gap-1.5"
+                            >
+                              <span>Instagram</span>
+                              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                            </a>
+                          )}
+                        </div>
                       </div>
                     </div>
+                  );
+                })}
+              </div>
+            </div>
 
-                    <div className="lg:col-span-7 order-1 lg:order-2">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedProject(project)}
-                        className="block w-full rounded-2xl border-[2.5px] border-[#141414] shadow-[4px_4px_0_0_#141414] overflow-hidden bg-[#FAF8F2]"
-                        aria-label={`Detail ${project.title}`}
-                      >
-                        <img
-                          src={project.imageSrc}
-                          alt={project.title}
-                          loading="lazy"
-                          width={1280}
-                          height={720}
-                          className="w-full h-auto object-cover"
-                        />
-                      </button>
-                    </div>
-                  </div>
-                </motion.article>
-              );
-            }
+            {/* Bottom Navigation Controls */}
+            <div className="border-t-[2.5px] border-[#141414] bg-[#F7F3EB] px-4 sm:px-7 py-2 flex items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={prevSlide}
+                aria-label="Slide sebelumnya"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white border-2 border-[#141414] shadow-[2px_2px_0_0_#141414] text-[#141414] transition-transform duration-100 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none shrink-0"
+              >
+                <ChevronLeft className="w-5 h-5 stroke-[2.5]" aria-hidden="true" />
+              </button>
 
+              <div className="flex items-center gap-1" aria-label="Pilih sorotan proyek">
+                {showcaseProjects.map((project, idx) => {
+                  const isCurrent = idx === activeIndex;
+                  return (
+                    <button
+                      key={project.id}
+                      type="button"
+                      aria-current={isCurrent ? 'true' : undefined}
+                      aria-label={`Tampilkan ${project.title}`}
+                      onClick={() => setActiveIndex(idx)}
+                      className="min-w-[32px] min-h-[44px] flex items-center justify-center px-1"
+                    >
+                      <span
+                        className={`block h-2.5 rounded-full border-[1.5px] border-[#141414] transition-colors duration-150 ${
+                          isCurrent ? 'w-8 sm:w-10' : 'w-2.5 bg-white'
+                        }`}
+                        style={isCurrent ? { backgroundColor: activeAccent } : undefined}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={nextSlide}
+                aria-label="Slide berikutnya"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white border-2 border-[#141414] shadow-[2px_2px_0_0_#141414] text-[#141414] transition-transform duration-100 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none shrink-0"
+              >
+                <ChevronRight className="w-5 h-5 stroke-[2.5]" aria-hidden="true" />
+              </button>
+            </div>
+          </motion.div>
+        )}
+
+        {/* Category Filter Pills */}
+        <div className="flex flex-wrap items-center gap-2 pt-2">
+          {categories.map((cat) => {
+            const isActive = selectedCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setSelectedCategory(cat.id)}
+                className={`px-3.5 py-2 min-h-[44px] rounded-full text-xs font-mono font-bold border-2 border-[#141414] flex items-center gap-1.5 transition-transform duration-100 active:translate-y-[2px] ${
+                  isActive
+                    ? 'bg-[#9EC5FE] text-[#141414] shadow-[2px_2px_0_0_#141414]'
+                    : 'bg-[#F7F3EB] text-[#141414] hover:bg-[#ECF4FF]'
+                }`}
+              >
+                <span>{cat.label}</span>
+                <span className="opacity-70">{cat.count}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* UNIFORM 2-COLUMN PROJECT GRID */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {filteredProjects.map((project, idx) => {
+            const accent = getProjectAccent(project);
             return (
               <motion.article
                 key={project.id}
@@ -323,7 +508,7 @@ export const ProjectsSection: React.FC = () => {
                     <span className="font-mono text-xs font-bold text-[#141414]">
                       {project.category}
                     </span>
-                    <span className="font-mono text-[11px] font-bold text-[#141414]/80 truncate">
+                    <span className="font-mono text-[11px] font-bold text-[#141414]/85 truncate">
                       {project.liveUrl ? 'Live Website' : project.statusText}
                     </span>
                   </div>
@@ -335,30 +520,30 @@ export const ProjectsSection: React.FC = () => {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="rounded-xl border-2 border-[#141414] overflow-hidden bg-[#141414] aspect-[16/9] block"
+                          className="preview-zoom rounded-xl border-2 border-[#141414] overflow-hidden bg-[#141414] aspect-[16/9] block"
                         >
                           <img
                             src={project.imageSrc}
                             alt={project.title}
                             loading="lazy"
-                            width={960}
-                            height={540}
-                            className="w-full h-full object-cover object-top"
+                            width={1280}
+                            height={720}
+                            className="w-full h-full object-cover object-center"
                           />
                         </a>
                       ) : (
                         <button
                           type="button"
                           onClick={() => setSelectedProject(project)}
-                          className="rounded-xl border-2 border-[#141414] overflow-hidden bg-[#141414] aspect-[16/9] block w-full"
+                          className="preview-zoom rounded-xl border-2 border-[#141414] overflow-hidden bg-[#141414] aspect-[16/9] block w-full"
                         >
                           <img
                             src={project.imageSrc}
                             alt={project.title}
                             loading="lazy"
-                            width={960}
-                            height={540}
-                            className="w-full h-full object-cover object-top"
+                            width={1280}
+                            height={720}
+                            className="w-full h-full object-cover object-center"
                           />
                         </button>
                       )
@@ -402,7 +587,7 @@ export const ProjectsSection: React.FC = () => {
                       <a
                         href={project.downloadUrl}
                         download
-                        className="neo-btn-yellow px-3.5 py-2 min-h-[40px] text-xs inline-flex items-center gap-1.5"
+                        className="neo-btn-yellow px-3.5 py-2 min-h-[44px] text-xs inline-flex items-center gap-1.5"
                       >
                         <Download className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>{project.downloadLabel || 'Download'}</span>
@@ -414,7 +599,7 @@ export const ProjectsSection: React.FC = () => {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="neo-btn-white px-3.5 py-2 min-h-[40px] text-xs inline-flex items-center gap-1.5"
+                        className="neo-btn-white px-3.5 py-2 min-h-[44px] text-xs inline-flex items-center gap-1.5"
                       >
                         <TechIcon name="github" size={13} className="w-3.5 h-3.5" />
                         <span>Repo</span>
@@ -426,10 +611,22 @@ export const ProjectsSection: React.FC = () => {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="neo-btn-white px-3.5 py-2 min-h-[40px] text-xs inline-flex items-center gap-1.5"
+                        className="neo-btn-white px-3.5 py-2 min-h-[44px] text-xs inline-flex items-center gap-1.5"
                       >
                         <span>Buka Web</span>
                         <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+
+                    {!project.downloadUrl && !project.githubUrl && !project.liveUrl && project.instagramUrl && (
+                      <a
+                        href={project.instagramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="neo-btn-white px-3.5 py-2 min-h-[44px] text-xs inline-flex items-center gap-1.5"
+                      >
+                        <span>Instagram</span>
+                        <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                       </a>
                     )}
                   </div>

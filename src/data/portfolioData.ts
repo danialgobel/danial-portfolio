@@ -144,26 +144,26 @@ export const PROJECTS_DATA: ProjectItem[] = [
     title: 'Khazna',
     category: 'Web App',
     featured: false,
-    tagline: 'Mobile-First Photo Expense Tracker & Local-First PWA',
-    description: 'Jurnal pengeluaran pribadi berbasis foto struk dengan pendekatan local-first PWA. Mendukung pencatatan cepat dengan tombol kamera bulat, ringkasan anggaran bulanan, dan tampilan editorial berbahasa Indonesia.',
+    tagline: 'Local-First Photo Expense PWA with MP4 Wrapped Export (v1.5.0)',
+    description: 'Jurnal pengeluaran pribadi berbasis foto struk dengan penyimpanan IndexedDB (Dexie), arsitektur local-first PWA yang bisa dipakai offline, dan ekspor video Wrapped 1080×1920 MP4 langsung dari browser.',
     detailedCaseStudy: {
-      overview: 'Khazna (خزنة) adalah aplikasi pencatatan pengeluaran harian berbasis foto struk yang dirancang agar tetap cepat dan bisa dipakai offline langsung dari ponsel.',
-      challenge: 'Banyak aplikasi keuangan terlalu rumit untuk penggunaan harian sehingga pengguna malas mencatat transaksi kecil.',
-      solution: 'Merancang alur catat transaksi satu ketukan dengan tombol kamera bulat terpusat, tipografi Unbounded + Space Grotesk, dan arsitektur local-first PWA di Vercel.',
+      overview: 'Khazna (خزنة) adalah aplikasi pencatatan pengeluaran harian berbasis foto struk yang dirancang agar tetap cepat, privat, dan bekerja penuh tanpa internet.',
+      challenge: 'Banyak aplikasi keuangan butuh akun cloud dan koneksi stabil sehingga lambat dipakai untuk mencatat transaksi kecil harian.',
+      solution: 'Membangun local-first PWA dengan React 19, IndexedDB via Dexie, mp4-muxer untuk ekspor video Wrapped 1080×1920, serta unit dan E2E test (Vitest + Playwright).',
       keyFeatures: [
-        'Jurnal Pengeluaran Berbasis Foto Struk',
-        'Local-First PWA (Cepat & Bisa Offline)',
-        'Ringkasan Pengeluaran & Sisa Anggaran Bulanan',
-        'Navigasi Bawah Mobile-First dengan FAB Kamera'
+        'Jurnal Pengeluaran Berbasis Foto Struk (Offline IndexedDB / Dexie)',
+        'Ekspor Video Wrapped 1080×1920 MP4 via mp4-muxer',
+        'Local-First PWA dengan Navigasi FAB Kamera Bulat',
+        'Pengujian Otomatis Unit & E2E (Vitest & Playwright)'
       ],
       architecture: [
-        'Frontend: React, TypeScript, Tailwind CSS',
-        'Fonts: Unbounded & Space Grotesk',
-        'Deployment: Vercel'
+        'Frontend: React 19, TypeScript, Tailwind CSS, Motion',
+        'Storage & Media: Dexie (IndexedDB), mp4-muxer, fflate',
+        'Testing & Deploy: Vitest, Playwright, Vercel'
       ]
     },
     technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-    statusText: 'Live Website',
+    statusText: 'v1.5.0 · Live PWA',
     liveUrl: 'https://khazna-eight-red.vercel.app',
     githubUrl: 'https://github.com/danialgobel/Khazna-',
     imagePlaceholderText: 'Khazna Photo Expense Tracker PWA',
@@ -230,30 +230,31 @@ export const PROJECTS_DATA: ProjectItem[] = [
   },
   {
     id: 'tiktok-scraping',
-    title: 'TikTok Scraping Kacery',
+    title: 'TikTok Validator Kacery',
     category: 'Automation & AI',
     featured: false,
-    tagline: 'Batch TikTok Link Extraction & Campaign Helper Tool',
-    description: 'Web tool otomasi untuk memproses 1 hingga 20 link video TikTok sekaligus (mendukung link pendek vt.tiktok.com dan URL penuh), dilengkapi panduan interaktif langkah demi langkah.',
+    tagline: 'Batch TikTok Affiliate Validator (Electron Desktop & Web)',
+    description: 'Aplikasi desktop (Electron) dan web untuk memeriksa massal link video TikTok affiliate: memvalidasi followers, views, likes, tagar, dan mention secara otomatis dengan status PASS, REVIEW, atau FAIL.',
     detailedCaseStudy: {
-      overview: 'Membantu tim konten dan kampanye mengambil data video TikTok secara cepat tanpa harus menyalin satu per satu secara manual.',
-      challenge: 'Proses pengecekan banyak tautan video TikTok berulang kali sangat menyita waktu dan rawan kesalahan input.',
-      solution: 'Membuat antarmuka batch input dengan tombol tempel clipboard instan, validasi format tautan, dan onboarding interaktif 5 langkah.',
+      overview: 'Membantu tim kampanye affiliate memverifikasi belasan hingga puluhan tautan video TikTok tanpa pengecekan manual satu per satu.',
+      challenge: 'Pengecekan syarat campaign di banyak link pendek vt.tiktok.com memakan waktu lama dan rawan terlewat.',
+      solution: 'Membangun aplikasi Express + Electron (dengan auto-updater) dan versi web Vercel lengkap dengan aturan campaign kustom, badge status, dan panduan interaktif.',
       keyFeatures: [
-        'Batch Processing 10 hingga 20 Link TikTok Sekaligus',
-        'Dukungan Link Pendek vt.tiktok.com & URL Panjang',
-        'Onboarding Interaktif & Panduan Penggunaan Praktis'
+        'Validasi Massal vt.tiktok.com & URL Penuh',
+        'Pengecekan Otomatis Followers, Views, Likes, Tagar & Mention',
+        'Status Instan PASS / REVIEW / FAIL per Video',
+        'Build Desktop Windows (Electron + Auto-Updater) & Web'
       ],
       architecture: [
-        'Runtime & Logic: JavaScript, Node.js',
-        'Deployment: Vercel'
+        'Desktop & Server: Electron, Express, Node.js',
+        'Deployment: Vercel & electron-builder'
       ]
     },
     technologies: ['JavaScript', 'Node.js', 'GitHub'],
-    statusText: 'Live Tool',
+    statusText: 'v1.1.2 · Electron + Web',
     liveUrl: 'https://pekerjaankacery.vercel.app',
     githubUrl: 'https://github.com/danialgobel/tiktok-Scraping-kacery',
-    imagePlaceholderText: 'TikTok Scraping Kacery Web Tool',
+    imagePlaceholderText: 'TikTok Validator Kacery',
     imageSrc: '/images/tiktok-scraping-preview.webp'
   },
   {
@@ -290,26 +291,27 @@ export const PROJECTS_DATA: ProjectItem[] = [
     title: 'Lensa Shafa',
     category: 'Agency Website',
     featured: false,
-    tagline: 'Modern Digital Landing Platform for Umrah & Travel Agency',
-    description: 'Website resmi agensi travel umroh yang menyajikan informasi paket ibadah, jadwal keberangkatan, rincian akomodasi, dan jalur konsultasi WhatsApp langsung.',
+    tagline: 'Cinematic Umrah Video & Photography Vendor Portfolio',
+    description: 'Website monokrom sinematik untuk vendor dokumentasi video 4K dan foto umroh. Menampilkan rincian paket layanan, showreel, galeri dokumentasi, serta booking cepat melalui WhatsApp.',
     detailedCaseStudy: {
-      overview: 'Kehadiran digital resmi untuk agensi travel umroh yang berfokus pada kemudahan akses calon jamaah dari berbagai generasi.',
-      challenge: 'Calon jamaah membutuhkan tata letak informasi yang jelas di layar ponsel dan tombol konsultasi langsung tanpa hambatan.',
-      solution: 'Desain web bersih dengan hierarki visual terarah, gambar teroptimasi, dan alur konversi WhatsApp satu kali klik.',
+      overview: 'Portofolio dan landing page resmi Lensa Shafa yang mengusung estetika fotografi monokrom mewah (hitam pekat, Cinzel & Playfair Display).',
+      challenge: 'Menghadirkan nuansa eksklusif sinematik sekaligus menjaga informasi paket dan tombol konsultasi WhatsApp mudah diakses di ponsel.',
+      solution: 'Membangun halaman editorial gelap dengan smooth scrolling, hierarki tipografi kontras tinggi, dan jalur booking WhatsApp satu klik.',
       keyFeatures: [
-        'Katalog Paket Umroh Lengkap & Transparan',
-        'Responsive Mobile-First Interface',
-        'Direct One-Click WhatsApp Consultation Booking'
+        'Katalog Paket Video Sinematik 4K & Foto Umroh',
+        'Desain Luxury Monochrome (Cinzel & Playfair Display)',
+        'Direct One-Click WhatsApp Booking'
       ],
       architecture: [
-        'Frontend: React, Tailwind CSS, Vite',
+        'Frontend: HTML, CSS, JavaScript',
         'Deployment: Vercel'
       ]
     },
-    technologies: ['React', 'JavaScript', 'Tailwind CSS', 'Vite', 'Figma'],
+    technologies: ['JavaScript', 'Tailwind CSS', 'GitHub'],
     statusText: 'Live Website',
     liveUrl: 'https://lensa-shafa.vercel.app/',
-    imagePlaceholderText: 'Lensa Shafa Umrah Travel Agency',
+    githubUrl: 'https://github.com/danialgobel/Lensa-Shafa',
+    imagePlaceholderText: 'Lensa Shafa Cinematic Umrah Vendor',
     imageSrc: '/images/lensa-shafa-preview.webp'
   },
   {

@@ -170,7 +170,14 @@
   transition: transform 160ms var(--ease-out), background-color 160ms ease;
 }
 
+.preview-zoom img {
+  transition: transform 320ms var(--ease-out);
+}
+
 @media (hover: hover) and (pointer: fine) {
+  .preview-zoom:hover img {
+    transform: scale(1.035);
+  }
   .neo-btn-yellow:hover {
     background-color: var(--yellow-hover);
     transform: translate(2px, 2px);
@@ -306,6 +313,14 @@
 
   .marquee-track {
     animation: none;
+  }
+
+  .preview-zoom img {
+    transition: none;
+  }
+
+  .preview-zoom:hover img {
+    transform: none;
   }
 
   .neo-btn-yellow,
