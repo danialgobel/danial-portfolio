@@ -55,7 +55,7 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="bg-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-t-[2.5px] border-[#141414]">
+    <section id="contact" className="bg-transparent py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto flex flex-col gap-8">
 
         <motion.div
@@ -176,7 +176,7 @@ export const ContactSection: React.FC = () => {
               whileInView="onscreen"
               viewport={{ once: true, amount: 0.15 }}
               variants={staggeredCardVariants}
-              className="neo-card !bg-[#E8F9EE] p-5 sm:p-6 flex flex-col gap-4"
+              className="neo-card !bg-white p-5 sm:p-6 flex flex-col gap-4"
             >
               <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#141414]">
                 <TechIcon name="gmail" size={18} className="w-4.5 h-4.5 shrink-0" />

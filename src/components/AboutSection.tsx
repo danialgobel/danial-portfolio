@@ -6,7 +6,7 @@ import { sectionHeaderVariants, staggeredCardVariants } from '../utils/animation
 
 export const AboutSection: React.FC = () => {
   return (
-    <section id="about" className="bg-[#F7F3EB] py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+    <section id="about" className="bg-transparent py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto flex flex-col gap-8">
 
         <motion.div

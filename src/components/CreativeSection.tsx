@@ -6,7 +6,7 @@ import { sectionHeaderVariants, featuredCardVariants } from '../utils/animationV
 
 export const CreativeSection: React.FC = () => {
   return (
-    <section id="creative" className="bg-[#FFF0E9] py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-[2.5px] border-[#141414]">
+    <section id="creative" className="bg-transparent py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto flex flex-col gap-8">
 
         <motion.div

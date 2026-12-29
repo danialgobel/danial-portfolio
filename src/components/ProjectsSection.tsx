@@ -8,6 +8,8 @@ import {
   Download,
   Pause,
   Play,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
 import { PROJECTS_DATA } from '../data/portfolioData';
 import { ProjectItem } from '../types';
@@ -20,6 +22,8 @@ import {
 } from '../utils/animationVariants';
 
 type CategoryFilter = 'all' | 'tanabrew' | 'apps' | 'creative' | 'lab';
+
+const MOBILE_INITIAL_COUNT = 4;
 
 const matchCategory = (p: ProjectItem, cat: CategoryFilter) => {
   if (cat === 'all') return true;
@@ -55,6 +59,7 @@ const getProjectAccent = (p: ProjectItem): string => {
 export const ProjectsSection: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>('all');
+  const [showAllMobile, setShowAllMobile] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const [isDocHidden, setIsDocHidden] = useState(false);
@@ -100,12 +105,88 @@ export const ProjectsSection: React.FC = () => {
     { id: 'lab', label: 'Otomasi & Rust', count: PROJECTS_DATA.filter((p) => matchCategory(p, 'lab')).length },
   ];
 
+  const half = Math.ceil(PROJECTS_DATA.length / 2);
+  const marqueeRowOne = PROJECTS_DATA.slice(0, half);
+  const marqueeRowTwo = PROJECTS_DATA.slice(half);
+
   const filteredProjects = PROJECTS_DATA.filter((p) => matchCategory(p, selectedCategory));
   const shouldPauseMarquee = isPaused || isFocused || isDocHidden || Boolean(selectedProject);
+  const hiddenMobileCount =
+    selectedCategory === 'all' ? Math.max(0, filteredProjects.length - MOBILE_INITIAL_COUNT) : 0;
+
+  const renderMarqueeRow = (items: ProjectItem[], reverse: boolean, rowKey: string) => {
+    const loopItems = reducedMotion ? items : [...items, ...items];
+    const trackClass = reducedMotion
+      ? 'flex gap-3.5 sm:gap-5 w-max'
+      : reverse
+        ? `projects-marquee-track-reverse gap-3.5 sm:gap-5 pr-3.5 sm:pr-5 ${shouldPauseMarquee ? 'marquee-paused' : ''}`
+        : `projects-marquee-track gap-3.5 sm:gap-5 pr-3.5 sm:pr-5 ${shouldPauseMarquee ? 'marquee-paused' : ''}`;
+
+    return (
+      <div className={trackClass}>
+        {loopItems.map((project, idx) => {
+          const isClone = !reducedMotion && idx >= items.length;
+          const accent = getProjectAccent(project);
+          return (
+            <article
+              key={`${rowKey}-${project.id}-${idx}`}
+              aria-hidden={isClone ? true : undefined}
+              className="w-[228px] sm:w-[300px] lg:w-[340px] shrink-0 neo-card neo-lift overflow-hidden flex flex-col"
+            >
+              <div
+                className="border-b-2 border-[#141414] px-3 sm:px-4 py-1.5 flex items-center justify-between gap-2"
+                style={{ backgroundColor: accent }}
+              >
+                <span className="font-mono text-[10px] sm:text-[11px] font-bold text-[#141414] truncate">
+                  {project.category}
+                </span>
+                <span className="font-mono text-[10px] font-bold text-[#141414]/85 shrink-0">
+                  {project.liveUrl ? 'Live' : project.downloadUrl ? 'Download' : 'Internal'}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                tabIndex={isClone ? -1 : undefined}
+                onClick={() => setSelectedProject(project)}
+                aria-label={`Lihat detail ${project.title}`}
+                className="preview-zoom block w-full text-left flex-1 flex flex-col"
+              >
+                {project.imageSrc && (
+                  <div className="w-full aspect-[16/9] overflow-hidden border-b-2 border-[#141414] bg-[#141414]">
+                    <img
+                      src={project.imageSrc}
+                      alt={isClone ? '' : project.title}
+                      loading={idx < 3 ? 'eager' : 'lazy'}
+                      width={1280}
+                      height={720}
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                )}
+
+                <div className="px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2 bg-white">
+                  <div className="min-w-0">
+                    <h3 className="text-sm sm:text-base font-display text-[#141414] truncate">
+                      {project.title}
+                    </h3>
+                    <p className="text-[11px] sm:text-xs text-[#454545] font-medium truncate">
+                      {project.statusText}
+                    </p>
+                  </div>
+                  <ChevronRight className="w-4 h-4 shrink-0 text-[#141414]" aria-hidden="true" />
+                </div>
+              </button>
+            </article>
+          );
+        })}
+      </div>
+    );
+  };
 
   return (
-    <section id="projects" className="bg-white py-16 sm:py-20 overflow-x-clip">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
+    <section id="projects" className="bg-transparent py-14 sm:py-20 overflow-x-clip">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-5">
         {/* Header & Marquee Control */}
         <motion.div
           initial="offscreen"
@@ -118,7 +199,7 @@ export const ProjectsSection: React.FC = () => {
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display text-[#141414]">
               Projek Pilihan
             </h2>
-            <p className="max-w-xl text-sm sm:text-base text-[#454545] font-medium leading-relaxed">
+            <p className="max-w-xl text-sm sm:text-base text-[#2B2B2B] font-medium leading-relaxed">
               Ekosistem aplikasi bisnis, Android native, tools otomasi, custom Rust client, sampai web kreatif.
             </p>
           </div>
@@ -135,7 +216,7 @@ export const ProjectsSection: React.FC = () => {
                   ? 'Lanjutkan geser otomatis'
                   : 'Jeda geser otomatis'
             }
-            className="self-start sm:self-end min-h-[44px] px-4 rounded-xl bg-[#F7F3EB] border-2 border-[#141414] shadow-[2px_2px_0_0_#141414] font-mono text-xs font-bold text-[#141414] inline-flex items-center gap-2 shrink-0 transition-transform duration-100 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-65"
+            className="self-start sm:self-end min-h-[44px] px-4 rounded-xl bg-white border-2 border-[#141414] shadow-[2px_2px_0_0_#141414] font-mono text-xs font-bold text-[#141414] inline-flex items-center gap-2 shrink-0 transition-transform duration-100 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-65"
           >
             {isPaused || reducedMotion ? (
               <>
@@ -152,103 +233,27 @@ export const ProjectsSection: React.FC = () => {
         </motion.div>
       </div>
 
-      {/* FULL-BLEED INFINITE SMOOTH 12-PROJECT CONVEYOR */}
+      {/* FULL-BLEED 2-ROW OPPOSING INFINITE SMOOTH MARQUEE */}
       <div
         role="region"
         aria-roledescription="carousel"
-        aria-label="Galeri berjalan 12 projek"
+        aria-label="Galeri berjalan 2 baris 12 projek"
         onFocus={() => setIsFocused(true)}
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
             setIsFocused(false);
           }
         }}
-        className={`projects-marquee-wrap relative w-full mt-7 mb-10 py-3 ${
-          reducedMotion ? 'overflow-x-auto px-4 sm:px-6' : 'overflow-hidden'
+        className={`projects-marquee-wrap relative w-full mt-6 mb-8 sm:mb-10 py-2 flex flex-col gap-3.5 sm:gap-5 ${
+          reducedMotion ? 'overflow-x-auto px-4 sm:px-6' : 'overflow-hidden projects-marquee-mask'
         }`}
       >
-        {/* Subtle edge fade matching white section bg */}
-        {!reducedMotion && (
-          <>
-            <div
-              aria-hidden="true"
-              className="pointer-events-none hidden sm:block absolute inset-y-0 left-0 w-10 z-10"
-              style={{ background: 'linear-gradient(to right, #FFFFFF, rgba(255,255,255,0))' }}
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none hidden sm:block absolute inset-y-0 right-0 w-10 z-10"
-              style={{ background: 'linear-gradient(to left, #FFFFFF, rgba(255,255,255,0))' }}
-            />
-          </>
-        )}
-
-        <div
-          className={`${reducedMotion ? 'flex gap-5 w-max' : 'projects-marquee-track gap-5 pr-5'} ${
-            shouldPauseMarquee ? 'marquee-paused' : ''
-          }`}
-        >
-          {(reducedMotion ? PROJECTS_DATA : [...PROJECTS_DATA, ...PROJECTS_DATA]).map((project, idx) => {
-            const isClone = !reducedMotion && idx >= PROJECTS_DATA.length;
-            const accent = getProjectAccent(project);
-            return (
-              <article
-                key={`${project.id}-${idx}`}
-                aria-hidden={isClone ? true : undefined}
-                className="w-[290px] sm:w-[340px] lg:w-[380px] shrink-0 neo-card neo-lift overflow-hidden flex flex-col"
-              >
-                <div
-                  className="border-b-2 border-[#141414] px-4 py-2 flex items-center justify-between gap-2"
-                  style={{ backgroundColor: accent }}
-                >
-                  <span className="font-mono text-[11px] font-bold text-[#141414] truncate">
-                    {project.category}
-                  </span>
-                  <span className="font-mono text-[10.5px] font-bold text-[#141414]/85 shrink-0">
-                    {project.liveUrl ? 'Live' : project.downloadUrl ? 'Download' : 'Internal'}
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  tabIndex={isClone ? -1 : undefined}
-                  onClick={() => setSelectedProject(project)}
-                  aria-label={`Lihat detail ${project.title}`}
-                  className="preview-zoom block w-full text-left flex-1 flex flex-col"
-                >
-                  {project.imageSrc && (
-                    <div className="w-full aspect-[16/9] overflow-hidden border-b-2 border-[#141414] bg-[#141414]">
-                      <img
-                        src={project.imageSrc}
-                        alt={isClone ? '' : project.title}
-                        loading={idx < 4 ? 'eager' : 'lazy'}
-                        width={1280}
-                        height={720}
-                        className="w-full h-full object-cover object-center"
-                      />
-                    </div>
-                  )}
-
-                  <div className="px-4 py-3.5 flex items-center justify-between gap-2 bg-white">
-                    <div className="min-w-0">
-                      <h3 className="text-base font-display text-[#141414] truncate">
-                        {project.title}
-                      </h3>
-                      <p className="text-xs text-[#454545] font-medium truncate">
-                        {project.statusText}
-                      </p>
-                    </div>
-                    <ChevronRight className="w-4 h-4 shrink-0 text-[#141414]" aria-hidden="true" />
-                  </div>
-                </button>
-              </article>
-            );
-          })}
-        </div>
+        {renderMarqueeRow(marqueeRowOne, false, 'row1')}
+        {renderMarqueeRow(marqueeRowTwo, true, 'row2')}
       </div>
 
-      {/* Category Filter Pills & Uniform 2-Column Grid */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-7">
+      {/* Category Filter Pills & Compact Mobile / Uniform Desktop 2-Column Grid */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-5 sm:gap-7">
         <div className="flex flex-wrap items-center gap-2">
           {categories.map((cat) => {
             const isActive = selectedCategory === cat.id;
@@ -261,7 +266,7 @@ export const ProjectsSection: React.FC = () => {
                 className={`px-3.5 py-2 min-h-[44px] rounded-full text-xs font-mono font-bold border-2 border-[#141414] flex items-center gap-1.5 transition-transform duration-100 active:translate-y-[2px] ${
                   isActive
                     ? 'bg-[#9EC5FE] text-[#141414] shadow-[2px_2px_0_0_#141414]'
-                    : 'bg-[#F7F3EB] text-[#141414] hover:bg-[#ECF4FF]'
+                    : 'bg-white text-[#141414] hover:bg-[#ECF4FF]'
                 }`}
               >
                 <span>{cat.label}</span>
@@ -271,33 +276,37 @@ export const ProjectsSection: React.FC = () => {
           })}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           {filteredProjects.map((project, idx) => {
             const accent = getProjectAccent(project);
+            const isHiddenOnMobile =
+              selectedCategory === 'all' && !showAllMobile && idx >= MOBILE_INITIAL_COUNT;
             return (
               <motion.article
                 key={project.id}
                 custom={idx}
                 initial="offscreen"
                 whileInView="onscreen"
-                viewport={{ once: true, amount: 0.12 }}
+                viewport={{ once: true, amount: 0.1 }}
                 variants={staggeredCardVariants}
-                className="neo-card neo-lift overflow-hidden flex flex-col justify-between"
+                className={`neo-card neo-lift overflow-hidden flex-col justify-between ${
+                  isHiddenOnMobile ? 'hidden md:flex' : 'flex'
+                }`}
               >
                 <div>
                   <div
-                    className="border-b-[2.5px] border-[#141414] px-5 py-2.5 flex items-center justify-between gap-2"
+                    className="border-b-[2px] sm:border-b-[2.5px] border-[#141414] px-4 sm:px-5 py-2 flex items-center justify-between gap-2"
                     style={{ backgroundColor: accent }}
                   >
-                    <span className="font-mono text-xs font-bold text-[#141414]">
+                    <span className="font-mono text-[11px] sm:text-xs font-bold text-[#141414]">
                       {project.category}
                     </span>
-                    <span className="font-mono text-[11px] font-bold text-[#141414]/85 truncate">
+                    <span className="font-mono text-[10.5px] sm:text-[11px] font-bold text-[#141414]/85 truncate">
                       {project.liveUrl ? 'Live Website' : project.statusText}
                     </span>
                   </div>
 
-                  <div className="p-5 sm:p-6 flex flex-col gap-4">
+                  <div className="p-3.5 sm:p-6 flex flex-col gap-3 sm:gap-4">
                     {project.imageSrc && (
                       project.liveUrl ? (
                         <a
@@ -333,20 +342,22 @@ export const ProjectsSection: React.FC = () => {
                       )
                     )}
 
-                    <div className="flex flex-col gap-1.5">
-                      <h3 className="text-xl sm:text-2xl font-display text-[#141414]">
+                    <div className="flex flex-col gap-1">
+                      <h3 className="text-lg sm:text-2xl font-display text-[#141414]">
                         {project.title}
                       </h3>
-                      <p className="text-sm text-[#2B2B2B] leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#2B2B2B] leading-relaxed line-clamp-2 md:line-clamp-none">
                         {project.description}
                       </p>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-1.5">
-                      {project.technologies.slice(0, 5).map((tech) => (
+                      {project.technologies.slice(0, 5).map((tech, tIdx) => (
                         <span
                           key={tech}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F7F3EB] border border-[#141414] font-mono text-[11px] font-bold text-[#141414]"
+                          className={`items-center gap-1 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-[#F7F3EB] border border-[#141414] font-mono text-[10.5px] sm:text-[11px] font-bold text-[#141414] ${
+                            tIdx >= 3 ? 'hidden sm:inline-flex' : 'inline-flex'
+                          }`}
                         >
                           <TechIcon name={tech} size={12} className="w-3 h-3 shrink-0" />
                           <span>{tech}</span>
@@ -356,7 +367,7 @@ export const ProjectsSection: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="px-5 sm:px-6 pb-5 flex flex-wrap items-center justify-between gap-2">
+                <div className="px-3.5 sm:px-6 pb-3.5 sm:pb-5 flex flex-wrap items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
@@ -371,7 +382,7 @@ export const ProjectsSection: React.FC = () => {
                       <a
                         href={project.downloadUrl}
                         download
-                        className="neo-btn-yellow px-3.5 py-2 min-h-[44px] text-xs inline-flex items-center gap-1.5"
+                        className="neo-btn-yellow px-3 sm:px-3.5 py-2 min-h-[44px] text-xs inline-flex items-center gap-1.5"
                       >
                         <Download className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>{project.downloadLabel || 'Download'}</span>
@@ -383,7 +394,7 @@ export const ProjectsSection: React.FC = () => {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="neo-btn-white px-3.5 py-2 min-h-[44px] text-xs inline-flex items-center gap-1.5"
+                        className="neo-btn-white px-3 sm:px-3.5 py-2 min-h-[44px] text-xs inline-flex items-center gap-1.5"
                       >
                         <TechIcon name="github" size={13} className="w-3.5 h-3.5" />
                         <span>Repo</span>
@@ -395,7 +406,7 @@ export const ProjectsSection: React.FC = () => {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="neo-btn-white px-3.5 py-2 min-h-[44px] text-xs inline-flex items-center gap-1.5"
+                        className="neo-btn-white px-3 sm:px-3.5 py-2 min-h-[44px] text-xs inline-flex items-center gap-1.5"
                       >
                         <span>Buka Web</span>
                         <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -407,7 +418,7 @@ export const ProjectsSection: React.FC = () => {
                         href={project.instagramUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="neo-btn-white px-3.5 py-2 min-h-[44px] text-xs inline-flex items-center gap-1.5"
+                        className="neo-btn-white px-3 sm:px-3.5 py-2 min-h-[44px] text-xs inline-flex items-center gap-1.5"
                       >
                         <span>Instagram</span>
                         <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -419,6 +430,29 @@ export const ProjectsSection: React.FC = () => {
             );
           })}
         </div>
+
+        {/* Mobile-only expand/collapse button to cut initial scroll length */}
+        {hiddenMobileCount > 0 && (
+          <div className="md:hidden pt-1 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAllMobile((prev) => !prev)}
+              className="neo-btn-white w-full min-h-[48px] px-4 py-3 text-xs font-mono inline-flex items-center justify-center gap-2"
+            >
+              {showAllMobile ? (
+                <>
+                  <span>Ringkas tampilan</span>
+                  <ChevronUp className="w-4 h-4" aria-hidden="true" />
+                </>
+              ) : (
+                <>
+                  <span>Lihat semua projek (+{hiddenMobileCount})</span>
+                  <ChevronDown className="w-4 h-4" aria-hidden="true" />
+                </>
+              )}
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Case Study Modal */}

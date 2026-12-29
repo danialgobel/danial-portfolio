@@ -88,7 +88,7 @@ export const HeroSection: React.FC = () => {
     <>
       <section
         id="hero"
-        className="relative bg-[#F7F3EB] pt-28 sm:pt-36 pb-14 sm:pb-20 px-4 sm:px-6 lg:px-8 overflow-x-clip"
+        className="relative bg-transparent pt-28 sm:pt-36 pb-14 sm:pb-20 px-4 sm:px-6 lg:px-8 overflow-x-clip"
       >
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10 lg:gap-14">
 

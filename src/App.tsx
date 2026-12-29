@@ -13,6 +13,15 @@ import { ToastProvider } from './components/Toast';
 
 const SECTION_IDS = ['hero', 'projects', 'skills', 'creative', 'about', 'contact'];
 
+const SECTION_THEMES: Record<string, { bg: string; bar: string }> = {
+  hero: { bg: '#F7F3EB', bar: '#FFD646' },
+  projects: { bg: '#FFF5D1', bar: '#7EE0A3' },
+  skills: { bg: '#E0EEFF', bar: '#9EC5FE' },
+  creative: { bg: '#FFE8DE', bar: '#FFA883' },
+  about: { bg: '#EDE2FF', bar: '#D4B5FF' },
+  contact: { bg: '#DCF6E6', bar: '#FFD646' },
+};
+
 export const App: React.FC = () => {
   const [activeSection, setActiveSection] = useState<string>('hero');
 
@@ -38,8 +47,8 @@ export const App: React.FC = () => {
         }
       },
       {
-        rootMargin: '-25% 0px -55% 0px',
-        threshold: [0.05, 0.25, 0.5],
+        rootMargin: '-20% 0px -40% 0px',
+        threshold: [0.05, 0.2, 0.45],
       }
     );
 
@@ -54,13 +63,19 @@ export const App: React.FC = () => {
     restDelta: 0.001,
   });
 
+  const activeTheme = SECTION_THEMES[activeSection] || SECTION_THEMES.hero;
+
   return (
     <MotionConfig reducedMotion="user">
       <ToastProvider>
-        <div id="app-root" className="relative min-h-screen flex flex-col font-sans overflow-x-clip bg-[#F7F3EB] text-[#141414]">
+        <div
+          id="app-root"
+          style={{ backgroundColor: activeTheme.bg }}
+          className="scroll-canvas relative min-h-screen flex flex-col font-sans overflow-x-clip text-[#141414]"
+        >
           <motion.div
-            style={{ scaleX }}
-            className="fixed top-0 left-0 right-0 h-[4px] bg-[#FFD646] border-b border-[#141414] origin-left z-[100] pointer-events-none"
+            style={{ scaleX, backgroundColor: activeTheme.bar }}
+            className="fixed top-0 left-0 right-0 h-[4px] border-b border-[#141414] origin-left z-[100] pointer-events-none transition-colors duration-500"
           />
 
           <Navbar activeSection={activeSection} />
