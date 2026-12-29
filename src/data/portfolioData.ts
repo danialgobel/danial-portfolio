@@ -142,19 +142,21 @@ export const PROJECTS_DATA: ProjectItem[] = [
     title: 'Khazna',
     category: 'Web App',
     featured: false,
-    tagline: 'Personal Finance & Budgeting Web App',
-    description: 'Aplikasi web pencatatan keuangan pribadi untuk memantau pemasukan, mengontrol pengeluaran harian, dan melihat ringkasan tabungan secara praktis lintas perangkat.',
+    tagline: 'Mobile-First Photo Expense Tracker & Local-First PWA',
+    description: 'Jurnal pengeluaran pribadi berbasis foto struk dengan pendekatan local-first PWA. Mendukung pencatatan cepat dengan tombol kamera bulat, ringkasan anggaran bulanan, dan tampilan editorial berbahasa Indonesia.',
     detailedCaseStudy: {
-      overview: 'Khazna membantu pengelolaan anggaran pribadi dengan tampilan yang bersih, ringan, dan langsung dapat diakses dari browser desktop maupun ponsel.',
-      challenge: 'Banyak aplikasi keuangan terlalu rumit untuk penggunaan harian sehingga pengguna berhenti mencatat di minggu pertama.',
-      solution: 'Merancang alur pencatatan cepat berbasis TypeScript + React dengan hosting edge di Vercel.',
+      overview: 'Khazna (خزنة) adalah aplikasi pencatatan pengeluaran harian berbasis foto struk yang dirancang agar tetap cepat dan bisa dipakai offline langsung dari ponsel.',
+      challenge: 'Banyak aplikasi keuangan terlalu rumit untuk penggunaan harian sehingga pengguna malas mencatat transaksi kecil.',
+      solution: 'Merancang alur catat transaksi satu ketukan dengan tombol kamera bulat terpusat, tipografi Unbounded + Space Grotesk, dan arsitektur local-first PWA di Vercel.',
       keyFeatures: [
-        'Pencatatan Pemasukan & Pengeluaran Cepat',
-        'Ringkasan Saldo & Perencanaan Anggaran',
-        'Antarmuka Responsif Desktop & Mobile'
+        'Jurnal Pengeluaran Berbasis Foto Struk',
+        'Local-First PWA (Cepat & Bisa Offline)',
+        'Ringkasan Pengeluaran & Sisa Anggaran Bulanan',
+        'Navigasi Bawah Mobile-First dengan FAB Kamera'
       ],
       architecture: [
         'Frontend: React, TypeScript, Tailwind CSS',
+        'Fonts: Unbounded & Space Grotesk',
         'Deployment: Vercel'
       ]
     },
@@ -162,7 +164,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     statusText: 'Live Website',
     liveUrl: 'https://khazna-eight-red.vercel.app',
     githubUrl: 'https://github.com/danialgobel/Khazna-',
-    imagePlaceholderText: 'Khazna Personal Finance Web App',
+    imagePlaceholderText: 'Khazna Photo Expense Tracker PWA',
     imageSrc: '/images/khazna-preview.webp'
   },
   {
