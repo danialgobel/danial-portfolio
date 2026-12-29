@@ -6,27 +6,32 @@ import { TechIcon } from './TechIcons';
 import { motion, AnimatePresence } from 'motion/react';
 import { sectionHeaderVariants, featuredCardVariants, staggeredCardVariants, EASE_OUT } from '../utils/animationVariants';
 
-type CategoryFilter = 'all' | 'apps' | 'creative' | 'lab';
+type CategoryFilter = 'all' | 'tanabrew' | 'apps' | 'creative' | 'lab';
 
 const matchCategory = (p: ProjectItem, cat: CategoryFilter) => {
   if (cat === 'all') return true;
+  if (cat === 'tanabrew') return p.id.startsWith('tanabrew');
   if (cat === 'apps') return p.category === 'Mobile App' || p.category === 'Web App';
   if (cat === 'creative') return p.category === 'Creative Web' || p.category === 'Agency Website';
   if (cat === 'lab') return p.category === 'Automation & AI';
   return true;
 };
 
-const getCategoryColor = (category: ProjectItem['category']): string => {
-  switch (category) {
+const getProjectAccent = (p: ProjectItem): string => {
+  if (p.id === 'glucoplan') return '#FFD646';
+  if (p.id === 'bitchord') return '#D4B5FF';
+  if (p.id === 'tiktok-scraping') return '#FFA883';
+  if (p.id === 'anisatu-shine') return '#FFA883';
+  switch (p.category) {
     case 'Mobile App':
     case 'Web App':
-      return '#7EE0A3'; // Mint
+      return '#7EE0A3';
     case 'Creative Web':
-      return '#D4B5FF'; // Lilac
+      return '#D4B5FF';
     case 'Agency Website':
-      return '#9EC5FE'; // Sky
+      return '#9EC5FE';
     case 'Automation & AI':
-      return '#FFD646'; // Yellow
+      return '#FFD646';
     default:
       return '#FFD646';
   }
@@ -50,17 +55,20 @@ export const ProjectsSection: React.FC = () => {
     };
   }, [selectedProject]);
 
-  const categories = [
-    { id: 'all' as const, label: 'Semua', count: PROJECTS_DATA.length },
-    { id: 'apps' as const, label: 'Apps', count: PROJECTS_DATA.filter((p) => matchCategory(p, 'apps')).length },
-    { id: 'creative' as const, label: 'Web & Kreatif', count: PROJECTS_DATA.filter((p) => matchCategory(p, 'creative')).length },
-    { id: 'lab' as const, label: 'Otomasi', count: PROJECTS_DATA.filter((p) => matchCategory(p, 'lab')).length },
+  const categories: { id: CategoryFilter; label: string; count: number }[] = [
+    { id: 'all', label: 'Semua', count: PROJECTS_DATA.length },
+    { id: 'tanabrew', label: 'Tanabrew', count: PROJECTS_DATA.filter((p) => matchCategory(p, 'tanabrew')).length },
+    { id: 'apps', label: 'Apps', count: PROJECTS_DATA.filter((p) => matchCategory(p, 'apps')).length },
+    { id: 'creative', label: 'Web & Kreatif', count: PROJECTS_DATA.filter((p) => matchCategory(p, 'creative')).length },
+    { id: 'lab', label: 'Otomasi & Rust', count: PROJECTS_DATA.filter((p) => matchCategory(p, 'lab')).length },
   ];
 
   const tanabrew = PROJECTS_DATA.find((p) => p.id === 'tanabrew');
   const filteredProjects = PROJECTS_DATA.filter((p) => matchCategory(p, selectedCategory));
   const showFeatured = Boolean(
-    tanabrew && (selectedCategory === 'all' || selectedCategory === 'apps') && filteredProjects.some((p) => p.id === 'tanabrew')
+    tanabrew &&
+      (selectedCategory === 'all' || selectedCategory === 'tanabrew' || selectedCategory === 'apps') &&
+      filteredProjects.some((p) => p.id === 'tanabrew')
   );
   const gridProjects = filteredProjects.filter((p) => (showFeatured ? p.id !== 'tanabrew' : true));
 
@@ -68,24 +76,25 @@ export const ProjectsSection: React.FC = () => {
     <section id="projects" className="bg-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto flex flex-col gap-8">
 
-        {/* Header */}
+        {/* Header & Filters */}
         <motion.div
           initial="offscreen"
           whileInView="onscreen"
           viewport={{ once: true, amount: 0.2 }}
           variants={sectionHeaderVariants}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-4"
+          className="flex flex-col gap-5"
         >
-          <div className="flex flex-col gap-2">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display text-[#141414]">
-              Projek Pilihan
-            </h2>
-            <p className="max-w-lg text-sm sm:text-base text-[#454545] font-medium leading-relaxed">
-              Aplikasi bisnis multi-platform, website agensi, dan arsip kreatif yang pernah dibangun.
-            </p>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="flex flex-col gap-2">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display text-[#141414]">
+                Projek Pilihan
+              </h2>
+              <p className="max-w-xl text-sm sm:text-base text-[#454545] font-medium leading-relaxed">
+                Ekosistem aplikasi bisnis, Android native, tools otomasi, custom Rust client, sampai web kreatif.
+              </p>
+            </div>
           </div>
 
-          {/* Filter Pills */}
           <div className="flex flex-wrap items-center gap-2">
             {categories.map((cat) => {
               const isActive = selectedCategory === cat.id;
@@ -109,7 +118,7 @@ export const ProjectsSection: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* FEATURED: TANABREW (Mint theme, clean, no nested duplicate boxes) */}
+        {/* FEATURED: TANABREW STOCK & INVOICE v3.31.2 */}
         {showFeatured && tanabrew && (
           <motion.article
             initial="offscreen"
@@ -120,25 +129,24 @@ export const ProjectsSection: React.FC = () => {
           >
             <div className="bg-[#7EE0A3] border-b-[2.5px] border-[#141414] px-5 sm:px-7 py-3 flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono text-xs font-bold text-[#141414]">
-                Studi Kasus Utama · Mobile &amp; Web App
+                Studi Kasus Utama · Web, Android APK &amp; iOS IPA
               </span>
               <span className="font-mono text-xs font-bold text-[#141414]">
-                Tanabrew
+                {tanabrew.statusText}
               </span>
             </div>
 
             <div className="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-              {/* Screenshot */}
               <div className="lg:col-span-7">
                 <button
                   type="button"
                   onClick={() => setSelectedProject(tanabrew)}
                   className="block w-full rounded-2xl border-[2.5px] border-[#141414] shadow-[4px_4px_0_0_#141414] overflow-hidden bg-[#141414]"
-                  aria-label="Baca studi kasus Tanabrew"
+                  aria-label="Baca studi kasus Tanabrew Stock & Invoice"
                 >
                   <img
                     src="/images/tanabrew-preview.webp"
-                    alt="Tanabrew Dashboard System Preview"
+                    alt="Tanabrew Stock & Invoice Dashboard Preview"
                     loading="lazy"
                     width={1280}
                     height={720}
@@ -147,36 +155,32 @@ export const ProjectsSection: React.FC = () => {
                 </button>
               </div>
 
-              {/* Info */}
               <div className="lg:col-span-5 flex flex-col gap-4">
                 <div className="flex flex-col gap-1.5">
                   <h3 className="text-2xl sm:text-3xl font-display text-[#141414]">
-                    Tanabrew Platform
+                    {tanabrew.title}
                   </h3>
-                  <p className="text-sm font-bold text-[#454545]">
-                    {tanabrew.tagline}
-                  </p>
+                  <p className="text-sm font-bold text-[#454545]">{tanabrew.tagline}</p>
                   <p className="text-sm text-[#2B2B2B] leading-relaxed pt-1">
                     {tanabrew.description}
                   </p>
                 </div>
 
-                {/* Single clean feature list (no duplicate Module 01/02/03) */}
                 <ul className="grid grid-cols-2 gap-2 text-xs font-bold text-[#141414]">
                   <li className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#141414] shrink-0" aria-hidden="true" />
+                    <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>Real-time Ledger</span>
                   </li>
                   <li className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#141414] shrink-0" aria-hidden="true" />
+                    <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>Auto Invoice</span>
                   </li>
                   <li className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#141414] shrink-0" aria-hidden="true" />
-                    <span>Android &amp; iOS</span>
+                    <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>APK &amp; IPA Build</span>
                   </li>
                   <li className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#141414] shrink-0" aria-hidden="true" />
+                    <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>Cloud Firestore</span>
                   </li>
                 </ul>
@@ -208,10 +212,89 @@ export const ProjectsSection: React.FC = () => {
           </motion.article>
         )}
 
-        {/* COLOR-CODED PROJECT GRID */}
+        {/* ASYMMETRIC COLOR-CODED PROJECT GRID */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {gridProjects.map((project, idx) => {
-            const accent = getCategoryColor(project.category);
+            const accent = getProjectAccent(project);
+            const isWideHighlight = project.id === 'glucoplan' && selectedCategory === 'all';
+
+            if (isWideHighlight) {
+              return (
+                <motion.article
+                  key={project.id}
+                  custom={idx}
+                  initial="offscreen"
+                  whileInView="onscreen"
+                  viewport={{ once: true, amount: 0.12 }}
+                  variants={staggeredCardVariants}
+                  className="md:col-span-2 neo-card overflow-hidden"
+                >
+                  <div
+                    className="border-b-[2.5px] border-[#141414] px-5 sm:px-7 py-3 flex flex-wrap items-center justify-between gap-2"
+                    style={{ backgroundColor: accent }}
+                  >
+                    <span className="font-mono text-xs font-bold text-[#141414]">
+                      Native Android · Kotlin &amp; Jetpack Compose
+                    </span>
+                    <span className="font-mono text-xs font-bold text-[#141414]">
+                      Offline-First
+                    </span>
+                  </div>
+
+                  <div className="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                    <div className="lg:col-span-5 flex flex-col gap-3.5 order-2 lg:order-1">
+                      <h3 className="text-2xl sm:text-3xl font-display text-[#141414]">
+                        {project.title}
+                      </h3>
+                      <p className="text-sm font-bold text-[#454545]">{project.tagline}</p>
+                      <p className="text-sm text-[#2B2B2B] leading-relaxed">
+                        {project.description}
+                      </p>
+                      <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                        {project.technologies.map((tech) => (
+                          <span
+                            key={tech}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F7F3EB] border border-[#141414] font-mono text-[11px] font-bold text-[#141414]"
+                          >
+                            <TechIcon name={tech} size={12} className="w-3 h-3 shrink-0" />
+                            <span>{tech}</span>
+                          </span>
+                        ))}
+                      </div>
+                      <div className="pt-2">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProject(project)}
+                          className="neo-btn-yellow px-4 py-2.5 min-h-[44px] text-xs inline-flex items-center gap-1.5"
+                        >
+                          <span>Lihat Detail</span>
+                          <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-7 order-1 lg:order-2">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(project)}
+                        className="block w-full rounded-2xl border-[2.5px] border-[#141414] shadow-[4px_4px_0_0_#141414] overflow-hidden bg-[#FAF8F2]"
+                        aria-label={`Detail ${project.title}`}
+                      >
+                        <img
+                          src={project.imageSrc}
+                          alt={project.title}
+                          loading="lazy"
+                          width={1280}
+                          height={720}
+                          className="w-full h-auto object-cover"
+                        />
+                      </button>
+                    </div>
+                  </div>
+                </motion.article>
+              );
+            }
+
             return (
               <motion.article
                 key={project.id}
@@ -223,7 +306,6 @@ export const ProjectsSection: React.FC = () => {
                 className="neo-card neo-lift overflow-hidden flex flex-col justify-between"
               >
                 <div>
-                  {/* Color-coded header strip */}
                   <div
                     className="border-b-[2.5px] border-[#141414] px-5 py-2.5 flex items-center justify-between gap-2"
                     style={{ backgroundColor: accent }}
@@ -243,7 +325,7 @@ export const ProjectsSection: React.FC = () => {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="relative rounded-xl border-2 border-[#141414] overflow-hidden bg-[#141414] aspect-[16/9] block"
+                          className="rounded-xl border-2 border-[#141414] overflow-hidden bg-[#141414] aspect-[16/9] block"
                         >
                           <img
                             src={project.imageSrc}
@@ -295,27 +377,41 @@ export const ProjectsSection: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="px-5 sm:px-6 pb-5 flex items-center justify-between gap-2">
+                <div className="px-5 sm:px-6 pb-5 flex flex-wrap items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
                     className="text-xs font-mono font-bold text-[#141414] underline underline-offset-4 decoration-2 hover:decoration-[#FFD646] min-h-[44px] inline-flex items-center gap-1"
                   >
-                    <span>Lihat Detail</span>
+                    <span>Detail</span>
                     <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
 
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="neo-btn-white px-3.5 py-2 min-h-[40px] text-xs inline-flex items-center gap-1.5"
-                    >
-                      <span>Buka Web</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </a>
-                  )}
+                  <div className="flex items-center gap-2">
+                    {project.githubUrl && !project.liveUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="neo-btn-white px-3.5 py-2 min-h-[40px] text-xs inline-flex items-center gap-1.5"
+                      >
+                        <TechIcon name="github" size={13} className="w-3.5 h-3.5" />
+                        <span>Repo</span>
+                      </a>
+                    )}
+
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="neo-btn-white px-3.5 py-2 min-h-[40px] text-xs inline-flex items-center gap-1.5"
+                      >
+                        <span>Buka Web</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </motion.article>
             );
@@ -351,7 +447,7 @@ export const ProjectsSection: React.FC = () => {
             >
               <div
                 className="border-b-[2.5px] border-[#141414] p-5 sm:p-6 flex items-start justify-between gap-4"
-                style={{ backgroundColor: getCategoryColor(selectedProject.category) }}
+                style={{ backgroundColor: getProjectAccent(selectedProject) }}
               >
                 <div className="flex flex-col gap-1">
                   <span className="font-mono text-xs font-bold text-[#141414]">
@@ -418,6 +514,17 @@ export const ProjectsSection: React.FC = () => {
                   >
                     Tutup
                   </button>
+                  {selectedProject.githubUrl && (
+                    <a
+                      href={selectedProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="neo-btn-white inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] text-xs"
+                    >
+                      <TechIcon name="github" size={14} className="w-3.5 h-3.5" />
+                      <span>GitHub</span>
+                    </a>
+                  )}
                   {selectedProject.liveUrl && (
                     <a
                       href={selectedProject.liveUrl}
