@@ -16,6 +16,8 @@ export interface ProjectItem {
   statusText: string;
   isPrivateClient?: boolean;
   liveUrl?: string;
+  downloadUrl?: string;
+  downloadLabel?: string;
   instagramUrl?: string;
   githubUrl?: string;
   imagePlaceholderText: string;

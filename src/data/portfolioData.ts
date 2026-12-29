@@ -74,6 +74,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     technologies: ['Kotlin', 'Android'],
     statusText: 'Native Android App',
     isPrivateClient: true,
+    downloadUrl: '/downloads/GlucoPlan.apk',
+    downloadLabel: 'Download APK',
     imagePlaceholderText: 'GlucoPlan Android Meal & Insulin Reminder',
     imageSrc: '/images/glucoplan-preview.webp'
   },
@@ -192,6 +194,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     },
     technologies: ['Rust', 'Git', 'GitHub'],
     statusText: 'v2.0.5 · Open Source Fork',
+    downloadUrl: 'https://github.com/danialgobel/BitChord/releases/download/v2.0.5/BitChord-Setup-2.0.5.exe',
+    downloadLabel: 'Download .exe',
     githubUrl: 'https://github.com/danialgobel/BitChord',
     imagePlaceholderText: 'BitChord Custom Rust Audio Client',
     imageSrc: '/images/bitchord-preview.webp'

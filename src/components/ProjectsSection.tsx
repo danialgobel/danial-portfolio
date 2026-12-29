@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ExternalLink, CheckCircle2, ChevronRight, X, ArrowUpRight } from 'lucide-react';
+import { ExternalLink, CheckCircle2, ChevronRight, X, ArrowUpRight, Download } from 'lucide-react';
 import { PROJECTS_DATA } from '../data/portfolioData';
 import { ProjectItem } from '../types';
 import { TechIcon } from './TechIcons';
@@ -261,7 +261,7 @@ export const ProjectsSection: React.FC = () => {
                           </span>
                         ))}
                       </div>
-                      <div className="pt-2">
+                      <div className="flex flex-wrap items-center gap-2.5 pt-2">
                         <button
                           type="button"
                           onClick={() => setSelectedProject(project)}
@@ -270,6 +270,16 @@ export const ProjectsSection: React.FC = () => {
                           <span>Lihat Detail</span>
                           <ChevronRight className="w-4 h-4" aria-hidden="true" />
                         </button>
+                        {project.downloadUrl && (
+                          <a
+                            href={project.downloadUrl}
+                            download
+                            className="neo-btn-white px-4 py-2.5 min-h-[44px] text-xs inline-flex items-center gap-1.5"
+                          >
+                            <Download className="w-4 h-4" aria-hidden="true" />
+                            <span>{project.downloadLabel || 'Download'}</span>
+                          </a>
+                        )}
                       </div>
                     </div>
 
@@ -388,6 +398,17 @@ export const ProjectsSection: React.FC = () => {
                   </button>
 
                   <div className="flex items-center gap-2">
+                    {project.downloadUrl && (
+                      <a
+                        href={project.downloadUrl}
+                        download
+                        className="neo-btn-yellow px-3.5 py-2 min-h-[40px] text-xs inline-flex items-center gap-1.5"
+                      >
+                        <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>{project.downloadLabel || 'Download'}</span>
+                      </a>
+                    )}
+
                     {project.githubUrl && !project.liveUrl && (
                       <a
                         href={project.githubUrl}
@@ -514,6 +535,16 @@ export const ProjectsSection: React.FC = () => {
                   >
                     Tutup
                   </button>
+                  {selectedProject.downloadUrl && (
+                    <a
+                      href={selectedProject.downloadUrl}
+                      download
+                      className="neo-btn-mint inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] text-xs"
+                    >
+                      <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{selectedProject.downloadLabel || 'Download'}</span>
+                    </a>
+                  )}
                   {selectedProject.githubUrl && (
                     <a
                       href={selectedProject.githubUrl}
