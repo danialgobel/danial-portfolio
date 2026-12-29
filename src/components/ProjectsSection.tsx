@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { ExternalLink, Layers, CheckCircle2, ChevronRight, X, Smartphone, Globe, ArrowUpRight, Eye } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { ExternalLink, CheckCircle2, ChevronRight, X, Smartphone, Globe, ArrowUpRight, Eye } from 'lucide-react';
 import { PROJECTS_DATA } from '../data/portfolioData';
 import { ProjectItem } from '../types';
 import { TechIcon } from './TechIcons';
@@ -10,24 +10,42 @@ export const ProjectsSection: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'apps' | 'creative' | 'lab'>('all');
 
+  useEffect(() => {
+    if (!selectedProject) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedProject(null);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedProject]);
+
+  const matchCategory = (p: ProjectItem, cat: 'all' | 'apps' | 'creative' | 'lab') => {
+    if (cat === 'all') return true;
+    if (cat === 'apps') return p.category === 'Mobile App' || p.category === 'Web App';
+    if (cat === 'creative') return p.category === 'Creative Web' || p.category === 'Agency Website';
+    if (cat === 'lab') return p.category === 'Automation & AI';
+    return true;
+  };
+
   const categories = [
     { id: 'all' as const, label: 'Semua Karya', count: PROJECTS_DATA.length },
-    { id: 'apps' as const, label: 'Mobile & Web Apps', count: 2 },
-    { id: 'creative' as const, label: 'Creative & Media Web', count: 2 },
-    { id: 'lab' as const, label: 'Otomasi & Lab', count: 1 }
+    { id: 'apps' as const, label: 'Mobile & Web Apps', count: PROJECTS_DATA.filter((p) => matchCategory(p, 'apps')).length },
+    { id: 'creative' as const, label: 'Creative & Media Web', count: PROJECTS_DATA.filter((p) => matchCategory(p, 'creative')).length },
+    { id: 'lab' as const, label: 'Otomasi & Lab', count: PROJECTS_DATA.filter((p) => matchCategory(p, 'lab')).length }
   ];
 
-  const tanabrew = PROJECTS_DATA.find((p) => p.id === 'tanabrew')!;
+  const tanabrew = PROJECTS_DATA.find((p) => p.id === 'tanabrew');
 
-  const filteredProjects = PROJECTS_DATA.filter((p) => {
-    if (selectedCategory === 'all') return true;
-    if (selectedCategory === 'apps') return p.id === 'tanabrew' || p.id === 'nostra-caffe';
-    if (selectedCategory === 'creative') return p.id === 'satset-web' || p.id === 'lensa-shafa';
-    if (selectedCategory === 'lab') return p.id === 'automation-creative-lab';
-    return true;
-  });
+  const filteredProjects = PROJECTS_DATA.filter((p) => matchCategory(p, selectedCategory));
 
-  const showFeatured = (selectedCategory === 'all' || selectedCategory === 'apps') && filteredProjects.some((p) => p.id === 'tanabrew');
+  const showFeatured = Boolean(
+    tanabrew && (selectedCategory === 'all' || selectedCategory === 'apps') && filteredProjects.some((p) => p.id === 'tanabrew')
+  );
   const gridProjects = filteredProjects.filter((p) => (showFeatured ? p.id !== 'tanabrew' : true));
 
   return (
@@ -44,7 +62,6 @@ export const ProjectsSection: React.FC = () => {
         >
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center gap-2 text-xs text-[var(--theme-accent)] font-medium">
-              <span className="w-2 h-2 bg-[var(--theme-accent)] rounded-full" />
               <span>Selected Works and Systems</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-medium tracking-tight text-[var(--theme-text-primary)]">
@@ -65,9 +82,9 @@ export const ProjectsSection: React.FC = () => {
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs transition-colors flex items-center gap-2 cursor-pointer ${
+                className={`px-3.5 py-2 min-h-[44px] rounded-xl text-xs transition-colors flex items-center gap-2 cursor-pointer ${
                   isActive
-                    ? 'apple-glass-button-primary font-semibold shadow-md'
+                    ? 'apple-glass-button-primary font-semibold'
                     : 'apple-glass-pill text-[var(--theme-text-secondary)] hover:text-[var(--theme-text-primary)]'
                 }`}
               >
@@ -84,8 +101,8 @@ export const ProjectsSection: React.FC = () => {
           })}
         </div>
 
-        {/* FEATURED PROJECT: TANABREW (Apple Glass Edition) */}
-        {showFeatured && (
+        {/* FEATURED PROJECT: TANABREW */}
+        {showFeatured && tanabrew && (
           <motion.div
             initial="offscreen"
             whileInView="onscreen"
@@ -170,8 +187,9 @@ export const ProjectsSection: React.FC = () => {
                   <img
                     src="/images/tanabrew-preview.webp"
                     alt="Tanabrew Dashboard System Preview"
-                    loading="eager"
-                    fetchPriority="high"
+                    loading="lazy"
+                    width={1280}
+                    height={720}
                     className="w-full h-auto max-h-[380px] object-cover object-top filter brightness-95 group-hover/preview:brightness-100 transition-[filter] duration-300"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent flex items-end p-3 sm:p-4 opacity-0 group-hover/preview:opacity-100 transition-opacity">
@@ -232,10 +250,10 @@ export const ProjectsSection: React.FC = () => {
                   whileTap={{ scale: 0.98 }}
                   type="button"
                   onClick={() => setSelectedProject(tanabrew)}
-                  className="apple-glass-button-primary px-4 py-2.5 rounded-xl font-semibold text-xs flex items-center gap-1.5 cursor-pointer shadow-lg"
+                  className="apple-glass-button-primary px-4 py-2.5 min-h-[44px] rounded-xl font-semibold text-xs flex items-center gap-1.5 cursor-pointer"
                 >
                   <span>Baca Case Study</span>
-                  <ChevronRight className="w-3.5 h-3.5 text-[var(--theme-accent)]" aria-hidden="true" />
+                  <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </motion.button>
 
                 {tanabrew.instagramUrl && (
@@ -307,11 +325,13 @@ export const ProjectsSection: React.FC = () => {
                         src={project.imageSrc}
                         alt={project.title}
                         loading="lazy"
+                        width={960}
+                        height={540}
                         className="w-full h-full object-cover object-top filter brightness-95 group-hover/img:brightness-100 transition-[filter] duration-300"
                       />
-                      <div className="absolute top-2 right-2 px-2.5 py-0.5 rounded-md bg-black/80 backdrop-blur-md text-white text-[10px] font-medium flex items-center gap-1 opacity-0 group-hover/img:opacity-100 transition-opacity border border-white/20">
+                      <div className="absolute top-2 right-2 px-2.5 py-0.5 rounded-md bg-black/80 text-white text-[10px] font-medium flex items-center gap-1 opacity-0 group-hover/img:opacity-100 transition-opacity border border-white/20">
                         <span>Live Preview</span>
-                        <ArrowUpRight className="w-3 h-3 text-[var(--theme-accent)]" aria-hidden="true" />
+                        <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
                       </div>
                     </a>
                   ) : (
@@ -323,6 +343,8 @@ export const ProjectsSection: React.FC = () => {
                         src={project.imageSrc}
                         alt={project.title}
                         loading="lazy"
+                        width={960}
+                        height={540}
                         className="w-full h-full object-cover object-top filter brightness-95 group-hover/img:brightness-100 transition-[filter] duration-300"
                       />
                     </div>
@@ -360,10 +382,10 @@ export const ProjectsSection: React.FC = () => {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="apple-glass-button-primary inline-flex items-center gap-1 text-xs px-3 py-1 rounded-lg shadow-sm font-medium"
+                      className="apple-glass-button-primary inline-flex items-center gap-1 text-xs px-3 py-2 min-h-[44px] rounded-lg font-medium"
                     >
                       <span>Demo</span>
-                      <ExternalLink className="w-3 h-3 text-[var(--theme-accent)]" aria-hidden="true" />
+                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
                     </a>
                   )}
 
@@ -390,20 +412,20 @@ export const ProjectsSection: React.FC = () => {
       {/* Case Study Modal (Apple Glass) */}
       <AnimatePresence>
         {selectedProject && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedProject(null)}
-              className="absolute inset-0 bg-black/65 backdrop-blur-md"
+              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
             />
 
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 15 }}
-              transition={{ duration: 0.25, ease: SMOOTH_EASE }}
+              transition={{ duration: 0.2, ease: SMOOTH_EASE }}
               className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto apple-glass rounded-3xl p-6 sm:p-8 flex flex-col gap-5 z-10 shadow-2xl"
             >
               {/* Modal Header */}
@@ -415,7 +437,7 @@ export const ProjectsSection: React.FC = () => {
                     </span>
                     <span className="text-xs text-[var(--theme-text-muted)]">{selectedProject.statusText}</span>
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-display font-bold text-[var(--theme-text-primary)]">
+                  <h3 id="project-modal-title" className="text-xl sm:text-2xl font-display font-bold text-[var(--theme-text-primary)]">
                     {selectedProject.title}
                   </h3>
                   <span className="text-xs text-[var(--theme-accent)] font-medium">{selectedProject.tagline}</span>
@@ -483,10 +505,10 @@ export const ProjectsSection: React.FC = () => {
                     href={selectedProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="apple-glass-button-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold shadow-lg"
+                    className="apple-glass-button-primary inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl text-xs font-semibold"
                   >
                     <span>Kunjungi Website</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-[var(--theme-accent)]" aria-hidden="true" />
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                   </a>
                 )}
               </div>

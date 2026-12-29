@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" class="dark scroll-smooth">
+<html lang="id" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -18,28 +18,37 @@
     <meta property="og:url" content="https://danialhabib.dev/" />
     <meta property="og:title" content="Danial Habib Abdillah | Informatics Student &amp; Digital Creator" />
     <meta property="og:description" content="Mengubah ide menjadi produk digital nyata: Web App, Mobile App, Automation, dan Video Production berkualitas tinggi." />
-    <meta property="og:image" content="/favicon.svg" />
+    <meta property="og:image" content="https://danialhabib.dev/images/profile.webp" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:title" content="Danial Habib Abdillah | Informatics Student &amp; Digital Creator" />
     <meta property="twitter:description" content="Mengubah ide menjadi produk digital nyata: Web App, Mobile App, Automation, dan Video Production berkualitas tinggi." />
 
-    <!-- Preload Hero Lanyard Card Profile Image -->
-    <link rel="preload" as="image" href="/images/profile.jpg" fetchpriority="high" />
+    <!-- Preload Hero Profile Image (WebP) -->
+    <link rel="preload" as="image" href="/images/profile.webp" fetchpriority="high" />
 
-    <!-- Google Fonts: Space Grotesk, Hanken Grotesk, JetBrains Mono (Terranova Design System) -->
+    <!-- Google Fonts: Space Grotesk, Hanken Grotesk, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-    <!-- Microsoft Clarity Session Replay & Live Heatmap Tracking -->
+    <!-- Microsoft Clarity (deferred until idle after load) -->
     <script type="text/javascript">
-      (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "yzn3t7oord");
+      window.addEventListener('load', function () {
+        var run = function () {
+          (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "yzn3t7oord");
+        };
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(run, { timeout: 4000 });
+        } else {
+          setTimeout(run, 2000);
+        }
+      });
     </script>
   </head>
   <body class="bg-[#F9FAF7] text-[#191C1B] antialiased selection:bg-[#191C1B] selection:text-white">

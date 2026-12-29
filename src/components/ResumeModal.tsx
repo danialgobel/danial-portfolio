@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
-import { X, Download, Mail, ExternalLink, GraduationCap, CheckCircle2 } from 'lucide-react';
+import { X, Mail, GraduationCap, CheckCircle2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { TechIcon } from './TechIcons';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -47,7 +46,6 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             {/* Header */}
             <div className="flex items-center justify-between pb-3 border-b border-[var(--theme-border-hairline)]">
               <div className="flex items-center gap-2 text-xs text-[var(--theme-accent)] font-semibold">
-                <span className="w-2 h-2 bg-[var(--theme-accent)] rounded-full" />
                 <span>Curriculum Vitae and Credentials</span>
               </div>
               <button
@@ -64,8 +62,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             <div className="flex items-start gap-4">
               <div className="w-14 h-14 rounded-2xl overflow-hidden border border-white/20 shadow-md shrink-0">
                 <img
-                  src="/images/profile.jpg"
+                  src="/images/profile.webp"
                   alt="Danial Habib Abdillah"
+                  width={56}
+                  height={56}
                   className="w-full h-full object-cover object-top"
                 />
               </div>
@@ -113,16 +113,16 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               <div className="flex flex-wrap items-center gap-3">
                 <a
                   href="mailto:danialgobel26@gmail.com?subject=Permintaan%20Dokumen%20Resume%20CV%20-%20Danial%20Habib"
-                  className="apple-glass-button-primary px-5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 shadow-lg whitespace-nowrap"
+                  className="apple-glass-button-primary px-5 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold flex items-center gap-2 whitespace-nowrap"
                 >
-                  <Mail className="w-3.5 h-3.5 text-[var(--theme-accent)]" aria-hidden="true" />
+                  <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Minta CV via Email</span>
                 </a>
 
                 <button
                   type="button"
                   onClick={onClose}
-                  className="apple-glass-button-secondary px-4 py-2.5 rounded-xl text-xs font-semibold"
+                  className="apple-glass-button-secondary px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold"
                 >
                   Tutup
                 </button>

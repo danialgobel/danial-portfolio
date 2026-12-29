@@ -1,4 +1,3 @@
-/* Hallmark · theme: bespoke · built: 2026-11-08 · redesign: polish */
 @import "tailwindcss";
 
 @theme {
@@ -7,173 +6,36 @@
   --font-mono: 'JetBrains Mono', 'Liberation Mono', Menlo, Monaco, Consolas, monospace;
 }
 
-/* ==========================================================================
-   BULLETPROOF 4-THEME DESIGN SYSTEM (Maximum Contrast & Readability)
-   Theme 1: Light Alabaster (Hero)
-   Theme 2: Deep Navy Sapphire (Projects / Tanabrew)
-   Theme 3: Deep Cyber Pine (Architecture & Creative Media / CapCut)
-   Theme 4: Midnight Obsidian (About, Contact & Footer)
-   ========================================================================== */
-
-:root,
-[data-theme="theme-1"] {
+/* Single cohesive palette: Alabaster base, charcoal ink, forest green accent */
+:root {
   --theme-bg: #F7FAF8;
+  --theme-surface: #FFFFFF;
+  --theme-surface-subtle: #F0F5F2;
   --theme-text-primary: #0F1713;
   --theme-text-secondary: #2D3B34;
   --theme-text-muted: #52635A;
   --theme-border-hairline: rgba(15, 23, 19, 0.10);
   --theme-border-subtle: rgba(15, 23, 19, 0.16);
-  
-  --apple-glass-bg: rgba(255, 255, 255, 0.85);
-  --apple-glass-bg-subtle: rgba(255, 255, 255, 0.65);
-  --apple-glass-border: rgba(15, 23, 19, 0.08);
-  --apple-glass-shadow: 0 10px 30px -4px rgba(0, 0, 0, 0.07);
-  --apple-glass-inner-light: inset 0 1px 1px 0 rgba(255, 255, 255, 0.95);
-  
+
   --theme-accent: #1B5E3C;
-  --theme-accent-light: #C8EBD5;
+  --theme-accent-light: #E1EFE7;
   --theme-badge-bg: #E1EFE7;
   --theme-badge-text: #0F1713;
-  --theme-pill-bg: rgba(255, 255, 255, 0.90);
+  --theme-pill-bg: #F0F5F2;
   --theme-pill-border: rgba(15, 23, 19, 0.12);
-  
+
   --theme-btn-primary-bg: #0F1713;
   --theme-btn-primary-text: #FFFFFF;
-  --theme-btn-secondary-bg: rgba(255, 255, 255, 0.90);
+  --theme-btn-secondary-bg: #FFFFFF;
   --theme-btn-secondary-text: #0F1713;
-  --theme-btn-secondary-border: rgba(15, 23, 19, 0.14);
+  --theme-btn-secondary-border: rgba(15, 23, 19, 0.16);
 
   --white: #FFFFFF;
-  --grid-line: rgba(120, 150, 130, 0.08);
-  --scrollbar-thumb: rgba(120, 150, 130, 0.25);
-  --scrollbar-thumb-hover: rgba(120, 150, 130, 0.45);
-  --spotlight-glow: rgba(27, 94, 60, 0.08);
-  --preloader-glow: rgba(27, 94, 60, 0.08);
-  --preloader-shadow-window: 0 25px 60px -15px rgba(0, 0, 0, 0.12);
-  --preloader-shadow-modal: 0 20px 45px rgba(0, 0, 0, 0.08);
-  --btn-primary-shadow: 0 4px 14px -2px rgba(15, 23, 19, 0.25);
-  --btn-primary-shadow-hover: 0 6px 20px -2px rgba(15, 23, 19, 0.35);
-  --btn-secondary-shadow: 0 10px 30px -4px rgba(0, 0, 0, 0.07);
-}
-
-[data-theme="theme-2"] {
-  --theme-bg: #0A1128;
-  --theme-text-primary: #FFFFFF;
-  --theme-text-secondary: #E2E8F0;
-  --theme-text-muted: #94A3B8;
-  --theme-border-hairline: rgba(255, 255, 255, 0.12);
-  --theme-border-subtle: rgba(255, 255, 255, 0.20);
-  
-  --apple-glass-bg: rgba(16, 26, 54, 0.78);
-  --apple-glass-bg-subtle: rgba(16, 26, 54, 0.55);
-  --apple-glass-border: rgba(255, 255, 255, 0.16);
-  --apple-glass-shadow: 0 16px 40px -4px rgba(0, 0, 0, 0.55);
-  --apple-glass-inner-light: inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
-  
-  --theme-accent: #38BDF8;
-  --theme-accent-light: rgba(56, 189, 248, 0.20);
-  --theme-badge-bg: rgba(56, 189, 248, 0.20);
-  --theme-badge-text: #FFFFFF;
-  --theme-pill-bg: rgba(255, 255, 255, 0.10);
-  --theme-pill-border: rgba(255, 255, 255, 0.18);
-  
-  --theme-btn-primary-bg: #38BDF8;
-  --theme-btn-primary-text: #0A1128;
-  --theme-btn-secondary-bg: rgba(255, 255, 255, 0.12);
-  --theme-btn-secondary-text: #FFFFFF;
-  --theme-btn-secondary-border: rgba(255, 255, 255, 0.20);
-
-  --white: #FFFFFF;
-  --grid-line: rgba(56, 189, 248, 0.08);
-  --scrollbar-thumb: rgba(56, 189, 248, 0.25);
-  --scrollbar-thumb-hover: rgba(56, 189, 248, 0.45);
-  --spotlight-glow: rgba(56, 189, 248, 0.12);
-  --preloader-glow: rgba(56, 189, 248, 0.10);
-  --preloader-shadow-window: 0 25px 60px -15px rgba(0, 0, 0, 0.65);
-  --preloader-shadow-modal: 0 20px 45px rgba(0, 0, 0, 0.50);
-  --btn-primary-shadow: 0 4px 14px -2px rgba(56, 189, 248, 0.35);
-  --btn-primary-shadow-hover: 0 6px 20px -2px rgba(56, 189, 248, 0.45);
-  --btn-secondary-shadow: 0 16px 40px -4px rgba(0, 0, 0, 0.55);
-}
-
-[data-theme="theme-3"] {
-  --theme-bg: #071E15;
-  --theme-text-primary: #FFFFFF;
-  --theme-text-secondary: #E6F4ED;
-  --theme-text-muted: #86A897;
-  --theme-border-hairline: rgba(255, 255, 255, 0.12);
-  --theme-border-subtle: rgba(255, 255, 255, 0.20);
-  
-  --apple-glass-bg: rgba(14, 40, 29, 0.78);
-  --apple-glass-bg-subtle: rgba(14, 40, 29, 0.55);
-  --apple-glass-border: rgba(255, 255, 255, 0.16);
-  --apple-glass-shadow: 0 16px 40px -4px rgba(0, 0, 0, 0.55);
-  --apple-glass-inner-light: inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
-  
-  --theme-accent: #4ADE80;
-  --theme-accent-light: rgba(74, 222, 128, 0.20);
-  --theme-badge-bg: rgba(74, 222, 128, 0.20);
-  --theme-badge-text: #FFFFFF;
-  --theme-pill-bg: rgba(255, 255, 255, 0.10);
-  --theme-pill-border: rgba(255, 255, 255, 0.18);
-  
-  --theme-btn-primary-bg: #4ADE80;
-  --theme-btn-primary-text: #071E15;
-  --theme-btn-secondary-bg: rgba(255, 255, 255, 0.12);
-  --theme-btn-secondary-text: #FFFFFF;
-  --theme-btn-secondary-border: rgba(255, 255, 255, 0.20);
-
-  --white: #FFFFFF;
-  --grid-line: rgba(74, 222, 128, 0.08);
-  --scrollbar-thumb: rgba(74, 222, 128, 0.25);
-  --scrollbar-thumb-hover: rgba(74, 222, 128, 0.45);
-  --spotlight-glow: rgba(74, 222, 128, 0.12);
-  --preloader-glow: rgba(74, 222, 128, 0.10);
-  --preloader-shadow-window: 0 25px 60px -15px rgba(0, 0, 0, 0.65);
-  --preloader-shadow-modal: 0 20px 45px rgba(0, 0, 0, 0.50);
-  --btn-primary-shadow: 0 4px 14px -2px rgba(74, 222, 128, 0.35);
-  --btn-primary-shadow-hover: 0 6px 20px -2px rgba(74, 222, 128, 0.45);
-  --btn-secondary-shadow: 0 16px 40px -4px rgba(0, 0, 0, 0.55);
-}
-
-[data-theme="theme-4"] {
-  --theme-bg: #050505;
-  --theme-text-primary: #FFFFFF;
-  --theme-text-secondary: #E5E7EB;
-  --theme-text-muted: #9CA3AF;
-  --theme-border-hairline: rgba(255, 255, 255, 0.10);
-  --theme-border-subtle: rgba(255, 255, 255, 0.18);
-  
-  --apple-glass-bg: rgba(20, 20, 22, 0.82);
-  --apple-glass-bg-subtle: rgba(20, 20, 22, 0.58);
-  --apple-glass-border: rgba(255, 255, 255, 0.16);
-  --apple-glass-shadow: 0 20px 48px -4px rgba(0, 0, 0, 0.70);
-  --apple-glass-inner-light: inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
-  
-  --theme-accent: #34D399;
-  --theme-accent-light: rgba(52, 211, 153, 0.20);
-  --theme-badge-bg: rgba(52, 211, 153, 0.20);
-  --theme-badge-text: #FFFFFF;
-  --theme-pill-bg: rgba(255, 255, 255, 0.10);
-  --theme-pill-border: rgba(255, 255, 255, 0.18);
-  
-  --theme-btn-primary-bg: #FFFFFF;
-  --theme-btn-primary-text: #050505;
-  --theme-btn-secondary-bg: rgba(255, 255, 255, 0.12);
-  --theme-btn-secondary-text: #FFFFFF;
-  --theme-btn-secondary-border: rgba(255, 255, 255, 0.20);
-
-  --white: #FFFFFF;
-  --grid-line: rgba(255, 255, 255, 0.06);
-  --scrollbar-thumb: rgba(255, 255, 255, 0.20);
-  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.40);
-  --spotlight-glow: rgba(52, 211, 153, 0.12);
-  --preloader-glow: rgba(52, 211, 153, 0.10);
-  --preloader-shadow-window: 0 25px 60px -15px rgba(0, 0, 0, 0.75);
-  --preloader-shadow-modal: 0 20px 45px rgba(0, 0, 0, 0.60);
-  --btn-primary-shadow: 0 4px 14px -2px rgba(255, 255, 255, 0.25);
-  --btn-primary-shadow-hover: 0 6px 20px -2px rgba(255, 255, 255, 0.35);
-  --btn-secondary-shadow: 0 20px 48px -4px rgba(0, 0, 0, 0.70);
+  --scrollbar-thumb: rgba(27, 94, 60, 0.28);
+  --scrollbar-thumb-hover: rgba(27, 94, 60, 0.48);
+  --surface-shadow: 0 4px 20px -4px rgba(15, 23, 19, 0.06), 0 1px 3px rgba(15, 23, 19, 0.04);
+  --surface-shadow-subtle: 0 1px 3px rgba(15, 23, 19, 0.04);
+  --btn-primary-shadow: 0 2px 10px -2px rgba(15, 23, 19, 0.22);
 }
 
 @layer base {
@@ -181,7 +43,7 @@
     scroll-behavior: smooth;
     overflow-x: clip;
   }
-  
+
   body,
   #app-theme-root {
     background-color: var(--theme-bg);
@@ -189,8 +51,6 @@
     font-family: var(--font-sans);
     letter-spacing: -0.01em;
     overflow-x: clip;
-    transition: background-color 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-                color 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   h1, h2, h3, .font-display {
@@ -199,12 +59,28 @@
     text-wrap: balance;
   }
 
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
   :focus-visible {
     outline: 2px solid var(--theme-accent);
     outline-offset: 2px;
   }
 
-  button:active, .apple-glass-button-primary:active, .apple-glass-button-secondary:active {
+  button:active,
+  .apple-glass-button-primary:active,
+  .apple-glass-button-secondary:active {
     transform: translateY(1px);
   }
 
@@ -214,83 +90,66 @@
   }
 }
 
-/* ==========================================================================
-   APPLE GLASS AESTHETICS (VisionOS / macOS Frosted Glass)
-   Smooth hardware-accelerated transitions
-   ========================================================================== */
+/* Clean surface system (backdrop blur reserved solely for .glass-nav per R-10) */
+.glass-nav {
+  background: rgba(247, 250, 248, 0.86);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid var(--theme-border-hairline);
+  box-shadow: var(--surface-shadow);
+  color: var(--theme-text-primary);
+}
 
 .apple-glass {
-  background: var(--apple-glass-bg);
-  backdrop-filter: blur(28px) saturate(160%);
-  -webkit-backdrop-filter: blur(28px) saturate(160%);
-  border: 1px solid var(--apple-glass-border);
-  box-shadow: var(--apple-glass-shadow), var(--apple-glass-inner-light);
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border-hairline);
+  box-shadow: var(--surface-shadow);
   color: var(--theme-text-primary);
-  transition: background-color 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-              color 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .apple-glass-subtle {
-  background: var(--apple-glass-bg-subtle);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid var(--apple-glass-border);
-  box-shadow: var(--apple-glass-shadow);
+  background: var(--theme-surface-subtle);
+  border: 1px solid var(--theme-border-hairline);
+  box-shadow: var(--surface-shadow-subtle);
   color: var(--theme-text-primary);
-  transition: background-color 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-              color 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .apple-glass-pill {
   background: var(--theme-pill-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--theme-pill-border);
   color: var(--theme-text-primary);
-  transition: background-color 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-              color 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .apple-glass-button-primary {
   background: var(--theme-btn-primary-bg);
   color: var(--theme-btn-primary-text);
-  border: 1px solid var(--theme-border-hairline);
+  border: 1px solid transparent;
   box-shadow: var(--btn-primary-shadow);
-  transition: opacity 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .apple-glass-button-primary:hover {
-  opacity: 0.95;
+  opacity: 0.92;
   transform: translateY(-1px);
-  box-shadow: var(--btn-primary-shadow-hover);
 }
 
 .apple-glass-button-secondary {
   background: var(--theme-btn-secondary-bg);
   border: 1px solid var(--theme-btn-secondary-border);
   color: var(--theme-btn-secondary-text);
-  box-shadow: var(--btn-secondary-shadow);
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .apple-glass-button-secondary:hover {
-  opacity: 0.92;
+  background: var(--theme-surface-subtle);
+  border-color: var(--theme-border-subtle);
   transform: translateY(-1px);
 }
 
-/* Background blueprint grid */
-.bg-terranova-grid {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+.spotlight-card {
+  position: relative;
 }
 
-/* Custom sleek scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -304,42 +163,6 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--scrollbar-thumb-hover);
-}
-
-/* Interactive Cursor Spotlight Glow */
-.spotlight-card {
-  position: relative;
-}
-
-.spotlight-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    550px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
-    var(--spotlight-glow),
-    transparent 65%
-  );
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.spotlight-card:hover::before {
-  opacity: 1;
-}
-
-/* Preloader helper styles */
-.preloader-glow {
-  background: radial-gradient(circle at center, var(--preloader-glow) 0%, transparent 70%);
-}
-.preloader-window-shadow {
-  box-shadow: var(--preloader-shadow-window);
-}
-.preloader-modal-shadow {
-  box-shadow: var(--preloader-shadow-modal);
 }
 
 @media (prefers-reduced-motion: reduce) {

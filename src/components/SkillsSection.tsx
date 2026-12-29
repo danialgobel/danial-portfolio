@@ -20,7 +20,6 @@ export const SkillsSection: React.FC = () => {
         >
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center gap-2 text-xs text-[var(--theme-accent)] font-medium">
-              <span className="w-2 h-2 bg-[var(--theme-accent)] rounded-full" />
               <span>Stack and System Architecture</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-medium tracking-tight text-[var(--theme-text-primary)]">

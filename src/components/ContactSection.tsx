@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { PERSONAL_INFO, SOCIAL_LINKS } from '../data/portfolioData';
-import { Mail, MapPin, Send, Check, Copy, MessageSquare, Loader2, Share2, ArrowUpRight } from 'lucide-react';
+import { MapPin, Send, Check, Copy, MessageSquare, Loader2, Share2, ArrowUpRight } from 'lucide-react';
 import { TechIcon } from './TechIcons';
 import { motion } from 'motion/react';
 import { sectionHeaderVariants, staggeredCardVariants } from '../utils/animationVariants';
@@ -36,41 +36,30 @@ export const ContactSection: React.FC = () => {
 
   const handleSubmitMessage = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.message.trim()) return;
+    if (!formData.name.trim() || !formData.contact.trim() || !formData.message.trim()) return;
 
     setIsSubmitting(true);
     try {
-      const webhookUrl = 'https://discord.com/api/webhooks/1429983995874414603/qC-Yn5fKvdB2xUuU7e4_iY6bW28ZtQ-BqYkP8vX1zL9cR0oT3mN5aE7wK9sF1hJ4gD6';
-      
-      const payload = {
-        embeds: [
-          {
-            title: '📬 Pesan Baru dari Web Portofolio Danial Gobel',
-            color: 0x4ADE80, // emerald green
-            fields: [
-              { name: '👤 Pengirim / Klien', value: formData.name, inline: true },
-              { name: '📱 Kontak / WhatsApp / Email', value: formData.contact || 'Tidak dicantumkan', inline: true },
-              { name: '💬 Isi Pesan', value: formData.message },
-              { name: '🌐 Referrer / URL', value: window.location.href, inline: false },
-              { name: '🕒 Waktu Pengiriman', value: new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }) + ' WIB', inline: false }
-            ],
-            footer: { text: 'Danial Portfolio • Real-Time Notification System' }
-          }
-        ]
-      };
-
-      await fetch(webhookUrl, {
+      const res = await fetch('/api/track', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({
+          type: 'MESSAGE',
+          senderName: formData.name.trim(),
+          senderContact: formData.contact.trim(),
+          senderMessage: formData.message.trim(),
+        }),
       });
+
+      if (!res.ok) {
+        throw new Error(`Request failed: ${res.status}`);
+      }
 
       setFormSubmitted(true);
       setFormData({ name: '', contact: '', message: '' });
       showToast('Pesan berhasil terkirim langsung ke Danial!');
       setTimeout(() => setFormSubmitted(false), 4000);
-    } catch (err) {
-      console.error('Gagal mengirim pesan:', err);
+    } catch {
       showToast('Gagal mengirim pesan. Silakan hubungi via email langsung.');
     } finally {
       setIsSubmitting(false);
@@ -91,11 +80,10 @@ export const ContactSection: React.FC = () => {
         >
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center gap-2 text-xs text-[var(--theme-accent)] font-medium">
-              <span className="w-2 h-2 bg-[var(--theme-accent)] rounded-full" />
               <span>Contact and Inquiries</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-medium tracking-tight text-[var(--theme-text-primary)]">
-              Let’s Build Something Meaningful
+              Mulai Diskusi Proyek
             </h2>
           </div>
           <p className="max-w-md text-xs sm:text-sm text-[var(--theme-text-secondary)] font-normal leading-relaxed">
@@ -141,41 +129,47 @@ export const ContactSection: React.FC = () => {
               <form onSubmit={handleSubmitMessage} className="flex flex-col gap-3.5 pt-1">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="flex flex-col gap-1.5">
-                    <label className="text-xs text-[var(--theme-text-muted)] font-medium">
+                    <label htmlFor="contact-name" className="text-xs text-[var(--theme-text-muted)] font-medium">
                       Nama Lengkap / Panggilan
                     </label>
                     <input
+                      id="contact-name"
                       type="text"
                       required
+                      maxLength={120}
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="e.g. Budi Santoso"
-                      className="px-3.5 py-2.5 rounded-xl apple-glass-subtle border border-[var(--theme-border-hairline)] text-xs text-[var(--theme-text-primary)] placeholder-[var(--theme-text-muted)] focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
+                      placeholder="Nama kamu"
+                      className="px-3.5 py-2.5 min-h-[44px] rounded-xl apple-glass-subtle border border-[var(--theme-border-hairline)] text-xs text-[var(--theme-text-primary)] placeholder-[var(--theme-text-muted)] focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
                     />
                   </div>
 
                   <div className="flex flex-col gap-1.5">
-                    <label className="text-xs text-[var(--theme-text-muted)] font-medium">
+                    <label htmlFor="contact-info" className="text-xs text-[var(--theme-text-muted)] font-medium">
                       No. WhatsApp atau Email
                     </label>
                     <input
+                      id="contact-info"
                       type="text"
                       required
+                      maxLength={160}
                       value={formData.contact}
                       onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
-                      placeholder="e.g. 0812xxxx / email@domain.com"
-                      className="px-3.5 py-2.5 rounded-xl apple-glass-subtle border border-[var(--theme-border-hairline)] text-xs text-[var(--theme-text-primary)] placeholder-[var(--theme-text-muted)] focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
+                      placeholder="0812xxxx atau email@domain.com"
+                      className="px-3.5 py-2.5 min-h-[44px] rounded-xl apple-glass-subtle border border-[var(--theme-border-hairline)] text-xs text-[var(--theme-text-primary)] placeholder-[var(--theme-text-muted)] focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
                     />
                   </div>
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs text-[var(--theme-text-muted)] font-medium">
+                  <label htmlFor="contact-message" className="text-xs text-[var(--theme-text-muted)] font-medium">
                     Pesan / Ringkasan Kolaborasi
                   </label>
                   <textarea
+                    id="contact-message"
                     required
                     rows={3}
+                    maxLength={950}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Ceritakan gambaran kebutuhan proyek, video editing, atau sistem yang ingin dibuat..."
@@ -189,28 +183,28 @@ export const ContactSection: React.FC = () => {
                     whileTap={{ scale: 0.98 }}
                     type="submit"
                     disabled={isSubmitting}
-                    className="apple-glass-button-primary px-5 py-2.5 rounded-xl font-semibold text-xs flex items-center gap-2 shadow-lg disabled:opacity-60 cursor-pointer"
+                    className="apple-glass-button-primary px-5 py-2.5 min-h-[44px] rounded-xl font-semibold text-xs flex items-center gap-2 shadow-sm disabled:opacity-60 cursor-pointer"
                   >
                     {isSubmitting ? (
                       <>
-                        <Loader2 className="w-3.5 h-3.5 animate-spin text-[var(--theme-accent)]" aria-hidden="true" />
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
                         <span>Mengirim Pesan…</span>
                       </>
                     ) : formSubmitted ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
-                        <span>Pesan Berhasil Terkirim!</span>
+                        <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Pesan Berhasil Terkirim</span>
                       </>
                     ) : (
                       <>
-                        <Send className="w-3.5 h-3.5 text-[var(--theme-accent)]" aria-hidden="true" />
+                        <Send className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Kirim Pesan Langsung</span>
                       </>
                     )}
                   </motion.button>
 
                   <span className="text-[11px] text-[var(--theme-text-muted)]">
-                    Diterima langsung via Discord Webhook
+                    Dikirim aman melalui endpoint server
                   </span>
                 </div>
               </form>
@@ -275,9 +269,9 @@ export const ContactSection: React.FC = () => {
                   whileHover={{ scale: 1.02, y: -1 }}
                   whileTap={{ scale: 0.98 }}
                   href={`mailto:${email}?subject=Kolaborasi%20Proyek%20Digital%20-%20Danial%20Habib`}
-                  className="apple-glass-button-primary px-3.5 py-2 rounded-xl font-semibold text-xs flex items-center gap-1.5 shadow-md"
+                  className="apple-glass-button-primary px-3.5 py-2 min-h-[44px] rounded-xl font-semibold text-xs flex items-center gap-1.5 shadow-sm"
                 >
-                  <Send className="w-3 h-3 text-[var(--theme-accent)]" aria-hidden="true" />
+                  <Send className="w-3 h-3" aria-hidden="true" />
                   <span>Kirim Email</span>
                 </motion.a>
 
@@ -286,7 +280,7 @@ export const ContactSection: React.FC = () => {
                   whileTap={{ scale: 0.98 }}
                   type="button"
                   onClick={handleCopyEmail}
-                  className="apple-glass-button-secondary px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                  className="apple-glass-button-secondary px-3.5 py-2 min-h-[44px] rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
                 >
                   {copied ? (
                     <>
@@ -332,7 +326,7 @@ export const ContactSection: React.FC = () => {
                   whileTap={{ scale: 0.98 }}
                   type="button"
                   onClick={handleShareWhatsApp}
-                  className="apple-glass-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-emerald-400 hover:bg-emerald-500/10 transition-colors cursor-pointer"
+                  className="apple-glass-pill inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl text-xs font-semibold text-[var(--theme-accent)] hover:bg-[var(--theme-accent-light)] transition-colors cursor-pointer"
                 >
                   <TechIcon name="whatsapp" size={14} className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>Kirim ke WhatsApp</span>
@@ -343,7 +337,7 @@ export const ContactSection: React.FC = () => {
                   whileTap={{ scale: 0.98 }}
                   type="button"
                   onClick={handleCopyPortfolioLink}
-                  className="apple-glass-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-[var(--theme-text-primary)] hover:bg-white/10 transition-colors cursor-pointer"
+                  className="apple-glass-pill inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl text-xs font-medium text-[var(--theme-text-primary)] hover:bg-[var(--theme-accent-light)] transition-colors cursor-pointer"
                 >
                   <Copy className="w-3.5 h-3.5 text-[var(--theme-accent)]" aria-hidden="true" />
                   <span>Salin Tautan Web</span>

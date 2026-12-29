@@ -10,17 +10,20 @@ export default async function handler(req: any, res: any) {
   // 1. Origin & Referer Verification to block third-party cross-site abuse
   const origin = (req.headers['origin'] || req.headers['referer'] || '').toLowerCase();
   const host = (req.headers['host'] || '').toLowerCase();
-  if (origin) {
-    const isAllowed =
-      origin.includes('vercel.app') ||
-      origin.includes('danialhabib.dev') ||
-      origin.includes('localhost') ||
-      origin.includes('127.0.0.1') ||
-      host.includes('vercel.app');
-    if (!isAllowed) {
-      return res.status(403).json({ error: 'Forbidden origin' });
-    }
+  const isLocalHost = host.includes('localhost') || host.includes('127.0.0.1');
+  const isAllowedOrigin =
+    origin.includes('vercel.app') ||
+    origin.includes('danialhabib.dev') ||
+    origin.includes('localhost') ||
+    origin.includes('127.0.0.1');
+
+  if (!isLocalHost && (!origin || !isAllowedOrigin)) {
+    return res.status(403).json({ error: 'Forbidden origin' });
   }
+
+  // Clamp user-supplied strings to Discord embed field limits
+  const clamp = (value: unknown, max: number) =>
+    String(value ?? '').trim().slice(0, max);
 
   // 2. Extract Client IP and Apply Rate Limiting
   const forwarded = req.headers['x-forwarded-for'];
@@ -71,18 +74,20 @@ export default async function handler(req: any, res: any) {
 
     // 4. Handle Direct Message Submission from Contact Section
     if (type === 'MESSAGE') {
-      const { senderName, senderContact, senderMessage } = req.body || {};
+      const senderName = clamp(req.body?.senderName, 120);
+      const senderContact = clamp(req.body?.senderContact, 160);
+      const senderMessage = clamp(req.body?.senderMessage, 950);
       if (!senderName || !senderContact || !senderMessage) {
         return res.status(400).json({ error: 'Form data incomplete' });
       }
 
       // Smart contact formatter (click-to-chat WhatsApp link or mailto)
-      const cleanPhone = String(senderContact).replace(/\D/g, '');
-      let contactDisplay = String(senderContact);
+      const cleanPhone = senderContact.replace(/\D/g, '');
+      let contactDisplay = senderContact;
       if (cleanPhone.length >= 9) {
         const intlPhone = cleanPhone.startsWith('0') ? '62' + cleanPhone.slice(1) : cleanPhone;
         contactDisplay = `[${senderContact} (Klik untuk Chat WA)](https://wa.me/${intlPhone}?text=Halo%20${encodeURIComponent(senderName)},%20terima%20kasih%20telah%20menghubungi%20saya%20lewat%20portofolio)`;
-      } else if (String(senderContact).includes('@')) {
+      } else if (senderContact.includes('@')) {
         contactDisplay = `[${senderContact}](mailto:${senderContact})`;
       }
 

@@ -74,7 +74,7 @@ export const Footer: React.FC = () => {
             <button
               type="button"
               onClick={handleCopyLink}
-              className="apple-glass-button-secondary p-2.5 rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer shadow-md"
+              className="apple-glass-button-secondary px-3 py-2 min-h-[44px] rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer"
               aria-label="Salin tautan web portofolio"
               title="Salin Tautan Portofolio"
             >
@@ -85,7 +85,7 @@ export const Footer: React.FC = () => {
             <button
               type="button"
               onClick={scrollToTop}
-              className="apple-glass-button-secondary p-2.5 rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer shadow-md"
+              className="apple-glass-button-secondary px-3 py-2 min-h-[44px] rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer"
               aria-label="Kembali ke atas halaman"
             >
               <span className="text-xs font-medium">Top</span>

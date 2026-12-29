@@ -23,9 +23,7 @@ export interface LanyardProps {
   className?: string;
 }
 
-// =========================================================================
-// HELPER: 4-PIECE GEOMETRIC MONOGRAM (DANIALGOBEL LOGO)
-// =========================================================================
+// 4-piece geometric monogram for DanialGobel logo
 function drawDGLogo(
   ctx: CanvasRenderingContext2D,
   cx: number,
@@ -69,9 +67,7 @@ function drawDGLogo(
   ctx.restore();
 }
 
-// =========================================================================
-// STRAP TEXTURE GENERATOR: WOVEN BLACK RIBBON WITH "DanialGobel" BRANDING
-// =========================================================================
+// Woven black ribbon strap texture with DanialGobel branding
 function createStrapCanvas(): HTMLCanvasElement {
   const W = 1024;
   const H = 128;
@@ -108,11 +104,7 @@ function createStrapCanvas(): HTMLCanvasElement {
   return cvs;
 }
 
-// =========================================================================
-// ID CARD CANVASES GENERATOR:
-// FRONT: PHOTO + "Danial Habib Abdillah" + ROLES + "ID 00110" + PUNCH HOLE
-// BACK: LARGE DANIALGOBEL LOGO + OFFICIAL VERIFICATION + BARCODE IDENTITAS
-// =========================================================================
+// Generate front (photo + profile) and back (logo + barcode) card textures
 function createCardCanvases(img: HTMLImageElement | null): {
   frontCanvas: HTMLCanvasElement;
   backCanvas: HTMLCanvasElement;
@@ -327,9 +319,7 @@ function createCardCanvases(img: HTMLImageElement | null): {
   return { frontCanvas, backCanvas };
 }
 
-// =========================================================================
-// GLOBAL PRELOADER & TEXTURE CACHE: INSTANT LOAD WITHOUT DELAYS
-// =========================================================================
+// Global texture cache to avoid regenerating canvases on remount
 export interface LanyardTextures {
   front: THREE.CanvasTexture;
   back: THREE.CanvasTexture;
@@ -339,7 +329,7 @@ export interface LanyardTextures {
 let prewarmedTextures: LanyardTextures | null = null;
 let assetLoadPromise: Promise<LanyardTextures> | null = null;
 
-export function preloadLanyardAssets(src: string = '/images/profile.jpg'): Promise<LanyardTextures> {
+export function preloadLanyardAssets(src: string = '/images/profile.webp'): Promise<LanyardTextures> {
   if (typeof window === 'undefined') return Promise.resolve(null as any);
   if (prewarmedTextures) return Promise.resolve(prewarmedTextures);
   if (assetLoadPromise) return assetLoadPromise;
@@ -391,16 +381,30 @@ export const Lanyard: React.FC<LanyardProps> = ({
   gravity = [0, -28, 0],
   fov = 28,
   transparent = true,
-  frontImage = '/images/profile.jpg',
+  frontImage = '/images/profile.webp',
   className = ''
 }) => {
+  const containerRef = useRef<HTMLDivElement>(null);
   const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < 768);
+  const [isInView, setIsInView] = useState(true);
   const [textures, setTextures] = useState<LanyardTextures | null>(() => prewarmedTextures);
 
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 768);
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize, { passive: true });
     return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // Pause WebGL/physics loop when scrolled out of viewport
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -412,32 +416,32 @@ export const Lanyard: React.FC<LanyardProps> = ({
   }, [frontImage, textures]);
 
   return (
-    <div className={`relative w-full h-full min-h-[420px] flex items-center justify-center select-none ${className}`}>
+    <div ref={containerRef} className={`relative w-full h-full min-h-[360px] flex items-center justify-center select-none ${className}`}>
       <Canvas
+        frameloop={isInView ? 'always' : 'demand'}
         style={{ touchAction: 'none' }}
         camera={{ position: isMobile ? [0, 0, 12.5] : position, fov }}
-        dpr={[1, isMobile ? 1.5 : 2]}
+        dpr={[1, isMobile ? 1.25 : 1.5]}
         gl={{
           alpha: transparent,
-          antialias: true,
-          powerPreference: 'high-performance',
+          antialias: !isMobile,
+          powerPreference: 'default',
           stencil: false,
           depth: true
         }}
         onCreated={({ gl }) => {
           gl.setClearColor(new THREE.Color(0x000000), transparent ? 0 : 1);
           gl.toneMapping = THREE.ACESFilmicToneMapping;
-          gl.toneMappingExposure = 1.15;
+          gl.toneMappingExposure = 1.1;
         }}
       >
-        <ambientLight intensity={1.3} />
-        <directionalLight position={[5, 10, 8]} intensity={2.2} />
-        <directionalLight position={[-6, -4, 4]} intensity={0.9} color="#E2E8F0" />
-        <directionalLight position={[0, 4, -6]} intensity={0.8} color="#FFFFFF" />
+        <ambientLight intensity={1.35} />
+        <directionalLight position={[5, 10, 8]} intensity={2.0} />
+        <directionalLight position={[-6, -4, 4]} intensity={0.85} color="#E2E8F0" />
 
         <Suspense fallback={null}>
           {textures && (
-            <Physics gravity={gravity} interpolate={false} timeStep={1 / 60}>
+            <Physics gravity={gravity} interpolate={false} timeStep={1 / 60} paused={!isInView}>
               <Band isMobile={isMobile} textures={textures} />
             </Physics>
           )}
@@ -467,11 +471,11 @@ function Band({ isMobile, textures }: BandProps) {
   const dragVelocityX = useRef(0);
   const currentAngleY = useRef(0);
 
-  // Segment physics properties
+  // Segment physics properties (canSleep lets settled bodies idle)
   const segmentProps = useMemo(
     () => ({
       type: 'dynamic' as const,
-      canSleep: false,
+      canSleep: true,
       colliders: false as const,
       angularDamping: 1.0,
       linearDamping: 1.6
@@ -479,35 +483,31 @@ function Band({ isMobile, textures }: BandProps) {
     []
   );
 
-  // 3D Rounded Geometry: Every corner is smoothly rounded!
+  // Reduced corner segments keep silhouette smooth while cutting triangle count
   const cardGeometry = useMemo(() => {
-    return new RoundedBoxGeometry(2.2, 3.0, 0.04, 12, 0.22);
+    return new RoundedBoxGeometry(2.2, 3.0, 0.04, 4, 0.22);
   }, []);
 
-  // Card Box Materials: [Right, Left, Top, Bottom, Front (+Z: ID Card), Back (-Z: Logo & Barcode)]
+  // Card materials: standard matte-gloss without costly double-sided clearcoat passes
   const materials = useMemo(() => {
     const edgeMaterial = new THREE.MeshStandardMaterial({
       color: '#0F172A',
-      roughness: 0.25,
-      metalness: 0.5
+      roughness: 0.3,
+      metalness: 0.45
     });
 
-    const frontMat = new THREE.MeshPhysicalMaterial({
+    const frontMat = new THREE.MeshStandardMaterial({
       map: textures.front,
       color: '#FFFFFF',
-      roughness: 0.15,
-      metalness: 0.05,
-      clearcoat: 0.95,
-      clearcoatRoughness: 0.1
+      roughness: 0.25,
+      metalness: 0.05
     });
 
-    const backMat = new THREE.MeshPhysicalMaterial({
+    const backMat = new THREE.MeshStandardMaterial({
       map: textures.back,
       color: '#FFFFFF',
-      roughness: 0.15,
-      metalness: 0.05,
-      clearcoat: 0.95,
-      clearcoatRoughness: 0.1
+      roughness: 0.25,
+      metalness: 0.05
     });
 
     return [edgeMaterial, edgeMaterial, edgeMaterial, edgeMaterial, frontMat, backMat];
@@ -635,7 +635,7 @@ function Band({ isMobile, textures }: BandProps) {
       curve.points[1].copy(j2.current.translation());
       curve.points[2].copy(j1.current.translation());
       curve.points[3].copy(fixed.current.translation());
-      lineGeometry.setPoints(curve.getPoints(28));
+      lineGeometry.setPoints(curve.getPoints(20));
 
       // 4. Aerodynamic flat-face stabilization:
       // When the card slows down (angSpeed < 2.5), gently align it to face the closest flat side (Photo or Logo)

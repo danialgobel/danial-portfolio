@@ -1,5 +1,4 @@
 import React from 'react';
-import { Film, Sliders, CheckCircle2 } from 'lucide-react';
 import { CREATIVE_EXPERIENCE } from '../data/portfolioData';
 import { TechIcon } from './TechIcons';
 import { motion } from 'motion/react';
@@ -20,7 +19,6 @@ export const CreativeSection: React.FC = () => {
         >
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center gap-2 text-xs text-[var(--theme-accent)] font-medium">
-              <span className="w-2 h-2 bg-[var(--theme-accent)] rounded-full" />
               <span>Creative Production and Motion</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-medium tracking-tight text-[var(--theme-text-primary)]">
@@ -63,8 +61,9 @@ export const CreativeSection: React.FC = () => {
                 <img
                   src="/images/capcut-project-preview.webp"
                   alt="CapCut Desktop Real Video Editing Timeline"
-                  loading="eager"
-                  fetchPriority="high"
+                  loading="lazy"
+                  width={1280}
+                  height={720}
                   className="w-full h-auto max-h-[480px] object-cover object-top filter brightness-95 group-hover:brightness-100 transition-[filter] duration-300"
                 />
               </motion.div>

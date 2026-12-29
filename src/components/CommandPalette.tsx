@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Search, ArrowRight, ExternalLink, Mail, Copy, Share2, FileText, X, FolderGit2, Sparkles, Terminal, Code2, Film, User, Send } from 'lucide-react';
+import { Search, ArrowRight, ExternalLink, Copy, Share2, FileText, X, FolderGit2, Code2, Film, User, Send } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useToast } from './Toast';
 
@@ -206,7 +206,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[120] flex items-start justify-center pt-20 sm:pt-28 p-4">
+        <div className="fixed inset-0 z-[120] flex items-start justify-center pt-20 sm:pt-28 p-4" role="dialog" aria-modal="true" aria-label="Command Palette">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}

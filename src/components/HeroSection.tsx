@@ -1,6 +1,5 @@
 import React, { useState, useEffect, Suspense } from 'react';
-import { ArrowUpRight, Download, Code2, Smartphone, Terminal, Film, MapPin } from 'lucide-react';
-import { TechIcon } from './TechIcons';
+import { Download, Code2, Smartphone, Terminal, Film, MapPin } from 'lucide-react';
 import { motion } from 'motion/react';
 import { SMOOTH_EASE } from '../utils/animationVariants';
 import { ResumeModal } from './ResumeModal';
@@ -10,8 +9,7 @@ const Lanyard = React.lazy(() =>
   import('./Lanyard/Lanyard').then((m) => ({ default: m.Lanyard }))
 );
 
-export const HeroSection: React.FC = () => {
-  const [isResumeOpen, setIsResumeOpen] = useState(false);
+const LocalClock: React.FC = () => {
   const [localTime, setLocalTime] = useState('');
 
   useEffect(() => {
@@ -20,7 +18,7 @@ export const HeroSection: React.FC = () => {
         const timeStr = new Intl.DateTimeFormat('id-ID', {
           timeZone: 'Asia/Jakarta',
           hour: '2-digit',
-          minute: '2-digit'
+          minute: '2-digit',
         }).format(new Date());
         setLocalTime(timeStr);
       } catch {
@@ -28,40 +26,79 @@ export const HeroSection: React.FC = () => {
       }
     };
     updateTime();
-    const timer = setInterval(updateTime, 10000);
-    return () => clearInterval(timer);
+    const timer = window.setInterval(updateTime, 30000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  if (!localTime) return null;
+  return (
+    <>
+      <span className="text-[var(--theme-text-muted)]">/</span>
+      <span className="text-[var(--theme-accent)] font-semibold tabular-nums">{localTime} WIB</span>
+    </>
+  );
+};
+
+const StaticLanyardFallback: React.FC<{ label?: string }> = ({ label }) => (
+  <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center">
+    <div className="w-40 aspect-[3/4] rounded-2xl overflow-hidden border border-[var(--theme-border-subtle)] shadow-md mb-3 bg-slate-900 relative">
+      <img
+        src="/images/profile.webp"
+        alt="Danial Habib Abdillah"
+        width={320}
+        height={427}
+        fetchPriority="high"
+        className="w-full h-full object-cover object-top"
+      />
+      <div className="absolute inset-x-0 bottom-0 py-1.5 bg-black/75 text-[11px] font-mono text-white">
+        DanialGobel
+      </div>
+    </div>
+    {label && (
+      <span className="text-xs text-[var(--theme-text-muted)] font-medium">{label}</span>
+    )}
+  </div>
+);
+
+export const HeroSection: React.FC = () => {
+  const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const [enable3D, setEnable3D] = useState(false);
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) return;
+
+    // Defer 3D chunk loading until after first paint so Hero text and photo appear instantly
+    const load = () => setEnable3D(true);
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(load, { timeout: 1200 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = window.setTimeout(load, 250);
+    return () => window.clearTimeout(timer);
   }, []);
 
   return (
     <section
       id="hero"
-      className="relative pt-24 sm:pt-32 pb-10 sm:pb-16 px-4 sm:px-6 lg:px-8 border-b border-[var(--theme-border-hairline)] overflow-hidden"
+      className="relative pt-24 sm:pt-32 pb-10 sm:pb-16 px-4 sm:px-6 lg:px-8 border-b border-[var(--theme-border-hairline)] overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto flex flex-col gap-6 sm:gap-8 relative z-10">
-        
-        {/* =================================================================
-            1. FIRST FOLD: Hero Headline + Profile Photo
-            Clean, impressive, spacious
-            ================================================================= */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: SMOOTH_EASE }}
-          className="apple-glass spotlight-card rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden"
-        >
-          {/* Subtle top specular reflection line */}
-          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
 
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: SMOOTH_EASE }}
+          className="apple-glass rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden"
+        >
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-10">
-            
-            {/* Left: Name & Roles (Informatics Student, Digital Creator, CapCut Video Specialist) */}
-            <div className="flex flex-col gap-3 sm:gap-4 flex-1 text-left">
+
+            <div className="flex flex-col gap-3 sm:gap-4 flex-1 text-left w-full">
               <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-display font-bold tracking-tight text-[var(--theme-text-primary)] leading-[0.98]">
                 Danial Habib <br />
                 <span className="text-[var(--theme-text-muted)] font-medium">Abdillah</span>
               </h1>
 
-              {/* Core Roles */}
               <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[var(--theme-accent)] font-medium">
                 <span>Informatics Student</span>
                 <span className="text-[var(--theme-text-muted)]">/</span>
@@ -70,35 +107,11 @@ export const HeroSection: React.FC = () => {
                 <span>CapCut Video Specialist</span>
               </div>
 
-              {/* Quick Specialized Pills on Top Fold */}
-              <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                <span className="apple-glass-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium">
-                  <Code2 className="w-3.5 h-3.5 text-[var(--theme-accent)]" aria-hidden="true" />
-                  <span>Web: React 19 and TypeScript</span>
-                </span>
-
-                <span className="apple-glass-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium">
-                  <Smartphone className="w-3.5 h-3.5 text-[var(--theme-accent)]" aria-hidden="true" />
-                  <span>Mobile: Android and iOS</span>
-                </span>
-
-                <span className="apple-glass-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium">
-                  <TechIcon name="capcut" size={13} className="w-3.5 h-3.5 text-[var(--theme-accent)]" aria-hidden="true" />
-                  <span>CapCut Desktop Editor (3+ Years)</span>
-                </span>
-              </div>
-
-              {/* Dynamic Live Status & Location Pill */}
-              <div className="flex flex-wrap items-center gap-2 pt-1">
-                <div className="apple-glass-pill inline-flex items-center gap-2 px-3 py-1 rounded-xl text-xs">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <div className="apple-glass-pill inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs">
+                  <span className="w-2 h-2 rounded-full bg-[var(--theme-accent)] shrink-0" aria-hidden="true" />
                   <span className="text-[var(--theme-text-primary)] font-medium">Available for projects</span>
-                  {localTime && (
-                    <>
-                      <span className="text-[var(--theme-text-muted)]">/</span>
-                      <span className="text-[var(--theme-accent)] font-semibold">{localTime} WIB</span>
-                    </>
-                  )}
+                  <LocalClock />
                 </div>
 
                 <div className="flex items-center gap-1.5 text-xs text-[var(--theme-text-muted)] font-medium">
@@ -106,94 +119,65 @@ export const HeroSection: React.FC = () => {
                   <span>Yogyakarta, ID (Universitas Ahmad Dahlan)</span>
                 </div>
               </div>
+
+              <p className="text-sm sm:text-base text-[var(--theme-text-secondary)] font-normal leading-relaxed max-w-2xl pt-2">
+                Mahasiswa Teknik Informatika di{' '}
+                <strong className="text-[var(--theme-text-primary)] font-semibold">
+                  Universitas Ahmad Dahlan (UAD)
+                </strong>
+                , Yogyakarta. Membangun aplikasi web, Android &amp; iOS, serta memproduksi video konten menggunakan CapCut Desktop selama 3+ tahun.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <a
+                  href="#projects"
+                  className="apple-glass-button-primary inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold"
+                >
+                  <span>Lihat Projek</span>
+                </a>
+
+                <a
+                  href="#contact"
+                  className="apple-glass-button-secondary inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold"
+                >
+                  <span>Hubungi Saya</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => setIsResumeOpen(true)}
+                  className="apple-glass-subtle inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold hover:border-[var(--theme-accent)] transition-colors"
+                >
+                  <Download className="w-3.5 h-3.5 text-[var(--theme-accent)]" aria-hidden="true" />
+                  <span>Resume [CV]</span>
+                </button>
+              </div>
             </div>
 
-            {/* Right: Interactive 3D Lanyard ID Card with Gravity Drop */}
-            <div className="shrink-0 flex flex-col items-center gap-2.5 w-full md:w-[320px] lg:w-[360px] xl:w-[400px]">
-              <div className="relative w-full h-[360px] sm:h-[420px] md:h-[460px] lg:h-[500px] rounded-3xl overflow-hidden p-1 apple-glass border border-white/20 shadow-2xl flex items-center justify-center">
-                <Suspense
-                  fallback={
-                    <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center">
-                      <div className="w-36 h-48 rounded-2xl overflow-hidden border border-white/30 shadow-xl mb-4 relative bg-slate-900">
-                        <img
-                          src="/images/profile.jpg"
-                          alt="Danial Habib Abdillah"
-                          className="w-full h-full object-cover object-top opacity-90"
-                        />
-                        <div className="absolute inset-x-0 bottom-0 py-1 bg-black/75 text-[10px] font-mono text-white/90">
-                          Danial Gobel
-                        </div>
-                      </div>
-                      <span className="text-xs text-[var(--theme-accent)] flex items-center gap-2 font-medium">
-                        <span className="w-2 h-2 rounded-full bg-[var(--theme-accent)] animate-pulse" />
-                        <span>Memuat 3D Lanyard...</span>
-                      </span>
-                    </div>
-                  }
-                >
-                  <Lanyard
-                    frontImage="/images/profile.jpg"
-                    position={[0, 0, 11]}
-                    gravity={[0, -28, 0]}
-                    fov={28}
-                  />
-                </Suspense>
+            <div className="shrink-0 flex flex-col items-center gap-2 w-full md:w-[320px] lg:w-[360px] xl:w-[380px]">
+              <div className="relative w-full h-[360px] sm:h-[420px] md:h-[450px] lg:h-[480px] rounded-3xl overflow-hidden apple-glass-subtle flex items-center justify-center">
+                {enable3D ? (
+                  <Suspense fallback={<StaticLanyardFallback label="Memuat kartu 3D..." />}>
+                    <Lanyard
+                      frontImage="/images/profile.webp"
+                      position={[0, 0, 11]}
+                      gravity={[0, -28, 0]}
+                      fov={28}
+                    />
+                  </Suspense>
+                ) : (
+                  <StaticLanyardFallback />
+                )}
               </div>
             </div>
 
           </div>
         </motion.div>
 
-        {/* =================================================================
-            2. SECOND FOLD (Scroll Down): Narrative Bio & CTAs
-            ================================================================= */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.15, ease: SMOOTH_EASE }}
-          className="apple-glass rounded-2xl p-5 sm:p-8 flex flex-col gap-4 relative overflow-hidden"
-        >
-          {/* Bio Narrative */}
-          <p className="text-sm sm:text-base lg:text-lg text-[var(--theme-text-secondary)] font-normal leading-relaxed max-w-4xl">
-            Mahasiswa Teknik Informatika di <strong className="text-[var(--theme-text-primary)] font-semibold">Universitas Ahmad Dahlan (UAD)</strong>, Yogyakarta. Berfokus pada perancangan dan pengembangan ekosistem digital terintegrasi, mulai dari platform Web modern berperforma tinggi, aplikasi Android &amp; iOS, hingga produksi video konten kreatif berkualitas tinggi menggunakan CapCut Desktop.
-          </p>
-
-          {/* Action Buttons */}
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <a
-              href="#projects"
-              className="apple-glass-button-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold shadow-lg transition-colors transition-transform"
-            >
-              <span>Lihat Projek</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[var(--theme-accent)]" aria-hidden="true" />
-            </a>
-
-            <a
-              href="#contact"
-              className="apple-glass-button-secondary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold transition-colors transition-transform"
-            >
-              <span>Hubungi Saya</span>
-            </a>
-
-            <button
-              type="button"
-              onClick={() => setIsResumeOpen(true)}
-              className="apple-glass-subtle inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold hover:border-[var(--theme-accent)] transition-colors cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5 text-[var(--theme-accent)]" aria-hidden="true" />
-              <span>Resume [CV]</span>
-            </button>
-          </div>
-        </motion.div>
-
-        {/* Resume Modal */}
         <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
 
-        {/* =================================================================
-            3. FOUR CAPABILITY CARDS (Apple Glass Styling)
-            ================================================================= */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-          <div className="apple-glass-subtle p-4 rounded-2xl flex flex-col gap-1">
+          <div className="apple-glass p-4 rounded-2xl flex flex-col gap-1">
             <div className="flex items-center gap-1.5 text-xs text-[var(--theme-accent)] font-semibold">
               <Code2 className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Web Platform</span>
@@ -202,7 +186,7 @@ export const HeroSection: React.FC = () => {
             <span className="text-[11px] text-[var(--theme-text-muted)]">Vite, Tailwind CSS</span>
           </div>
 
-          <div className="apple-glass-subtle p-4 rounded-2xl flex flex-col gap-1">
+          <div className="apple-glass p-4 rounded-2xl flex flex-col gap-1">
             <div className="flex items-center gap-1.5 text-xs text-[var(--theme-accent)] font-semibold">
               <Smartphone className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Mobile Apps</span>
@@ -211,7 +195,7 @@ export const HeroSection: React.FC = () => {
             <span className="text-[11px] text-[var(--theme-text-muted)]">Client Ecosystem</span>
           </div>
 
-          <div className="apple-glass-subtle p-4 rounded-2xl flex flex-col gap-1">
+          <div className="apple-glass p-4 rounded-2xl flex flex-col gap-1">
             <div className="flex items-center gap-1.5 text-xs text-[var(--theme-accent)] font-semibold">
               <Terminal className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Cloud &amp; DB</span>
@@ -220,7 +204,7 @@ export const HeroSection: React.FC = () => {
             <span className="text-[11px] text-[var(--theme-text-muted)]">Firestore, Auth</span>
           </div>
 
-          <div className="apple-glass-subtle p-4 rounded-2xl flex flex-col gap-1">
+          <div className="apple-glass p-4 rounded-2xl flex flex-col gap-1">
             <div className="flex items-center gap-1.5 text-xs text-[var(--theme-accent)] font-semibold">
               <Film className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Video Editing</span>
